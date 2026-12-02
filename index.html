@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verst OS – Prototype v2</title>
+<title>Verst OS – Prototype v3</title>
 <style>
 :root{--theme:#036423;--theme2:#008037;--themeLight:#e6f2ea;--leaf:#589630;--n0:#ffffff;--n1:#faf9f8;--n2:#f3f2f1;--n3:#edebe9;--n4:#e1dfdd;--n6:#c8c6c4;--n8:#a19f9d;--n10:#605e5c;--n12:#323130;--red:#a4262c;--redBg:#fde7e9;--amber:#8a5d00;--amberBg:#fff4ce;--green:#0b6a0b;--greenBg:#dff6dd;--blue:#005a9e;--blueBg:#deecf9}
 *{box-sizing:border-box}
@@ -198,6 +198,7 @@ const USERS={
  'VST-005':{name:'IT Admin',title:'IT Administrator',role:'admin'},
  'VST-006':{name:'dMRV Lead',title:'dMRV Lead',role:'staff'}};
 const CLIENTS={'CL-0001':'Client A','CL-0007':'Client F'};
+const INVESTORS={'INV-001':{name:'Sample impact investor',funds:['PRJ-0003','PRJ-0006']}};
 const PEOPLE=['Delivery Manager','Director','Finance Lead','CTO','Developer','IT Admin','dMRV Lead'];
 const ROLE_LABEL={staff:'Staff',mgmt:'Management',finance:'Finance',hr:'HR',admin:'IT administration'};
 const PAGES=[
@@ -275,7 +276,8 @@ function exceptions(){const o=[];D.projects.forEach(p=>{
 function render(){
  const a=$('#app');
  let h=demoStrip();
- if(!S.user&&!S.client)h+=door();
+ if(!S.user&&!S.client&&!S.investor)h+=door();
+ else if(S.investor)h+=investorPortal();
  else if(S.client)h+=portal();
  else{h+=suite();h+=S.app==='meet'?meet():S.app==='forms'?forms():site();}
  if(S.panel)h+=S.panel();
@@ -283,26 +285,26 @@ function render(){
  requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);});
  if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
 }
-const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v2</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
+const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v3</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
 
 /* ---- front door ---- */
 function door(){
  const brand=`<div class="brand"><div class="tile">V</div>Verst</div>`;
- if(S.door==='choose')return`<div class="door"><div class="dbox">${brand}<h1>Welcome</h1><p>Do you work at Verst?</p>
-  <button class="choice" data-door="staff">${ic('person','s32')}<div><b>Yes, I work at Verst</b><span class="d">Sign in with your work account</span></div></button>
-  <button class="choice" data-door="client">${ic('building_bank','s32')}<div><b>No, I'm a client, partner or investor</b><span class="d">Sign in to see your projects</span></div></button></div></div>`;
+ if(S.door==='choose')return`<div class="door"><div class="dbox">${brand}<h1 style="margin-bottom:20px">Welcome</h1>
+  <button class="choice" data-door="staff">${ic('person','s32')}<div><b>Employee</b><span class="d">Sign in with your work account</span></div></button>
+  <button class="choice" data-door="client">${ic('building_bank','s32')}<div><b>Guest</b><span class="d">Client, partner or investor</span></div></button></div></div>`;
  if(S.door==='staff')return`<div class="door"><div class="dbox">${brand}<h1>Sign in</h1><p>Verst staff</p>
   <input class="field" id="uid" placeholder="Employee number, e.g. VST-001" autocomplete="off">
   <div class="err" id="err"></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="signin">Sign in</button></div>
   <div class="note"><b>Demo employee numbers</b> – click one to fill it in:<div class="chips">${Object.entries(USERS).map(([k,u])=>`<button class="chipb" data-fill="${k}">${k} · ${esc(u.title)}</button>`).join('')}</div>
   <div style="margin-top:10px">Demo only: no password is needed. In the live system each person signs in with their own named work account and two-step verification.</div></div></div></div>`;
- return`<div class="door"><div class="dbox">${brand}<h1>Client sign-in</h1><p>Clients, partners and investors</p>
-  <input class="field" id="cid" placeholder="Client ID, e.g. CL-0001" autocomplete="off">
+ return`<div class="door"><div class="dbox">${brand}<h1>Guest sign-in</h1><p>Clients, partners and investors</p>
+  <input class="field" id="cid" placeholder="Guest ID, e.g. CL-0001 or INV-001" autocomplete="off">
   <div class="err" id="err"></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="clientin">Continue</button></div>
-  <div class="note"><b>Demo client IDs</b> – click one to fill it in:<div class="chips">${Object.entries(CLIENTS).map(([k,c])=>`<button class="chipb" data-cfill="${k}">${k} · ${esc(c)}</button>`).join('')}</div>
-  <div style="margin-top:10px">Client sign-in starts with a pilot in January 2027. It is completely separate from staff sign-in.</div></div></div></div>`;}
+  <div class="note"><b>Demo guest IDs</b> – click one to fill it in:<div class="chips">${Object.entries(CLIENTS).map(([k,c])=>`<button class="chipb" data-cfill="${k}">${k} · Client: ${esc(c)}</button>`).join('')}${Object.entries(INVESTORS).map(([k,v])=>`<button class="chipb" data-cfill="${k}">${k} · Investor: ${esc(v.name)}</button>`).join('')}</div>
+  <div style="margin-top:10px">One guest sign-in. The account type decides what each guest sees. Guest sign-in starts with a pilot in January 2027 and is completely separate from staff sign-in.</div></div></div></div>`;}
 
 /* ---- suite bar ---- */
 function suite(){const u=S.user;
@@ -473,6 +475,17 @@ function portal(){const cn=CLIENTS[S.client],ps=D.projects.filter(p=>p.cid===S.c
  <div class="wp"><h3>${ic('data_bar_vertical')}Programme data</h3><p class="small">Figures come from your programme platform over a read-only link, refreshed nightly. Last refresh: 2 Dec 2026, 02:00.</p><div class="cols c2"><div class="kpi"><b>—</b><span>Sites reporting (shown in the pilot)</span></div><div class="kpi"><b>—</b><span>Devices active (shown in the pilot)</span></div></div></div></div>
  <div class="wp"><h3>${ic('question_circle')}Need something?</h3><p class="small">Your project lead is your contact. Requests made here go to them, and they reply within two working days.</p></div></main></div>`;}
 
+/* ---- investor view ---- */
+function investorPortal(){const inv=INVESTORS[S.investor],all=D.projects.filter(p=>p.cid!=='CL-0000'),mine=all.filter(p=>inv.funds.includes(p.id)),on=all.filter(p=>p.health==='G').length,secs={};all.forEach(p=>{const k=p.sector+' '+SECTORS[p.sector];secs[k]=(secs[k]||0)+1;});const mx=Math.max(...Object.values(secs));
+ return`<div class="cp"><header><div class="brand"><div class="tile">V</div>Verst <span style="font-weight:400;color:var(--n10)">investor view</span></div><span class="pill pB">Preview · 2027</span><span style="flex:1"></span><span class="small">${esc(inv.name)} · ${S.investor}</span><button class="dbtn" data-act="signout">${ic('sign_out','s16')} Sign out</button></header>
+ <main><div class="ptitle"><h1>Portfolio overview</h1></div><p class="small" style="margin-bottom:16px">Read-only. The whole portfolio is shown as totals only, with no client names. Full detail is shown only for projects you have invested in.</p>
+ <div class="cols c4"><div class="wp kpi"><b>${all.length}</b><span>Active projects</span></div><div class="wp kpi"><b>${Math.round(100*on/all.length)}%</b><span>On track this week</span></div><div class="wp kpi"><b>${all.filter(p=>phOf(p)===2).length}</b><span>In delivery</span></div><div class="wp kpi"><b>${all.filter(p=>phOf(p)<2).length}</b><span>In the pipeline (engage or agree)</span></div></div>
+ <div class="cols c2"><div class="wp"><h3>${ic('data_bar_vertical')}Projects by sector</h3>${Object.entries(secs).map(([k,n])=>`<div class="row" style="margin-bottom:8px"><span class="small" style="width:150px">${k}</span><div class="bar" style="flex:1;height:14px"><i data-w="${100*n/mx}%" style="width:0"></i></div><span class="small" style="width:20px;text-align:right">${n}</span></div>`).join('')}</div>
+ <div class="wp"><h3>${ic('task_list_ltr')}Projects by phase</h3>${PHASES.map((x,i)=>{const n=all.filter(p=>phOf(p)===i).length;return`<div class="row" style="margin-bottom:8px"><span class="small" style="width:150px">${x}</span><div class="bar" style="flex:1;height:14px"><i data-w="${100*n/all.length}%" style="width:0"></i></div><span class="small" style="width:20px;text-align:right">${n}</span></div>`;}).join('')}</div></div>
+ <h2 style="font-size:18px;font-weight:600;margin:8px 0 12px">Projects you have invested in</h2>
+ <div class="cols c2">${mine.map(p=>{const n=phOf(p);return`<div class="wp"><h3>${p.id} · ${esc(p.name)}</h3>${hp(p.health)}<div class="cph">${PHASES.map((x,i)=>`<div class="${i<n?'d':i===n?'n':''}">${x}</div>`).join('')}</div><p class="small">Current stage: <b>${stg(p)[p.stage]}</b> · next: ${esc(p.next)} (${fmt(p.due)})</p><p class="small">Budget used: ${p.budget?Math.round(100*p.spent/p.budget)+'%':'—'}</p><div class="bar"><i data-w="${p.budget?Math.min(100,100*p.spent/p.budget):0}%" style="width:0"></i></div></div>`;}).join('')}</div>
+ <div class="wp"><h3>${ic('shield_checkmark')}What investors see</h3><p class="small">Totals across the portfolio, plus full detail on the projects you fund. Other clients' names, contracts and data stay hidden unless that client agrees. Government programme data stays with its custodian.</p></div></main></div>`;}
+
 /* ---- panels / dialogs ---- */
 const spendPanel=()=>`<div class="scrim" data-close="1"><div class="panel"><h2>Log spend <button data-act="closepanel">${ic('dismiss')}</button></h2><p class="small">${S.prj} · receipts go in the same day. Spend over this week's plan needs approval first.</p>
  <label class="f">What was it for?</label><input id="rdesc" style="width:100%" placeholder="e.g. Fuel for field visit"><label class="f">Amount (USD)</label><input id="ramt" type="number" min="1" style="width:160px"><label class="f">Receipt</label><button class="dbtn" data-act="attach">${ic('attach','s16')} Attach</button> <span class="small" id="rfile"></span>
@@ -484,7 +497,7 @@ const feedbackDlg=()=>`<div class="dialog"><div><h2 style="margin:0 0 6px;font-s
 /* ========== EVENTS ========== */
 function signin(){const v=($('#uid').value||'').trim().toUpperCase(),u=USERS[v];if(!u){$('#err').textContent="We couldn't find that employee number. Try one of the demo numbers below.";return;}
  S.user=u;S.uid=v;S.app='site';S.page='home';S.view='all';render();toast('Signed in as '+esc(u.name)+' · '+ROLE_LABEL[u.role]+'. What you see depends on who you are.');}
-function clientin(){const v=($('#cid').value||'').trim().toUpperCase();if(!CLIENTS[v]){$('#err').textContent="We couldn't find that client ID. Try one of the demo IDs below.";return;}S.client=v;render();}
+function clientin(){const v=($('#cid').value||'').trim().toUpperCase();if(INVESTORS[v]){S.investor=v;render();return;}if(!CLIENTS[v]){$('#err').textContent="We couldn't find that guest ID. Try one of the demo IDs below.";return;}S.client=v;render();}
 function goPage(id){const P_=PAGES.find(x=>x.id===id);S.menu=null;if(P_&&P_.app){S.app=P_.app;if(P_.app==='forms')S.submitted=false;if(P_.app==='meet'){S.rail='teams';S.tab='agenda';}}else{S.app='site';S.page=id;}S.sel=null;render();window.scrollTo(0,0);}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if($('#uid')&&document.activeElement===$('#uid'))signin();if($('#cid')&&document.activeElement===$('#cid'))clientin();}});
 document.addEventListener('click',e=>{
@@ -516,8 +529,8 @@ document.addEventListener('click',e=>{
  switch(d.act){
   case'signin':signin();break;
   case'clientin':clientin();break;
-  case'signout':S.user=null;S.client=null;S.uid=null;S.door='choose';S.menu=null;S.panel=null;render();break;
-  case'restart':D=seed();Object.assign(S,{door:'choose',user:null,uid:null,client:null,app:'site',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null});render();toast('Demo restarted with the starting data.');break;
+  case'signout':S.user=null;S.client=null;S.investor=null;S.uid=null;S.door='choose';S.menu=null;S.panel=null;render();break;
+  case'restart':D=seed();Object.assign(S,{door:'choose',user:null,uid:null,client:null,investor:null,app:'site',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null});render();toast('Demo restarted with the starting data.');break;
   case'waffle':S.menu=S.menu==='waffle'?null:'waffle';render();break;
   case'acct':S.menu=S.menu==='acct'?null:'acct';render();break;
   case'feedback':S.panel=feedbackDlg;render();break;
