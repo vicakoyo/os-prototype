@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verst OS – Prototype v4</title>
+<title>Verst OS – Prototype v5</title>
 <style>
 :root{--theme:#036423;--theme2:#008037;--themeLight:#e6f2ea;--leaf:#589630;--n0:#ffffff;--n1:#faf9f8;--n2:#f3f2f1;--n3:#edebe9;--n4:#e1dfdd;--n6:#c8c6c4;--n8:#a19f9d;--n10:#605e5c;--n12:#323130;--red:#a4262c;--redBg:#fde7e9;--amber:#8a5d00;--amberBg:#fff4ce;--green:#0b6a0b;--greenBg:#dff6dd;--blue:#005a9e;--blueBg:#deecf9}
 *{box-sizing:border-box}
@@ -191,12 +191,12 @@ const STD=['Lead and scoping','Proposal','Contract and budget','Kick-off','Deliv
 const WEEKS=['9 Nov','16 Nov','23 Nov','30 Nov','7 Dec','14 Dec','21 Dec','28 Dec'];
 const PLATFORMS=[['Programme platform A','Country dashboards'],['Programme platform B','Cooker metering'],['Programme platform C','Schools programme'],['Programme platform D','Programme platform'],['dMRV V2','Monitoring platform']];
 const USERS={
- 'VST-001':{name:'Delivery Manager',title:'Delivery and Operations Manager',role:'staff'},
- 'VST-002':{name:'Director',title:'Director, CPD',role:'mgmt'},
- 'VST-003':{name:'Finance Lead',title:'Finance',role:'finance'},
- 'VST-004':{name:'HR Officer',title:'People and Operations',role:'hr'},
- 'VST-005':{name:'IT Admin',title:'IT Administrator',role:'admin'},
- 'VST-006':{name:'dMRV Lead',title:'dMRV Lead',role:'staff'}};
+ 'VC901':{name:'Delivery Manager',title:'Delivery and Operations Manager',role:'staff'},
+ 'VC902':{name:'Director',title:'Director, CPD',role:'mgmt'},
+ 'VC903':{name:'Finance Lead',title:'Finance',role:'finance'},
+ 'VC904':{name:'HR Officer',title:'People and Operations',role:'hr'},
+ 'VC905':{name:'IT Admin',title:'IT Administrator',role:'admin'},
+ 'VC906':{name:'dMRV Lead',title:'dMRV Lead',role:'staff'}};
 const CLIENTS={'CL-0001':'Client A','CL-0007':'Client F'};
 const INVESTORS={'INV-001':{name:'Sample impact investor',funds:['PRJ-0003','PRJ-0006']}};
 const PEOPLE=['Delivery Manager','Director','Finance Lead','CTO','Developer','IT Admin','dMRV Lead'];
@@ -272,6 +272,13 @@ function exceptions(){const o=[];D.projects.forEach(p=>{
  overdueInv(p).forEach(i=>o.push({p,t:'R',m:'Invoice due but not raised: '+i.m+' ('+usd(i.amt)+')'}));});
  pending().forEach(a=>o.push({p:prj(a.prj),t:'A',m:'Overspend awaiting approval: '+usd(a.amount)}));return o;}
 
+const CPD1=['Climate Advisory Services','Carbon Asset Management','Business Development','Verst Academy','CPD Operations'];
+function folderPath(p){const sec=p.sector+'. '+SECTORS[p.sector];
+ if(p.sl==='dMRV workstream')return '2. dMRV Workstream › 02 Projects › '+p.name;
+ if(p.sl==='Business Development')return '1. Carbon Project Development › Business Development › External › '+sec+' › '+p.name;
+ if(CPD1.includes(p.sl))return '1. Carbon Project Development › '+p.sl+' › '+sec+' › '+p.name;
+ return '5. R & D › '+p.name;}
+function subFolders(p){return p.sl==='Business Development'?['Meetings','Legal','Proposals']:['Admin › Legal','Admin › Finance','Admin › Meetings','Project Design › LSC','Project Design › MRV','Project Design › Finance','Library','Others'];}
 /* ========== RENDER ========== */
 function render(){
  const a=$('#app');
@@ -285,7 +292,7 @@ function render(){
  requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);});
  if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
 }
-const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v4</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
+const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v5</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
 
 /* ---- front door ---- */
 function door(){
@@ -294,11 +301,11 @@ function door(){
   <button class="choice" data-door="staff">${ic('person','s32')}<div><b>Employee</b><span class="d">Sign in with your work account</span></div></button>
   <button class="choice" data-door="client">${ic('building_bank','s32')}<div><b>Guest</b><span class="d">Client, partner or investor</span></div></button></div></div>`;
  if(S.door==='staff')return`<div class="door"><div class="dbox">${brand}<h1>Sign in</h1><p>Verst staff</p>
-  <input class="field" id="uid" placeholder="Employee number, e.g. VST-001" autocomplete="off">
+  <input class="field" id="uid" placeholder="Employee number, e.g. VC901" autocomplete="off">
   <div class="err" id="err"></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="signin">Sign in</button></div>
   <div class="note"><b>Demo employee numbers</b> – click one to fill it in:<div class="chips">${Object.entries(USERS).map(([k,u])=>`<button class="chipb" data-fill="${k}">${k} · ${esc(u.title)}</button>`).join('')}</div>
-  <div style="margin-top:10px">Demo only: no password is needed. In the live system each person signs in with their own named work account and two-step verification.</div></div></div></div>`;
+  <div style="margin-top:10px">Demo numbers only (real ones use the same VC format). No password is needed here. In the live system staff open Verst OS from the Verst Hub in Teams, already signed in with their own named work account and two-step verification.</div></div></div></div>`;
  return`<div class="door"><div class="dbox">${brand}<h1>Guest sign-in</h1><p>Clients, partners and investors</p>
   <input class="field" id="cid" placeholder="Guest ID, e.g. CL-0001 or INV-001" autocomplete="off">
   <div class="err" id="err"></div>
@@ -312,7 +319,7 @@ function suite(){const u=S.user;
  <div class="srch"><div>${ic('search','s16')}Search this site</div></div>
  <button class="sb" title="Settings">${ic('settings')}</button><button class="sb" title="Help">${ic('question_circle')}</button>
  <button class="sb" data-act="acct" title="Account" style="width:48px"><span class="av">${initials(u.name)}</span></button>
- ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['site','globe','Verst OS site','Projects, register and pages'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
+ ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['hub','home','Verst Hub','Your ID, onboarding, SOPs'],['site','globe','Verst OS site','Projects, register and pages'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
  ${S.menu==='acct'?`<div class="menu acct"><div class="row"><span class="av" style="width:48px;height:48px;background:var(--theme2);color:#fff;font-size:16px">${initials(u.name)}</span><div><b>${esc(u.name)}</b><div class="small">${esc(u.title)}</div><div class="small">${S.uid} · ${ROLE_LABEL[u.role]}</div></div></div><div style="margin-top:14px;text-align:right"><button class="dbtn" data-act="signout">${ic('sign_out','s16')} Sign out</button></div></div>`:''}
  </div>`;}
 
@@ -335,7 +342,7 @@ function home(){const c=comp(),ex=exceptions(),my=D.projects.filter(mine),u=S.us
  <div class="cols c21"><div><div class="wp"><h3>${ic('list')}My projects</h3>${my.length?`<table class="ls"><tr><th>PRJ</th><th>Project</th><th>Phase</th><th>Health</th><th>This week</th></tr>${my.map(p=>`<tr class="r" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}<div class="small">${p.lead===u.name?'Lead':'Deputy'}</div></td><td>${ph4(p)}</td><td>${hp(p.health)}</td><td>${updated(p)?'<span class="pill pG">Updated</span>':`<button class="dbtn" data-act="goform">Update</button>`}</td></tr>`).join('')}</table>`:'<p class="small">You are not lead or deputy on any project.</p>'}</div>
  <div class="wp"><h3>${ic('alert')}Announcements</h3><div class="small" style="margin-bottom:8px"><b style="color:var(--n12)">New Monday meeting format from 7 Dec</b> · 60 minutes, exceptions only. Agenda is in the team channel.</div><div class="small"><b style="color:var(--n12)">Holiday cover</b> · every project lead names a deputy by 16 Dec.</div></div></div>
  <div class="wp"><h3>${ic('apps_list')}Quick links</h3><div class="ql">
- ${[['folder','Project folders','One per PRJ number'],['document_text','Templates and SOPs','House style and SOPs'],['money','Expense claims','Log spend daily']].map(x=>`<button class="qlt" data-link="${x[1]}">${ic(x[0],'s24')}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}
+ ${[['home','Verst Hub','Your ID, onboarding and SOPs'],['folder','Project folders','Filed as SOP I sets out'],['document_text','Templates and SOPs','House style and SOPs'],['money','Expense claims','Log spend daily']].map(x=>`<button class="qlt" data-link="${x[1]}">${ic(x[0],'s24')}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}
  ${PLATFORMS.map(x=>`<button class="qlt" data-link="${x[0]}">${ic('globe','s24')}<b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}
  <div class="qlt off">${ic('money','s24')}<b>verstpay</b><span>Payroll moves after the Feb 2027 parallel run</span></div></div></div></div>`;}
 
@@ -369,9 +376,9 @@ function project(){const p=prj(S.prj),st=stg(p),PH=p.kind==='dmrv'?DMRV_PH:STD_P
  return`<div class="small" style="margin-bottom:6px"><a href="#" data-go="register">Project register</a> › ${p.id}</div>
  <div class="ptitle"><h1>${p.id} · ${esc(p.name)}</h1>${hp(p.health)}</div>
  <div class="how">${esc(p.client)} · client ID ${p.cid} · engagement ${p.eng}${lk.length?' · linked: '+lk.map(l=>`<a href="#" data-prj="${l.id}">${l.id}</a>`).join(', '):''} · ${p.dept} › ${p.sl} › sector ${p.sector}</div>
- <div class="cmd"><button ${ed?'':'disabled'} data-act="edititem">${ic('edit','s16')}Edit item</button><button ${ed?'':'disabled'} data-act="logspend">${ic('money','s16')}Log spend</button><button data-act="goform">${ic('clipboard_task_list_ltr','s16')}Weekly update</button><button data-act="docs">${ic('folder','s16')}Open folder</button><span class="sp"></span>${ph4(p)}</div>
+ <div class="cmd"><button ${ed?'':'disabled'} data-act="edititem">${ic('edit','s16')}Edit item</button><button ${ed?'':'disabled'} data-act="logspend">${ic('money','s16')}Log spend</button><button data-act="goform">${ic('clipboard_task_list_ltr','s16')}Weekly update</button><button data-act="pfolder">${ic('folder','s16')}Open folder</button><span class="sp"></span>${ph4(p)}</div>
  <div class="cols c3" style="margin-top:16px">
-  <div class="wp"><h3>${ic('task_list_ltr')}Stages ${p.kind==='dmrv'?'<span class="pill pA">Draft names – awaiting dMRV Lead</span>':''}</h3>${st.map((s,i)=>`<div class="stg ${i<p.stage?'d':i===p.stage?'n':''}"><span class="dot">${i<p.stage?'✓':i+1}</span>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}
+  <div class="wp"><h3>${ic('task_list_ltr')}Stages ${p.kind==='dmrv'?'<span class="pill pA">Draft names – awaiting dMRV Lead</span>':'<span class="pill pA">Engage and Agree per SOP II</span>'}</h3>${st.map((s,i)=>`<div class="stg ${i<p.stage?'d':i===p.stage?'n':''}"><span class="dot">${i<p.stage?'✓':i+1}</span>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}
    <div class="row" style="margin-top:12px"><button class="dbtn" ${p.stage&&ed?'':'disabled'} data-act="back">Step back</button><button class="pbtn" ${p.stage<st.length-1&&ed?'':'disabled'} data-act="advance">${ic('flash','s16')} Move to next stage</button></div></div>
   <div class="wp"><h3>${ic('data_bar_vertical')}Budget by week</h3><div class="chart">${WEEKS.map((w,i)=>`<div class="w"><i class="p" data-h="${100*p.plan[i]/mx}%" style="height:0"></i><i class="a ${p.act[i]>p.plan[i]?'o':''}" data-h="${100*p.act[i]/mx}%" style="height:0"></i></div>`).join('')}</div><div class="clab">${WEEKS.map((w,i)=>`<div class="${i===CUR?'c':''}">${w}</div>`).join('')}</div><div class="leg"><span><i style="background:#b7d9bf"></i>Planned</span><span><i style="background:var(--theme2)"></i>Actual</span><span><i style="background:var(--red)"></i>Over plan</span></div>
    <p class="small" style="margin-top:10px">Spent ${usd(p.spent)} of ${usd(p.budget)} · this week ${usd(p.act[CUR])} of ${usd(p.plan[CUR])}</p></div>
@@ -390,7 +397,8 @@ function project(){const p=prj(S.prj),st=stg(p),PH=p.kind==='dmrv'?DMRV_PH:STD_P
    <p class="small" style="margin-top:12px">Client finance contact: ${p.finContact?'recorded':'<span class="flag">required</span>'} · standby: ${p.finStandby?'recorded':'<span class="flag">required</span>'}</p></div>
   <div class="wp"><h3>${ic('calculator')}Close-out and pricing</h3><label class="f">Actual cost (USD)</label><input type="number" data-in="cost" value="${S.cost||p.spent}" style="width:100%"><label class="f">Price charged (USD)</label><input type="number" data-in="price" value="${S.price||p.contract}" style="width:100%">
    <p style="margin-top:12px"><b>${mk.toFixed(1)}%</b> markup · <b>${mg.toFixed(1)}%</b> margin</p><p class="small">40% markup = 28.6% margin; a 40% margin needs 66.7% markup. Rule to confirm with Finance Lead.</p></div>
- </div>`;}
+ </div>
+ <div class="wp"><h3>${ic('folder')}Project folder <span class="tag">SOP I</span></h3><p class="small">${esc(folderPath(p))}</p><div class="row" style="gap:6px">${subFolders(p).map(f=>`<button class="chipb" data-act="pfolder">${ic('folder','s16')} ${f}</button>`).join('')}</div><p class="small" style="margin-top:8px">Verst OS links to the folders SOP I already sets out. It does not create a second structure. Files are named YYYY-MM-DD - Verst Carbon - Title - vN.</p></div>`;}
 
 function mgmt(){const t=k=>D.projects.reduce((s,p)=>s+p[k],0),inv=D.projects.flatMap(p=>overdueInv(p).map(i=>({p,i}))),mx=Math.max(...D.projects.map(p=>Math.max(p.budget,p.spent)),1);
  return title('mgmt','Management view','All projects, all income and spend. Management and Finance only')+
@@ -511,6 +519,7 @@ document.addEventListener('click',e=>{
  if(d.go){goPage(d.go);return;}
  if(d.prj||d.prjsite){if(!['staff','mgmt','finance','admin'].includes(role())){toast('Project pages are for project staff.');return;}S.app='site';S.page='project';S.prj=d.prj||d.prjsite;S.cost='';S.price='';S.panel=null;render();window.scrollTo(0,0);return;}
  if(d.view){S.view=d.view;render();return;}
+ if(d.appgo==='hub'){S.menu=null;render();toast('In the live system this opens the <b>Verst Hub</b> in Teams: your Verst ID, onboarding and the CPD SOPs. Leave will live there once its time-off section opens.');return;}
  if(d.appgo){S.menu=null;S.app=d.appgo;if(d.appgo==='forms')S.submitted=false;if(d.appgo==='meet')S.rail='teams';render();return;}
  if(d.rail){S.rail=d.rail;render();return;}
  if(d.tab){S.tab=d.tab;render();return;}
@@ -539,7 +548,8 @@ document.addEventListener('click',e=>{
   case'closepanel':S.panel=null;render();break;
   case'openall':document.querySelectorAll('main details').forEach(x=>x.open=true);break;
   case'closeall':document.querySelectorAll('main details').forEach(x=>x.open=false);break;
-  case'docs':toast('In the live system this opens the document library: one folder per PRJ number with 01 Engage, 02 Agree, 03 Deliver and 04 Close.');break;
+  case'docs':toast('In the live system this opens the CPD document library, filed as SOP I sets out: area of work › service line › sector › project.');break;
+  case'pfolder':toast('In the live system this opens <b>'+esc(folderPath(p))+'</b>');break;
   case'newprj':toast('New opens a short form. The PRJ number is given automatically.');break;
   case'grid':toast('Grid view lets you edit many rows at once, like a spreadsheet.');break;
   case'share':toast('Sharing stays inside Verst. External sharing is switched off for this site.');break;
