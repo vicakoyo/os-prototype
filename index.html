@@ -4,477 +4,565 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verst OS – Clickable Prototype v1</title>
+<title>Verst OS – Prototype v2</title>
 <style>
-:root{--forest:#036423;--green:#008037;--leaf:#589630;--mint:#e8f3ea;--ink:#1d2a22;--muted:#5d6b62;--line:#dfe6e1;--bg:#f4f7f4;--card:#fff;--amber:#b97d00;--amberbg:#fff4d6;--red:#b8322a;--redbg:#fde7e5;--grey:#eef1ef}
+:root{--theme:#036423;--theme2:#008037;--themeLight:#e6f2ea;--leaf:#589630;--n0:#ffffff;--n1:#faf9f8;--n2:#f3f2f1;--n3:#edebe9;--n4:#e1dfdd;--n6:#c8c6c4;--n8:#a19f9d;--n10:#605e5c;--n12:#323130;--red:#a4262c;--redBg:#fde7e9;--amber:#8a5d00;--amberBg:#fff4ce;--green:#0b6a0b;--greenBg:#dff6dd;--blue:#005a9e;--blueBg:#deecf9}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Aptos Narrow","Aptos","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:14px;color:var(--ink);background:var(--bg)}
-button{font:inherit;cursor:pointer}
-input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-textarea{width:100%;min-height:60px;resize:vertical}
-a{color:var(--green)}
-.btn{background:var(--green);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;transition:background .15s,transform .1s}
-.btn:hover{background:var(--forest)}.btn:active{transform:scale(.97)}
-.btn.ghost{background:#fff;color:var(--forest);border:1px solid var(--line)}.btn.ghost:hover{background:var(--mint)}
-.btn.sm{padding:5px 10px;font-size:12.5px}
-.btn.red{background:var(--red)}
-.btn[disabled]{background:#b9c4bd;cursor:not-allowed;transform:none}
-.banner{background:#fff8e1;border-bottom:1px solid #f0dca0;color:#6b5300;font-size:12.5px;padding:6px 18px;text-align:center}
-header{background:var(--forest);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px}
-header .logo{font-weight:800;font-size:19px;letter-spacing:.3px}
-header .logo span{color:#bfe3c4;font-weight:600}
-header .pill{background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;font-size:12px}
-header .sp{flex:1}
-header select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
-header select option{color:var(--ink)}
-header .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-header .btn.ghost:hover{background:rgba(255,255,255,.12)}
-.shell{display:flex;min-height:calc(100vh - 86px)}
-nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:12px 8px;flex-shrink:0}
-nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:14px 10px 6px}
-nav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px 10px;color:var(--ink);transition:background .15s}
-nav button:hover{background:var(--mint)}
-nav button.on{background:var(--green);color:#fff}
-nav button.locked{color:#9aa69f}
-nav .tg{margin-left:auto;white-space:nowrap;font-size:10.5px;border-radius:10px;padding:1px 7px;background:var(--grey);color:var(--muted)}
-nav button.on .tg{background:rgba(255,255,255,.2);color:#fff}
-main{flex:1;padding:22px 26px;min-width:0;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h1{font-size:22px;margin:0 0 4px;color:var(--forest)}
-h2{font-size:16px;margin:0 0 10px;color:var(--forest)}
-h3{font-size:14px;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 18px}
-.builds{display:inline-block;font-size:12px;background:var(--mint);color:var(--forest);border-radius:12px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-weight:500}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi .n{font-size:26px;font-weight:800;color:var(--forest)}.kpi .l{color:var(--muted);font-size:12.5px}
-table{width:100%;border-collapse:collapse}
-th{background:var(--forest);color:#fff;text-align:left;font-weight:600;font-size:12.5px;padding:8px 10px}
-td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
-tr.click{cursor:pointer;transition:background .12s}tr.click:hover{background:var(--mint)}
-.chip{display:inline-block;border-radius:12px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
-.G{background:#dff1e2;color:var(--forest)}.A{background:var(--amberbg);color:var(--amber)}.R{background:var(--redbg);color:var(--red)}
-.chip.grey{background:var(--grey);color:var(--muted)}
-.muted{color:var(--muted)}.small{font-size:12.5px}
-.flag{color:var(--red);font-weight:600}
+input[type=radio],input[type=checkbox]{accent-color:var(--theme2)}
+body{margin:0;font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--n12);background:var(--n1)}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:var(--n12);border:1px solid var(--n8);border-radius:2px;padding:6px 8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--theme2);outline-offset:-1px;border-color:transparent}
+textarea{width:100%;min-height:64px;resize:vertical}
+a{color:var(--theme2);text-decoration:none}a:hover{text-decoration:underline}
+.ic{display:inline-flex;width:20px;height:20px;flex-shrink:0}.ic svg{width:100%;height:100%;fill:currentColor}
+.ic.s16{width:16px;height:16px}.ic.s24{width:24px;height:24px}.ic.s32{width:32px;height:32px}.ic.s48{width:48px;height:48px}
+/* demo strip */
+.demo{background:#fff4ce;color:#5c4500;font-size:12px;display:flex;align-items:center;gap:12px;padding:4px 14px;border-bottom:1px solid #f1d991}
+.demo .sp{flex:1}.demo button{background:none;border:0;color:#5c4500;font-weight:600;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px}.demo button:hover{background:#f7e7a8}
+/* buttons */
+.pbtn{background:var(--theme2);color:#fff;border:1px solid var(--theme2);border-radius:2px;padding:6px 16px;font-weight:600;min-height:32px}
+.pbtn:hover{background:var(--theme)}.pbtn[disabled]{background:var(--n3);border-color:var(--n3);color:var(--n8);cursor:default}
+.dbtn{background:#fff;border:1px solid var(--n8);border-radius:2px;padding:6px 16px;font-weight:600;min-height:32px}.dbtn:hover{background:var(--n2)}
+.dbtn[disabled]{color:var(--n8);border-color:var(--n4);cursor:default;background:#fff}
+.lbtn{background:none;border:0;color:var(--theme2);padding:0;font-weight:600}
+/* front door */
+.door{min-height:calc(100vh - 29px);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e6f2ea,#f6faf7 55%,#fff)}
+.dbox{background:#fff;width:440px;max-width:94vw;padding:40px 44px;box-shadow:0 6px 24px rgba(0,0,0,.12);border-radius:4px;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--theme)}
+.brand .tile{width:34px;height:34px;border-radius:6px;background:var(--theme2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.dbox h1{font-size:24px;font-weight:600;margin:26px 0 6px}.dbox p{color:var(--n10);margin:0 0 18px;font-size:13.5px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--n4);border-radius:4px;padding:14px 16px;margin-bottom:10px;transition:all .15s}
+.choice:hover{border-color:var(--theme2);background:var(--themeLight)}
+.choice b{display:block;font-size:15px}.choice span.d{font-size:12.5px;color:var(--n10)}
+.choice .ic{color:var(--theme2)}
+.field{width:100%;border:0;border-bottom:1px solid var(--n8);border-radius:0;padding:8px 2px;font-size:15px;margin:6px 0 4px}
+.field:focus{outline:0;border-bottom:2px solid var(--theme2)}
+.err{color:var(--red);font-size:12.5px;min-height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipb{border:1px solid var(--n4);background:var(--n1);border-radius:14px;padding:3px 10px;font-size:12px}.chipb:hover{border-color:var(--theme2);background:var(--themeLight)}
+.note{font-size:12px;color:var(--n10);background:var(--n1);border-left:3px solid var(--n6);padding:8px 10px;margin-top:18px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 16px;flex-wrap:wrap}
-.tabs button{background:none;border:0;padding:8px 12px;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
-.tabs button.on{color:var(--forest);border-color:var(--green)}
-.crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
-.crumb b{color:var(--ink);font-weight:600}
-/* phase stepper */
-.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
-.ph{position:relative;background:var(--grey);border-radius:6px;padding:8px 10px;font-weight:700;color:var(--muted);text-align:center;transition:all .4s}
-.ph.done{background:#cfe8d3;color:var(--forest)}.ph.now{background:var(--green);color:#fff;box-shadow:0 0 0 3px #bfe3c4}
-.stages{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.st{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);transition:all .35s}
-.st .dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--grey);color:var(--muted);flex-shrink:0;transition:all .35s}
-.st.done .dot{background:var(--leaf);color:#fff}.st.now{border-color:var(--green);background:var(--mint)}.st.now .dot{background:var(--green);color:#fff}
-.st .phn{margin-left:auto;font-size:11.5px;color:var(--muted)}
-/* bars */
-.bar{height:10px;background:var(--grey);border-radius:6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--leaf);border-radius:6px;transition:width .8s ease}
-.bar>i.over{background:var(--red)}
-.wkchart{display:flex;gap:10px;align-items:flex-end;height:150px;padding:10px 0;border-bottom:1px solid var(--line)}
-.wk{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;position:relative}
-.wk .p,.wk .a{flex:1;border-radius:4px 4px 0 0;transition:height .8s ease}
-.wk .p{background:#cfe8d3}.wk .a{background:var(--green)}.wk .a.over{background:var(--red)}
-.wklab{display:flex;gap:10px}.wklab div{flex:1;text-align:center;font-size:11.5px;color:var(--muted)}
-.wklab div.cur{color:var(--forest);font-weight:700}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-/* gauge */
-.gauge{position:relative;height:18px;background:var(--grey);border-radius:10px;overflow:visible;margin:10px 0 22px}
-.gauge>i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--leaf),var(--green));transition:width 1s ease}
-.gauge .tgt{position:absolute;top:-4px;height:26px;border-left:2px dashed var(--forest)}
-.gauge .tgt span{position:absolute;top:27px;left:-18px;font-size:11px;color:var(--forest);white-space:nowrap}
+/* suite bar */
+.suite{height:48px;background:var(--theme);color:#fff;display:flex;align-items:center;gap:6px;padding-right:8px}
+.suite .wf{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff}.suite .wf:hover,.suite .sb:hover{background:rgba(255,255,255,.15)}
+.suite .app{font-weight:600;font-size:16px;padding:0 10px}
+.suite .srch{flex:1;display:flex;justify-content:center}
+.suite .srch div{width:min(468px,40vw);height:32px;background:rgba(255,255,255,.92);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--n10);font-size:13.5px}
+.suite .sb{width:40px;height:48px;background:none;border:0;color:#fff;display:flex;align-items:center;justify-content:center}
+.av{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--theme);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.menu{position:absolute;background:#fff;color:var(--n12);box-shadow:0 6px 18px rgba(0,0,0,.18);border-radius:4px;z-index:20;animation:up .15s}
+.waffle{top:48px;left:0;width:300px;padding:14px}
+.waffle h4{margin:0 0 10px;font-size:13px;color:var(--n10);font-weight:600}
+.wapp{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:9px 8px;border-radius:4px;text-align:left}.wapp:hover{background:var(--n2)}
+.wapp .ic{color:var(--theme2)}
+.acct{top:48px;right:8px;width:290px;padding:16px}
+/* site */
+.sitehead{background:#fff;border-bottom:1px solid var(--n3);display:flex;align-items:center;gap:14px;padding:14px 24px}
+.slogo{width:48px;height:48px;border-radius:4px;background:var(--theme2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.sitehead h2{margin:0;font-size:20px;font-weight:600}.sitehead .meta{font-size:12px;color:var(--n10)}
+.sitehead .rt{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--n10);align-items:center}
+.shell{display:flex;min-height:calc(100vh - 29px - 48px - 77px)}
+nav.ln{width:220px;background:#fff;border-right:1px solid var(--n3);padding:8px 0;flex-shrink:0}
+nav.ln button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;text-align:left;padding:8px 18px;font-size:14px;position:relative}
+nav.ln button:hover{background:var(--n2)}
+nav.ln button.on{font-weight:600;background:var(--n2)}nav.ln button.on:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--theme2)}
+nav.ln .ic{color:var(--n10)}nav.ln button.on .ic{color:var(--theme2)}
+nav.ln .tg{margin-left:auto;font-size:10.5px;color:var(--n10);background:var(--n2);border-radius:8px;padding:0 6px;font-weight:400}
+nav.ln hr{border:0;border-top:1px solid var(--n3);margin:8px 12px}
+main{flex:1;min-width:0;padding:20px 28px 40px;animation:up .2s}
+.ptitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ptitle h1{font-size:24px;font-weight:600;margin:0}
+.tag{font-size:11px;border-radius:10px;padding:1px 8px;background:var(--n2);color:var(--n10)}
+.how{font-size:12px;color:var(--n10);margin:4px 0 16px;display:flex;align-items:center;gap:4px}
+.cmd{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--n3);margin:0 -28px 0;padding:0 20px;height:44px;background:#fff}
+.cmd button{background:none;border:0;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:2px;font-size:14px}
+.cmd button:hover{background:var(--n2)}.cmd button .ic{color:var(--theme2)}.cmd button[disabled]{color:var(--n8);cursor:default;background:none}.cmd button[disabled] .ic{color:var(--n8)}
+.cmd .sp{flex:1}
+.views{display:flex;gap:4px;margin:12px 0 6px;flex-wrap:wrap}
+.views button{background:none;border:0;padding:6px 10px;border-bottom:2px solid transparent;font-weight:600;color:var(--n10)}
+.views button.on{color:var(--n12);border-color:var(--theme2)}
+/* list */
+table.ls{width:100%;border-collapse:collapse;background:#fff}
+table.ls th{text-align:left;font-weight:600;font-size:12.5px;color:var(--n12);padding:10px 10px;border-bottom:1px solid var(--n3);white-space:nowrap}
+table.ls td{padding:9px 10px;border-bottom:1px solid var(--n3);vertical-align:middle;font-size:13.5px}
+table.ls tr.r:hover td{background:var(--n2)}table.ls tr.r{cursor:pointer}
+table.ls tr.sel td{background:var(--themeLight)}
+.small{font-size:12px;color:var(--n10)}
+.pill{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pG{background:var(--greenBg);color:var(--green)}.pA{background:var(--amberBg);color:var(--amber)}.pR{background:var(--redBg);color:var(--red)}.pB{background:var(--blueBg);color:var(--blue)}.pN{background:var(--n2);color:var(--n10)}
+.ph4{display:inline-flex;gap:2px}.ph4 i{font-style:normal;font-size:11px;padding:2px 7px;background:var(--n2);color:var(--n8)}
+.ph4 i:first-child{border-radius:10px 0 0 10px}.ph4 i:last-child{border-radius:0 10px 10px 0}
+.ph4 i.d{background:#cfe8d3;color:var(--theme)}.ph4 i.n{background:var(--theme2);color:#fff;font-weight:600}
+.flag{color:var(--red);font-weight:600}
+/* web parts */
+.wp{background:#fff;border:1px solid var(--n3);border-radius:4px;padding:16px 18px;margin-bottom:16px}
+.wp h3{margin:0 0 12px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.cols{display:grid;gap:16px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(max-width:1100px){.c3,.c4,.c21{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi b{display:block;font-size:26px;font-weight:600;color:var(--theme)}.kpi span{font-size:12.5px;color:var(--n10)}
+.ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.qlt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--n1);border:1px solid var(--n3);border-radius:4px;padding:12px;text-align:left}
+.qlt:hover{background:var(--n2)}.qlt .ic{color:var(--theme2)}.qlt b{font-weight:600;font-size:13px}.qlt span{font-size:11.5px;color:var(--n10)}
+.qlt.off{opacity:.55;cursor:default}
+.bar{height:8px;background:var(--n3);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf);transition:width .8s}.bar i.o{background:var(--red)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:140px;border-bottom:1px solid var(--n4);padding-top:6px}
+.chart .w{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%}.chart .w i{flex:1;transition:height .8s}
+.chart .p{background:#b7d9bf}.chart .a{background:var(--theme2)}.chart .a.o{background:var(--red)}
+.clab{display:flex;gap:12px}.clab div{flex:1;text-align:center;font-size:11px;color:var(--n10)}.clab div.c{font-weight:700;color:var(--n12)}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--n10);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.stg{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--n2);font-size:13.5px}
+.stg .dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--n2);color:var(--n10);flex-shrink:0}
+.stg.d .dot{background:var(--leaf);color:#fff}.stg.n{font-weight:600}.stg.n .dot{background:var(--theme2);color:#fff;box-shadow:0 0 0 3px #cfe8d3}
+.stg .phn{margin-left:auto;font-size:11.5px;color:var(--n10);font-weight:400}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--n2)}
+.bx{width:20px;height:20px;border-radius:2px;border:1px solid var(--n10);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}.bx.y{background:var(--theme2);border-color:var(--theme2)}
+.lock{text-align:center;padding:70px 20px}.lock .ic{color:var(--n8)}
+.lock h1{font-size:28px;font-weight:600;margin:16px 0 8px}
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:30;display:flex;justify-content:flex-end}
+.panel{width:440px;max-width:100vw;background:#fff;height:100%;box-shadow:-6px 0 20px rgba(0,0,0,.15);padding:22px 24px;overflow:auto;animation:sl .2s}
+@keyframes sl{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.panel h2{margin:0 0 16px;font-size:20px;font-weight:600;display:flex;align-items:center}.panel h2 button{margin-left:auto;background:none;border:0}
+label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:flex;align-items:center;justify-content:center}
+.dialog>div{background:#fff;width:520px;max-width:94vw;padding:24px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .2s}
+/* meetings app */
+.mt{display:flex;min-height:calc(100vh - 29px - 48px)}
+.rail{width:68px;background:#ebebeb;display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.rail button{width:64px;background:none;border:0;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--n10);border-radius:4px;position:relative}
+.rail button:hover{background:#e0e0e0}.rail button.on{color:var(--theme2);font-weight:600}.rail button.on:before{content:"";position:absolute;left:-2px;top:10px;bottom:10px;width:3px;background:var(--theme2);border-radius:2px}
+.rail .badge{position:absolute;top:4px;right:14px;background:var(--red);color:#fff;border-radius:8px;font-size:10px;padding:0 5px}
+.tlist{width:250px;background:#f5f5f5;border-right:1px solid var(--n3);padding:14px 0}
+.tlist h4{margin:0 16px 10px;font-size:16px}
+.tlist .tm{padding:6px 16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tlist .ch{padding:6px 16px 6px 44px;font-size:13.5px;background:none;border:0;width:100%;text-align:left}
+.tlist .ch:hover{background:#ebebeb}.tlist .ch.on{background:#fff;font-weight:600}
+.cmain{flex:1;min-width:0;background:#fff;display:flex;flex-direction:column}
+.chead{padding:12px 20px 0;border-bottom:1px solid var(--n3)}
+.chead h2{margin:0 0 6px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ctabs{display:flex;gap:4px}.ctabs button{background:none;border:0;padding:8px 10px;border-bottom:3px solid transparent;color:var(--n10);font-weight:600}
+.ctabs button.on{color:var(--n12);border-color:var(--theme2)}
+.cbody{padding:18px 22px;overflow:auto;flex:1;background:var(--n1)}
+.post{background:#fff;border:1px solid var(--n3);border-radius:4px;padding:14px 16px;margin-bottom:12px;max-width:760px}
+.post .who{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}.post .who .av{width:28px;height:28px;background:var(--theme2);color:#fff;font-size:11px}
+.card{border:1px solid var(--n4);border-radius:4px;padding:12px 14px;background:#fff}
+.card h4{margin:0 0 6px;font-size:14.5px;display:flex;gap:8px;align-items:center}
+/* forms app */
+.fm{min-height:calc(100vh - 29px - 48px);background:#e6f2ea;padding:30px 16px}
+.fcard{max-width:720px;margin:0 auto 14px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.fcard .band{height:10px;background:var(--theme2)}
+.fcard .in{padding:22px 28px}
+.fcard h1{font-size:24px;margin:0 0 6px;font-weight:600}
+.q{margin-bottom:22px}.q .qt{font-weight:600;margin-bottom:8px}.q .qt em{color:var(--red);font-style:normal}
+.opt{display:flex;align-items:center;gap:8px;padding:5px 0}
 /* tree */
-details{margin-left:16px;border-left:1px dashed #c9d6cc;padding-left:10px}
-details.z{margin-left:0;border:0;padding:0}
-summary{cursor:pointer;padding:5px 6px;border-radius:6px;list-style:none;display:flex;align-items:center;gap:8px}
+details{margin-left:16px;border-left:1px solid var(--n4);padding-left:10px}details.z{margin-left:0;border:0;padding:0}
+summary{cursor:pointer;padding:5px 6px;list-style:none;display:flex;align-items:center;gap:8px;border-radius:2px}
 summary::-webkit-details-marker{display:none}
-summary:before{content:"▸";color:var(--green);transition:transform .2s;display:inline-block;width:10px}
-details[open]>summary:before{transform:rotate(90deg)}
-summary:hover{background:var(--mint)}
-.lvl{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--leaf);border-radius:4px;padding:1px 6px}
-.lvl.z{background:var(--forest)}.lvl.d{background:var(--green)}.lvl.s{background:#8aa991}
-.leaf{margin-left:26px;padding:4px 8px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
-.leaf:hover{background:var(--mint)}
-.ext summary{color:var(--muted)}
-/* door */
-.door{max-width:960px;margin:40px auto;padding:0 20px;animation:fade .3s}
-.door h1{font-size:30px;text-align:center}
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
-.dcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,box-shadow .2s}
-.dcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(3,100,35,.1)}
-.dcard .rb{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.link{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--muted);font-size:13px}
-.link b{background:var(--mint);color:var(--forest);padding:4px 10px;border-radius:12px}
-.lock{text-align:center;padding:60px 20px}
-.lock .ic{font-size:44px}
-.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff;transition:all .15s;text-align:left;width:100%}
-.tile:hover{border-color:var(--green);background:var(--mint)}
-.tile.off{opacity:.55;cursor:default}
-.tile b{display:block}.tile span{font-size:12px;color:var(--muted)}
-.ex{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
-.ex:last-child{border:0}
-.cell{width:100%;border:0;border-radius:6px;padding:6px;font-weight:600;font-size:12px}
-.cell.C{background:var(--redbg);color:var(--red)}.cell.P{background:var(--amberbg);color:var(--amber)}.cell.Av{background:#dff1e2;color:var(--forest)}
-.check{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.check .bx{width:22px;height:22px;border-radius:5px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;transition:all .25s;flex-shrink:0}
-.check .bx.y{background:var(--green);border-color:var(--green)}
-.folder{padding:6px 10px;border-radius:6px;cursor:pointer}.folder:hover{background:var(--mint)}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--forest);color:#fff;padding:11px 18px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s ease;z-index:9;max-width:560px;text-align:center}
+summary .cv{transition:transform .2s;color:var(--n10)}details[open]>summary .cv{transform:rotate(90deg)}
+summary:hover{background:var(--n2)}
+.lvl{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--n10);border:1px solid var(--n4);border-radius:3px;padding:0 5px}
+.leaf{margin-left:26px;padding:5px 8px;cursor:pointer;display:flex;gap:8px;align-items:center;border-radius:2px}.leaf:hover{background:var(--n2)}
+/* client portal */
+.cp header{background:#fff;border-bottom:3px solid var(--theme2);display:flex;align-items:center;gap:14px;padding:12px 24px}
+.cp main{max-width:1040px;margin:0 auto}
+.cph{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+.cph div{text-align:center;padding:7px;border-radius:4px;background:var(--n2);color:var(--n8);font-weight:600;font-size:13px}
+.cph div.d{background:#cfe8d3;color:var(--theme)}.cph div.n{background:var(--theme2);color:#fff}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--n12);color:#fff;padding:11px 18px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s;z-index:50;max-width:600px;text-align:center;font-size:13.5px}
 #toast.show{transform:translateX(-50%) translateY(0)}
-.client header{background:#fff;color:var(--forest);border-bottom:3px solid var(--green)}
-.client header .pill{background:var(--mint)}
-.client header .btn.ghost{color:var(--forest);border-color:var(--line)}
-.flash{animation:flash 1.2s ease}
-@keyframes flash{0%{background:#fff6c2}100%{background:transparent}}
-label.f{display:block;font-weight:600;font-size:12.5px;margin:10px 0 4px}
-.radios{display:flex;gap:8px}
-.radios label{border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
-.radios input{margin-right:5px}
+.flash{animation:fl 1.4s}@keyframes fl{0%{background:#fff6c2}100%{background:transparent}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast"></div>
 <script>
-/* ============ REFERENCE DATA ============ */
-const TODAY='2026-12-02', WEEK_START='2026-11-30';
+const ICONS={"add": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2.5c.28 0 .5.22.5.5v6.5H17a.5.5 0 0 1 0 1h-6.5V17a.5.5 0 0 1-1 0v-6.5H3a.5.5 0 0 1 0-1h6.5V3c0-.28.22-.5.5-.5\"/></svg>", "alert": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2a5.9 5.9 0 0 1 5.98 5.36l.02.22v3.82l.92 2.22.06.17.01.08.01.13a1 1 0 0 1-.75.97l-.11.02L16 15h-3.5v.17a2.5 2.5 0 0 1-5 0V15H4l-.26-.03-.13-.04a1 1 0 0 1-.6-1.05l.02-.13.05-.13L4 11.4V7.57A5.9 5.9 0 0 1 10 2m1.5 13h-3v.15a1.5 1.5 0 0 0 1.36 1.34l.14.01c.78 0 1.42-.6 1.5-1.36zM10 3a4.9 4.9 0 0 0-4.98 4.38L5 7.6v3.9l-.04.2L4 14h12l-.96-2.3-.04-.2V7.61A4.9 4.9 0 0 0 10 3\"/></svg>", "apps_list": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M2 3.5C2 2.67 2.67 2 3.5 2h1C5.33 2 6 2.67 6 3.5v1C6 5.33 5.33 6 4.5 6h-1A1.5 1.5 0 0 1 2 4.5zM3.5 3a.5.5 0 0 0-.5.5v1c0 .28.22.5.5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM2 9.5C2 8.67 2.67 8 3.5 8h1C5.33 8 6 8.67 6 9.5v1c0 .83-.67 1.5-1.5 1.5h-1A1.5 1.5 0 0 1 2 10.5zM3.5 9a.5.5 0 0 0-.5.5v1c0 .28.22.5.5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM2 15.5c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v1c0 .83-.67 1.5-1.5 1.5h-1A1.5 1.5 0 0 1 2 16.5zm1.5-.5a.5.5 0 0 0-.5.5v1c0 .28.22.5.5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM8 4.5c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 6c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 6c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5\"/></svg>", "arrow_export": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M2.5 4c.28 0 .5.22.5.5v11a.5.5 0 0 1-1 0v-11c0-.28.22-.5.5-.5M5 10c0-.28.22-.5.5-.5h10.8l-3.15-3.15a.5.5 0 0 1 .7-.7l4 4a.5.5 0 0 1 0 .7l-4 4a.5.5 0 0 1-.7-.7l3.14-3.15H5.5A.5.5 0 0 1 5 10\"/></svg>", "arrow_sync": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M11.41 3.64a.5.5 0 0 0 0-.71L9.3.8a.5.5 0 0 0-.7.7l1 1a7.5 7.5 0 0 0-4.08 13.5.5.5 0 0 0 .6-.8A6.5 6.5 0 0 1 10.14 3.5L8.59 5.04a.5.5 0 0 0 .7.7zM8.6 16.36a.5.5 0 0 0 0 .71l2.12 2.12a.5.5 0 0 0 .7-.7l-1-1a7.5 7.5 0 0 0 4.07-13.5.5.5 0 1 0-.59.8q.37.28.7.61a6.5 6.5 0 0 1-4.73 11.1l1.55-1.55a.5.5 0 1 0-.7-.7z\"/></svg>", "attach": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"m4.83 10.48 5.65-5.65a3 3 0 0 1 4.25 4.24L8 15.8a1.5 1.5 0 0 1-2.12-2.12l6-6.01a.5.5 0 1 0-.7-.71l-6 6.01a2.5 2.5 0 0 0 3.53 3.54l6.71-6.72a4 4 0 1 0-5.65-5.66L4.12 9.78a.5.5 0 0 0 .7.7\"/></svg>", "building_bank": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 5.87a.83.83 0 1 0 0-1.66.83.83 0 0 0 0 1.66m6 7.47V8h.1a.92.92 0 0 0 .52-1.67l-5.85-4.15a1.3 1.3 0 0 0-1.54 0L3.38 6.33A.92.92 0 0 0 3.9 8H4v5.34c-.6.38-1 1.06-1 1.83v1.33c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-1.33c0-.77-.4-1.45-1-1.83M9.8 3a.3.3 0 0 1 .4 0l5.63 4H4.17zM15 8v5h-2V8zM5 13V8h2v5H5m.17 1h9.66c.65 0 1.17.52 1.17 1.17V16H4v-.83c0-.65.52-1.17 1.17-1.17m4.33-1H8V8h1.5zm1 0V8H12v5z\"/></svg>", "calculator": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M8 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0m0 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0m5-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-4-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0M7.5 4C6.67 4 6 4.67 6 5.5v1C6 7.33 6.67 8 7.5 8h5c.83 0 1.5-.67 1.5-1.5v-1c0-.83-.67-1.5-1.5-1.5zM7 5.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v1a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5zm9 10a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 15.5v-11A2.5 2.5 0 0 1 6.5 2h7A2.5 2.5 0 0 1 16 4.5zm-1-11c0-.83-.67-1.5-1.5-1.5h-7C5.67 3 5 3.67 5 4.5v11c0 .83.67 1.5 1.5 1.5h7c.83 0 1.5-.67 1.5-1.5z\"/></svg>", "calendar_ltr": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2m4-5.5A2.5 2.5 0 0 0 14.5 3h-9A2.5 2.5 0 0 0 3 5.5v9A2.5 2.5 0 0 0 5.5 17h9a2.5 2.5 0 0 0 2.5-2.5zM4 7h12v7.5c0 .83-.67 1.5-1.5 1.5h-9A1.5 1.5 0 0 1 4 14.5zm1.5-3h9c.83 0 1.5.67 1.5 1.5V6H4v-.5C4 4.67 4.67 4 5.5 4\"/></svg>", "chat_multiple": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M8.54 2a6.5 6.5 0 0 0-5.68 9.67l-.8 2.08a1 1 0 0 0 1.21 1.32l2.49-.7q1.27.62 2.78.63a6.5 6.5 0 1 0 0-13m-5.5 6.5a5.5 5.5 0 1 1 3 4.9l-.18-.09-2.86.8.97-2.53-.13-.21a5.5 5.5 0 0 1-.8-2.87M11.5 18a6.5 6.5 0 0 1-4.93-2.26 8 8 0 0 0 1.76.26 5.5 5.5 0 0 0 5.67.4l.18-.09 2.86.8-.97-2.53.13-.21a5.5 5.5 0 0 0-.16-5.98q-.02-.91-.24-1.76a6.5 6.5 0 0 1 1.38 8.04l.8 2.08a1 1 0 0 1-1.21 1.32l-2.49-.7q-1.28.61-2.78.63\"/></svg>", "checkmark": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M3.37 10.17a.5.5 0 0 0-.74.66l4 4.5c.19.22.52.23.72.02l10.5-10.5a.5.5 0 0 0-.7-.7L7.02 14.27z\"/></svg>", "checkmark_circle": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0\"/></svg>", "chevron_down": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M15.85 7.65c.2.2.2.5 0 .7l-5.46 5.49a.55.55 0 0 1-.78 0L4.15 8.35a.5.5 0 1 1 .7-.7L10 12.8l5.15-5.16c.2-.2.5-.2.7 0\"/></svg>", "chevron_right": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7\"/></svg>", "clipboard_task_list_ltr": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9.35 7.85a.5.5 0 0 0-.7-.7l-1.42 1.4-.4-.35a.5.5 0 0 0-.67.73l.75.69c.2.18.5.17.7-.02zm0 4.3c.2.2.2.5 0 .7L7.6 14.6a.5.5 0 0 1-.69.02l-.75-.69a.5.5 0 0 1 .68-.73l.4.36 1.4-1.41c.2-.2.52-.2.71 0m1.65.6a.5.5 0 0 0 0 1h2.5a.5.5 0 0 0 0-1zm-.5-4.5c0-.28.22-.5.5-.5h2.5a.5.5 0 0 1 0 1H11a.5.5 0 0 1-.5-.5M8.5 2c-.65 0-1.2.42-1.41 1H5.5C4.67 3 4 3.67 4 4.5v12c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-12c0-.83-.67-1.5-1.5-1.5h-1.59c-.2-.58-.76-1-1.41-1zM8 3.5c0-.28.22-.5.5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M5.5 4h1.59c.2.58.76 1 1.41 1h3c.65 0 1.2-.42 1.41-1h1.59c.28 0 .5.22.5.5v12a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-12c0-.28.22-.5.5-.5\"/></svg>", "comment": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10.48 13.84h4.92c.9 0 1.6-.71 1.6-1.56V5.57C17 4.7 16.3 4 15.4 4H4.6C3.7 4 3 4.71 3 5.57v6.7c0 .86.7 1.57 1.6 1.57h1.6V17zM6.8 17.8a1 1 0 0 1-1.4-.2 1 1 0 0 1-.2-.59v-2.17h-.6A2.6 2.6 0 0 1 2 12.28V5.57A2.6 2.6 0 0 1 4.6 3h10.8C16.84 3 18 4.15 18 5.57v6.7a2.6 2.6 0 0 1-2.6 2.57h-4.59z\"/></svg>", "data_bar_vertical": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M5 3a2 2 0 0 0-2 2v10a2 2 0 1 0 4 0V5a2 2 0 0 0-2-2M4 5a1 1 0 0 1 2 0v10a1 1 0 1 1-2 0zm4 3a2 2 0 1 1 4 0v7a2 2 0 1 1-4 0zm2-1a1 1 0 0 0-1 1v7a1 1 0 1 0 2 0V8a1 1 0 0 0-1-1m3 4a2 2 0 1 1 4 0v4a2 2 0 1 1-4 0zm2-1a1 1 0 0 0-1 1v4a1 1 0 1 0 2 0v-4a1 1 0 0 0-1-1\"/></svg>", "dismiss": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"m4.09 4.22.06-.07a.5.5 0 0 1 .63-.06l.07.06L10 9.29l5.15-5.14a.5.5 0 0 1 .63-.06l.07.06c.18.17.2.44.06.63l-.06.07L10.71 10l5.14 5.15c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L10 10.71l-5.15 5.14a.5.5 0 0 1-.63.06l-.07-.06a.5.5 0 0 1-.06-.63l.06-.07L9.29 10 4.15 4.85a.5.5 0 0 1-.06-.63l.06-.07z\"/></svg>", "document_pdf": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M3 12a2 2 0 1 1 0 4H2v1.5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5zm-1 3h1a1 1 0 1 0 0-2H2zm6-3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6.5a.5.5 0 0 1-.5-.5v-5c0-.28.22-.5.5-.5zm-1 5h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H7zm7.1-4.99a.5.5 0 0 1 0 .98L14 13h-2v1.5h1.5a.5.5 0 0 1 0 1H12v2a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5H14zM10.6 2c.4 0 .78.16 1.06.44l3.91 3.91c.28.28.44.67.44 1.06V16a2 2 0 0 1-2 2h-1.09q.09-.23.09-.5V17h1a1 1 0 0 0 1-1v-2.39a1.5 1.5 0 0 0 0-2.23V8h-3.5A1.5 1.5 0 0 1 10 6.5V3H6a1 1 0 0 0-1 1v7.63a3 3 0 0 0-1-.52V4c0-1.1.9-2 2-2zM11 6.5c0 .28.22.5.5.5h3.3L11 3.2z\"/></svg>", "document_text": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M6.5 10a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zM4 4c0-1.1.9-2 2-2h4.59q.62.01 1.06.44l3.91 3.91c.28.28.44.67.44 1.06V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8h-3.5A1.5 1.5 0 0 1 10 6.5V3zm5.5 4h3.3L11 3.2v3.3c0 .28.22.5.5.5\"/></svg>", "edit": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M17.18 2.93a2.97 2.97 0 0 0-4.26-.06l-9.37 9.38q-.5.5-.66 1.2l-.88 3.94a.5.5 0 0 0 .6.6l3.93-.87c.46-.1.9-.34 1.23-.68l9.36-9.36a2.97 2.97 0 0 0 .05-4.15m-3.55.65a1.97 1.97 0 1 1 2.8 2.8l-.68.66-2.8-2.79zm-1.38 1.38 2.8 2.8-7.99 7.97q-.31.31-.74.41l-3.16.7.7-3.18q.1-.41.4-.7z\"/></svg>", "filter": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7.5 13h5a.5.5 0 0 1 .09 1H7.5a.5.5 0 0 1-.09-1zh5zm-2-4h9a.5.5 0 0 1 .09 1H5.5a.5.5 0 0 1-.09-1zh9zm-2-4h13a.5.5 0 0 1 .09 1H3.5a.5.5 0 0 1-.09-1zh13z\"/></svg>", "flash": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M6.2 2.77C6.31 2.31 6.73 2 7.2 2h5.25c.73 0 1.24.71 1 1.4L12.22 7h2.56c.95 0 1.4 1.14.77 1.81l-8.68 8.86c-.76.79-2.06.06-1.8-1L6.23 12H4.96c-.7 0-1.21-.68-1.02-1.36zM7.2 3a.1.1 0 0 0-.06.05L4.9 10.92q0 .07.06.08h1.91a.5.5 0 0 1 .49.62l-1.33 5.3v.04l.03.03.04.01h.01l.03-.02 8.68-8.86.01-.03v-.05l-.03-.03-.03-.01H11.5a.5.5 0 0 1-.47-.67l1.5-4.25a.06.06 0 0 0-.07-.08z\"/></svg>", "folder": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M4.5 3A2.5 2.5 0 0 0 2 5.5v9A2.5 2.5 0 0 0 4.5 17h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 15.5 5H9.7L8.23 3.51A1.8 1.8 0 0 0 6.98 3zM3 5.5C3 4.67 3.67 4 4.5 4h2.48q.32 0 .53.22L8.8 5.5 7.44 6.85a.5.5 0 0 1-.35.15H3zM3 8h4.09c.4 0 .78-.16 1.06-.44L9.7 6h5.79c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z\"/></svg>", "globe": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16m0-15c.66 0 1.4.59 2.02 1.9q.33.71.56 1.6H7.42q.23-.89.56-1.6C8.59 3.6 9.34 3 10 3M7.07 4.49q-.4.9-.68 2.01H3.94A7 7 0 0 1 7.7 3.38q-.36.5-.64 1.1M6.2 7.5a16 16 0 0 0 0 5H3.46a7 7 0 0 1 0-5zm.2 6q.26 1.12.68 2.01.28.61.64 1.1a7 7 0 0 1-3.77-3.11zm1.03 0h5.16a9 9 0 0 1-.56 1.6C11.41 16.4 10.66 17 10 17s-1.4-.59-2.02-1.9q-.33-.71-.56-1.6m5.37-1H7.21a15 15 0 0 1 0-5h5.58a15 15 0 0 1 0 5m.82 1h2.45a7 7 0 0 1-3.77 3.12q.36-.5.64-1.1.4-.9.68-2.02m2.93-1h-2.73a16 16 0 0 0 0-5h2.73a7 7 0 0 1 0 5m-4.25-9.12a7 7 0 0 1 3.77 3.12h-2.45a11 11 0 0 0-.68-2.01q-.28-.61-.64-1.1\"/></svg>", "grid_dots": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M4.25 14.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M4.25 8.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M4.25 3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M10 3a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 10 3m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5\"/></svg>", "home": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9 2.39a1.5 1.5 0 0 1 2 0l5.5 4.94c.32.28.5.69.5 1.12v7.05c0 .83-.67 1.5-1.5 1.5H13a1.5 1.5 0 0 1-1.5-1.5V12a.5.5 0 0 0-.5-.5H9a.5.5 0 0 0-.5.5v3.5c0 .83-.67 1.5-1.5 1.5H4.5A1.5 1.5 0 0 1 3 15.5V8.45c0-.43.18-.84.5-1.12zm1.33.74a.5.5 0 0 0-.66 0l-5.5 4.94a.5.5 0 0 0-.17.38v7.05c0 .28.22.5.5.5H7a.5.5 0 0 0 .5-.5V12c0-.83.67-1.5 1.5-1.5h2c.83 0 1.5.67 1.5 1.5v3.5c0 .28.22.5.5.5h2.5a.5.5 0 0 0 .5-.5V8.45a.5.5 0 0 0-.17-.38z\"/></svg>", "info": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0\"/></svg>", "list": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M2 4.5c0-.28.22-.5.5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0 10c0-.28.22-.5.5-.5h10a.5.5 0 0 1 0 1h-10a.5.5 0 0 1-.5-.5M2.5 9a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z\"/></svg>", "lock_closed": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 1a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v6a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 15.5v-6c0-1.2.86-2.22 2-2.45V5a4 4 0 0 1 4-4M6.5 8C5.67 8 5 8.67 5 9.5v6c0 .83.67 1.5 1.5 1.5h7c.83 0 1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5zm3.5 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2M10 2a3 3 0 0 0-3 3v2h6V5a3 3 0 0 0-3-3\"/></svg>", "money": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7 9a2 2 0 1 1 4 0 2 2 0 0 1-4 0m2-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2M3.5 4C2.67 4 2 4.67 2 5.5v7c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zM3 5.5c0-.28.22-.5.5-.5H5v1a1 1 0 0 1-1 1H3zM3 8h1a2 2 0 0 0 2-2V5h6v1c0 1.1.9 2 2 2h1v2h-1a2 2 0 0 0-2 2v1H6v-1a2 2 0 0 0-2-2H3zm10-3h1.5c.28 0 .5.22.5.5V7h-1a1 1 0 0 1-1-1zm2 6v1.5a.5.5 0 0 1-.5.5H13v-1a1 1 0 0 1 1-1zM5 13H3.5a.5.5 0 0 1-.5-.5V11h1a1 1 0 0 1 1 1zm12-.5a2.5 2.5 0 0 1-2.5 2.5H4.09c.2.58.76 1 1.41 1h9a3.5 3.5 0 0 0 3.5-3.5v-5c0-.65-.42-1.2-1-1.41z\"/></svg>", "organization": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2a3 3 0 0 0-.5 5.96V9.5h-3c-.83 0-1.5.67-1.5 1.5v1.04a3 3 0 1 0 1 0V11c0-.28.22-.5.5-.5h7c.28 0 .5.22.5.5v1.04a3 3 0 1 0 1 0V11c0-.83-.67-1.5-1.5-1.5h-3V7.96A3 3 0 0 0 10 2M8 5a2 2 0 1 1 4 0 2 2 0 0 1-4 0M3.5 15a2 2 0 1 1 4 0 2 2 0 0 1-4 0m11-2a2 2 0 1 1 0 4 2 2 0 0 1 0-4\"/></svg>", "people": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M4.5 6.75a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0M6.75 3.5a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5m5.69 11.65q.79.33 2.06.35c1.88 0 2.92-.67 3.47-1.43a3 3 0 0 0 .53-1.5v-.07c0-.83-.67-1.5-1.5-1.5h-4.63q.36.44.53 1H17c.28 0 .5.22.5.5v.1l-.04.22q-.05.29-.3.66c-.33.46-1.04 1.02-2.66 1.02q-1.08-.01-1.69-.28-.12.43-.37.93M1.5 13c0-1.1.9-2 2-2H10a2 2 0 0 1 2 2v.08l-.01.18q-.01.17-.08.45c-.08.37-.25.86-.6 1.36-.7 1.01-2.05 1.93-4.56 1.93s-3.87-.92-4.57-1.93a4 4 0 0 1-.68-1.99V13m1 .06v.1l.06.33c.07.27.2.64.45 1C3.49 15.2 4.5 16 6.75 16s3.26-.8 3.74-1.5a3 3 0 0 0 .5-1.42l.01-.02V13a1 1 0 0 0-1-1H3.5a1 1 0 0 0-1 1zM13 7.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M14.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5\"/></svg>", "people_team": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M7.5 4.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0m8-.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m-10 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0m1-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4m.6 12H5a2 2 0 0 1-2-2V9.25c0-.14.11-.25.25-.25h1.76q.06-.55.37-1H3.25C2.56 8 2 8.56 2 9.25V13a3 3 0 0 0 3.4 2.97 5 5 0 0 1-.3-.97m9.5.97q.2.03.4.03a3 3 0 0 0 3-3V9.25C18 8.56 17.44 8 16.75 8h-2.13q.3.45.37 1h1.76q.23.02.25.25V13a2 2 0 0 1-2.1 2q-.1.5-.3.97M7.25 8C6.56 8 6 8.56 6 9.25V14a4 4 0 0 0 8 0V9.25C14 8.56 13.44 8 12.75 8zM7 9.25c0-.14.11-.25.25-.25h5.5q.23.02.25.25V14a3 3 0 1 1-6 0z\"/></svg>", "person": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M7 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 10 18c1.85 0 3.58-.39 4.87-1.2A4.4 4.4 0 0 0 17 13a2 2 0 0 0-2-2zm-1 2a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1c0 1.3-.62 2.28-1.67 2.95A8 8 0 0 1 10 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 4 13\"/></svg>", "person_available": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M5 6a4 4 0 1 1 8 0 4 4 0 0 1-8 0m4-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M2 13a2 2 0 0 1 2-2h6.26q-.39.46-.66 1H4a1 1 0 0 0-1 1c0 1.3.62 2.28 1.67 2.95A8 8 0 0 0 9 17l.6-.01q.25.51.61.95Q9.61 18 9 18a9 9 0 0 1-4.87-1.2A4.4 4.4 0 0 1 2 13m17 1.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-2.15-1.85a.5.5 0 0 0-.7 0l-2.65 2.64-.65-.64a.5.5 0 0 0-.7.7l1 1c.2.2.5.2.7 0l3-3a.5.5 0 0 0 0-.7\"/></svg>", "question_circle": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 10.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-8a2.5 2.5 0 0 1 1.65 4.38l-.15.12-.22.17-.09.07-.16.15c-.33.36-.53.85-.53 1.61a.5.5 0 0 1-1 0 3.2 3.2 0 0 1 1.16-2.62l.25-.19.12-.1A1.5 1.5 0 0 0 10 6.5c-.83 0-1.5.67-1.5 1.5a.5.5 0 0 1-1 0A2.5 2.5 0 0 1 10 5.5\"/></svg>", "search": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M13.73 14.44a6.5 6.5 0 1 1 .7-.7l3.42 3.4a.5.5 0 0 1-.63.77l-.07-.06zm-.71-.71A5.5 5.5 0 0 0 15 9.5a5.5 5.5 0 1 0-1.98 4.23\"/></svg>", "send": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M2.18 2.11a.5.5 0 0 1 .54-.06l15 7.5a.5.5 0 0 1 0 .9l-15 7.5a.5.5 0 0 1-.7-.58L3.98 10 2.02 2.63a.5.5 0 0 1 .16-.52m2.7 8.39-1.61 6.06L16.38 10 3.27 3.44 4.88 9.5h6.62a.5.5 0 1 1 0 1z\"/></svg>", "settings": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M1.91 7.38A8.5 8.5 0 0 1 3.7 4.3a.5.5 0 0 1 .54-.13l1.92.68a1 1 0 0 0 1.32-.76l.36-2a.5.5 0 0 1 .4-.4 9 9 0 0 1 3.55 0q.32.08.38.4l.37 2a1 1 0 0 0 1.32.76l1.92-.68a.5.5 0 0 1 .54.13 8.5 8.5 0 0 1 1.78 3.08q.08.31-.15.54l-1.56 1.32a1 1 0 0 0 0 1.52l1.56 1.32a.5.5 0 0 1 .15.54 8.5 8.5 0 0 1-1.78 3.08.5.5 0 0 1-.54.13l-1.92-.68a1 1 0 0 0-1.32.76l-.37 2a.5.5 0 0 1-.38.4 8.5 8.5 0 0 1-3.56 0 .5.5 0 0 1-.39-.4l-.36-2a1 1 0 0 0-1.32-.76l-1.92.68a.5.5 0 0 1-.54-.13 8.5 8.5 0 0 1-1.78-3.08.5.5 0 0 1 .15-.54l1.56-1.32a1 1 0 0 0 0-1.52L2.06 7.92a.5.5 0 0 1-.15-.54m1.06 0 1.3 1.1a2 2 0 0 1 0 3.04l-1.3 1.1q.45 1.19 1.25 2.16l1.6-.58a2 2 0 0 1 2.63 1.53l.3 1.67a8 8 0 0 0 2.5 0l.3-1.67a2 2 0 0 1 2.64-1.53l1.6.58a8 8 0 0 0 1.24-2.16l-1.3-1.1a2 2 0 0 1 0-3.04l1.3-1.1a8 8 0 0 0-1.25-2.16l-1.6.58a2 2 0 0 1-2.63-1.53l-.3-1.67a8 8 0 0 0-2.5 0l-.3 1.67A2 2 0 0 1 5.81 5.8l-1.6-.58a8 8 0 0 0-1.24 2.16M7.5 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0m1 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0\"/></svg>", "share": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9.5 3a.5.5 0 0 1 0 1H6a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-1.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm3.8-.96a.5.5 0 0 1 .53.09l5 4.5a.5.5 0 0 1 0 .74l-5 4.5a.5.5 0 0 1-.83-.37V9.34c-1.4.13-2.67.78-3.7 1.6a10 10 0 0 0-2.2 2.5l-.15.28A.5.5 0 0 1 6 13.5c0-2.05.38-4.28 1.52-6.02A6.6 6.6 0 0 1 13 4.5V2.43a.5.5 0 0 1 .3-.39M14 5a.5.5 0 0 1-.5.5c-2.59 0-4.18 1.05-5.14 2.52a9 9 0 0 0-1.25 3.69 11 11 0 0 1 1.56-1.54 7.8 7.8 0 0 1 4.83-1.85c.28 0 .5.22.5.5v1.56L17.75 7 14 3.62z\"/></svg>", "shield_checkmark": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9.72 2.08a.5.5 0 0 1 .56 0q2.9 1.94 6.3 2.43A.5.5 0 0 1 17 5v4.6q-.48-.25-1-.4V5.44a16 16 0 0 1-5.6-2.08L10 3.1l-.4.25A16 16 0 0 1 4 5.43V9.5c0 3.24 1.8 5.64 5.48 7.25q.3.65.74 1.2l-.04.02a.5.5 0 0 1-.36 0C5.31 16.23 3 13.39 3 9.5V5a.5.5 0 0 1 .43-.5 15 15 0 0 0 6.3-2.42M19 14.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-2.15-1.85a.5.5 0 0 0-.7 0l-2.65 2.64-.65-.64a.5.5 0 0 0-.7.7l1 1c.2.2.5.2.7 0l3-3a.5.5 0 0 0 0-.7\"/></svg>", "sign_out": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M8.5 11.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M11 3.5a.5.5 0 0 0-.58-.5l-7 1.08a.5.5 0 0 0-.42.49v10.86c0 .25.18.46.42.5l7 1.07a.5.5 0 0 0 .58-.5V10h5.17l-1 .87a.5.5 0 0 0 .66.76l2-1.75a.5.5 0 0 0 0-.76l-2-1.75a.5.5 0 1 0-.65.76l1 .87H11zm-1 .58v11.84L4 15V5zM12.5 16H12v-5h1v4.5a.5.5 0 0 1-.5.5M12 8V4h.5c.28 0 .5.22.5.5V8z\"/></svg>", "star": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M9.1 2.9a1 1 0 0 1 1.8 0l1.93 3.91 4.31.63a1 1 0 0 1 .56 1.7l-3.12 3.05.73 4.3a1 1 0 0 1-1.45 1.05L10 15.51l-3.86 2.03a1 1 0 0 1-1.45-1.05l.74-4.3L2.3 9.14a1 1 0 0 1 .56-1.7l4.31-.63zm.9.44L8.07 7.25a1 1 0 0 1-.75.55L3 8.43l3.12 3.04a1 1 0 0 1 .3.89l-.75 4.3 3.87-2.03a1 1 0 0 1 .93 0l3.86 2.03-.74-4.3a1 1 0 0 1 .29-.89L17 8.43l-4.32-.63a1 1 0 0 1-.75-.55z\"/></svg>", "task_list_ltr": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M5.85 4.35a.5.5 0 1 0-.7-.7L3.5 5.29l-.65-.64a.5.5 0 1 0-.7.7l1 1c.2.2.5.2.7 0zM8.5 5a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 5a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zM8 15.5c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.85 9.85a.5.5 0 1 0-.7-.7L3.5 10.79l-.65-.64a.5.5 0 0 0-.7.7l1 1c.2.2.5.2.7 0zm0 4.3c.2.2.2.5 0 .7l-2 2a.5.5 0 0 1-.7 0l-1-1a.5.5 0 0 1 .7-.7l.65.64 1.65-1.64c.2-.2.5-.2.7 0\"/></svg>", "timer": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7.5 2a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm7.66 1.93a.5.5 0 1 0-.71.7l1.41 1.42a.5.5 0 1 0 .71-.7zM9.5 6a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 1 0v-5a.5.5 0 0 0-.5-.5m0 12a7 7 0 1 0 0-14 7 7 0 0 0 0 14m0-1a6 6 0 1 1 0-12 6 6 0 0 1 0 12\"/></svg>", "warning": "<svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><path d=\"M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zm4.38.48a2 2 0 0 0-3.5 0l-5.5 10A2 2 0 0 0 4.5 17h11a2 2 0 0 0 1.75-2.96zM10 12.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-6.25c.28 0 .5.22.5.5v4a.5.5 0 0 1-1 0V7c0-.28.22-.5.5-.5\"/></svg>"};
+/* ========== REFERENCE ========== */
+const TODAY='2026-12-02',WEEK_START='2026-11-30',CUR=3;
 const SECTORS={0:'General',1:'Energy Industries',3:'Energy Demand',7:'Transport',13:'Waste',14:'LULUCF/AFOLU',15:'Agriculture',16:'CCUS'};
-const DEPTS=[
- {name:'CPD',full:'Carbon Project Development',lines:['Climate Advisory Services','Carbon Asset Management','dMRV workstream','Business Development','Verst Academy','R&D','CPD Operations']},
- {name:'I&T',full:'Innovation and Technology',lines:['Platforms and hosting','Product development'],tbc:true},
- {name:'Operations',full:'Operations',lines:['Finance','HR','Administration'],tbc:true}];
+const DEPTS=[{name:'CPD',full:'Carbon Project Development',lines:['Climate Advisory Services','Carbon Asset Management','dMRV workstream','Business Development','Verst Academy','R&D','CPD Operations']},{name:'I&T',full:'Innovation and Technology',lines:['Platforms and hosting','Product development'],tbc:1},{name:'Operations',full:'Operations',lines:['Finance','HR','Administration'],tbc:1}];
 const PHASES=['Engage','Agree','Deliver','Close'];
-const DMRV_STAGES=['Client discussion','Scoping and proposal','Agreement signed','Supplier sourcing','Build and test','Installation','Activation','Monitoring','Reporting','Close-out'];
-const DMRV_PH=[0,0,1,2,2,2,2,2,2,3];
-const STD_STAGES=['Lead and scoping','Proposal','Contract and budget','Kick-off','Delivery','Review','Handover','Close-out'];
-const STD_PH=[0,0,1,2,2,2,3,3];
+const DMRV=['Client discussion','Scoping and proposal','Agreement signed','Supplier sourcing','Build and test','Installation','Activation','Monitoring','Reporting','Close-out'],DMRV_PH=[0,0,1,2,2,2,2,2,2,3];
+const STD=['Lead and scoping','Proposal','Contract and budget','Kick-off','Delivery','Review','Handover','Close-out'],STD_PH=[0,0,1,2,2,2,3,3];
+const WEEKS=['9 Nov','16 Nov','23 Nov','30 Nov','7 Dec','14 Dec','21 Dec','28 Dec'];
+const PLATFORMS=[['Programme platform A','Country dashboards'],['Programme platform B','Cooker metering'],['Programme platform C','Schools programme'],['Programme platform D','Programme platform'],['dMRV V2','Monitoring platform']];
+const USERS={
+ 'VST-001':{name:'Delivery Manager',title:'Delivery and Operations Manager',role:'staff'},
+ 'VST-002':{name:'Director',title:'Director, CPD',role:'mgmt'},
+ 'VST-003':{name:'Finance Lead',title:'Finance',role:'finance'},
+ 'VST-004':{name:'HR Officer',title:'People and Operations',role:'hr'},
+ 'VST-005':{name:'IT Admin',title:'IT Administrator',role:'admin'},
+ 'VST-006':{name:'dMRV Lead',title:'dMRV Lead',role:'staff'}};
+const CLIENTS={'CL-0001':'Client A','CL-0007':'Client F'};
 const PEOPLE=['Delivery Manager','Director','Finance Lead','CTO','Developer','IT Admin','dMRV Lead'];
-const WEEKS=['9 Nov','16 Nov','23 Nov','30 Nov','7 Dec','14 Dec','21 Dec','28 Dec'];const CUR=3;
-const PLATFORMS=[['Programme platform A','Country dashboards'],['Programme platform B','Cooker metering'],['Programme platform C','Schools programme management'],['Programme platform D','Programme platform'],['dMRV V2','Monitoring platform']];
-const ROLES={staff:'Staff / project lead',mgmt:'Management (Director)',finance:'Finance',hr:'HR'};
-const VIEWS=[
- {id:'home',n:'Staff entry page',t:'18 Dec',b:'a staff landing page with links'},
- {id:'structure',n:'Structure',t:'18 Dec',b:'folders and the register, grouped the same way'},
- {id:'register',n:'Project register',t:'18 Dec',b:'one shared list, one row per PRJ number'},
- {id:'update',n:'Weekly update',t:'18 Dec',b:'a short form that writes to the register'},
- {id:'monday',n:'Monday meeting',t:'18 Dec',b:'a filtered view of the register'},
- {id:'mgmt',n:'Management view',t:'18 Dec',b:'a dashboard over the register and finance lists',who:['mgmt','finance']},
- {id:'reports',n:'Client reports',t:'Pilot',b:'a report template, PDF export and an approval step'},
- {id:'people',n:'People & availability',t:'Stretch',b:'a shared list'},
- {id:'hr',n:'HR records',t:'18 Dec',b:'a restricted area for HR and Finance',who:['hr','finance']}];
-const HR_SEES=['home','structure','people','hr'];
+const ROLE_LABEL={staff:'Staff',mgmt:'Management',finance:'Finance',hr:'HR',admin:'IT administration'};
+const PAGES=[
+ {id:'home',n:'Home',ic:'home',t:'18 Dec',how:'a staff site home page with links and list views'},
+ {id:'structure',n:'Structure',ic:'organization',t:'18 Dec',how:'folders and list views grouped the same way'},
+ {id:'register',n:'Project register',ic:'list',t:'18 Dec',how:'one shared list, one row per PRJ number, with saved views'},
+ {id:'update',n:'Weekly update',ic:'clipboard_task_list_ltr',t:'18 Dec',how:'a short form that writes into the register',app:'forms'},
+ {id:'monday',n:'Monday meeting',ic:'people_team',t:'18 Dec',how:'a team channel with tabs for agenda, scorecard, issues and actions',app:'meet'},
+ {id:'mgmt',n:'Management view',ic:'data_bar_vertical',t:'18 Dec',how:'a page of list views and simple charts',who:['mgmt','finance']},
+ {id:'reports',n:'Client reports',ic:'document_pdf',t:'Pilot',how:'a document library with an approval status and PDF export',who:['staff','mgmt','finance']},
+ {id:'people',n:'People and availability',ic:'person_available',t:'Stretch',how:'a shared list'},
+ {id:'hr',n:'HR records',ic:'lock_closed',t:'18 Dec',how:'a separate restricted site',who:['hr','finance'],showAll:1},
+ {id:'admin',n:'Access and continuity',ic:'shield_checkmark',t:'11 Dec',how:'an admin page fed by the access and backup lists',who:['admin','mgmt']}];
+const SEEN={staff:['home','structure','register','update','monday','reports','people','hr'],mgmt:['home','structure','register','update','monday','mgmt','reports','people','hr','admin'],finance:['home','structure','register','update','monday','mgmt','reports','people','hr'],hr:['home','structure','people','hr','monday'],admin:['home','structure','register','monday','hr','admin']};
 
-/* ============ SAMPLE DATA ============ */
-function P(o){return Object.assign({deputy:'',blocker:'',budgetApproved:true,finContact:true,finStandby:true,receipts:[],closeCost:'',closePrice:''},o);}
-function seed(){return{
+/* ========== DATA ========== */
+function P(o){return Object.assign({deputy:'',blocker:'',budgetApproved:true,finContact:true,finStandby:true,receipts:[],invoices:[],hrsWk:0,hrsTot:0,hrsPlan:0},o);}
+function seed(){const d={
  projects:[
-  P({id:'PRJ-0001',name:'Client A schools dMRV',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:7,health:'G',next:'Quarterly monitoring report',due:'2026-12-15',upd:'2026-12-01',budget:60000,spent:41000,contract:75000,received:50000,wk:2400,f:[.9,1,.95,.7]}),
-  P({id:'PRJ-0002',name:'Client B clean cooking dMRV',client:'Client B',cid:'CL-0002',eng:'ENG-002',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'IT Admin',kind:'dmrv',stage:5,health:'A',next:'Installation batch 2',due:'2026-12-04',blocker:'Device shipment held at border',upd:'2026-11-24',budget:45000,spent:30500,contract:52000,received:26000,wk:1800,f:[1,1.1,.9,1.15]}),
-  P({id:'PRJ-0003',name:'Client C dMRV',client:'Client C',cid:'CL-0003',eng:'ENG-003',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'CTO',kind:'dmrv',stage:2,health:'G',next:'Supplier shortlist',due:'2026-12-11',upd:'2026-12-01',budget:38000,spent:6000,contract:44000,received:11000,wk:1500,f:[.4,.6,.8,.5]}),
-  P({id:'PRJ-0004',name:'Client D dMRV',client:'Client D',cid:'CL-0004',eng:'ENG-004',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:0,health:'A',next:'Scoping call',due:'2026-11-28',blocker:'Client contact not responding',upd:'2026-11-20',budget:0,spent:0,contract:0,received:0,wk:300,f:[.5,.3,0,0],budgetApproved:false,finContact:false,finStandby:false}),
-  P({id:'PRJ-0005',name:'Client E dMRV (number to assign)',client:'Client E',cid:'CL-0005',eng:'ENG-005',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'Developer',kind:'dmrv',stage:1,health:'G',next:'Proposal to client',due:'2026-12-09',upd:'2026-12-02',budget:0,spent:0,contract:0,received:0,wk:400,f:[.6,.8,1,.4],budgetApproved:false,finStandby:false}),
-  P({id:'PRJ-0006',name:'Clean cooking metering – carbon asset management',client:'Client G',cid:'CL-0006',eng:'ENG-006',dept:'CPD',sl:'Carbon Asset Management',sector:3,lead:'Delivery Manager',deputy:'Director',kind:'std',stage:4,health:'G',next:'Monitoring period close',due:'2026-12-18',upd:'2026-12-01',budget:28000,spent:15200,contract:36000,received:18000,wk:1200,f:[1,.9,1,.8]}),
-  P({id:'PRJ-0007',name:'Client F project delivery',client:'Client F',cid:'CL-0007',eng:'ENG-007',dept:'CPD',sl:'Climate Advisory Services',sector:14,lead:'Director',deputy:'Delivery Manager',kind:'std',stage:4,health:'R',next:'Draft design document',due:'2026-11-30',blocker:'Field data still outstanding',upd:'2026-11-27',budget:52000,spent:47000,contract:60000,received:30000,wk:2000,f:[1.2,1.1,1.3,1]}),
-  P({id:'PRJ-0008',name:'Tender response (sample bid)',client:'Prospect H',cid:'CL-0008',eng:'ENG-008',dept:'CPD',sl:'Business Development',sector:0,lead:'Delivery Manager',deputy:'Finance Lead',kind:'std',stage:1,health:'G',next:'Submit bid',due:'2026-12-10',upd:'2026-12-02',budget:3000,spent:900,contract:0,received:0,wk:500,f:[0,.3,.8,.7]}),
-  P({id:'PRJ-0009',name:'Client A teacher training (Verst Academy)',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'Verst Academy',sector:0,lead:'Director',deputy:'dMRV Lead',kind:'std',stage:2,health:'A',next:'Contract signature',due:'2026-12-08',upd:'2026-11-30',budget:12000,spent:0,contract:15000,received:0,wk:800,f:[0,0,.2,.1],budgetApproved:false}),
-  P({id:'PRJ-0010',name:'dMRV V2 product build (R&D)',client:'Verst (internal)',cid:'CL-0000',eng:'—',dept:'I&T',sl:'Product development',sector:0,lead:'CTO',deputy:'Developer',kind:'std',stage:4,health:'G',next:'Release candidate',due:'2026-12-16',upd:'2026-12-01',budget:20000,spent:9800,contract:0,received:0,wk:1000,f:[1,1,.9,.9]})],
+  P({id:'PRJ-0001',name:'Client A schools dMRV',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:7,health:'G',next:'Quarterly monitoring report',due:'2026-12-15',upd:'2026-12-01',budget:60000,spent:41000,contract:75000,received:50000,wk:2400,f:[.9,1,.95,.7],hrsWk:22,hrsTot:610,hrsPlan:800,invoices:[{m:'Inception report',amt:25000,due:'2026-09-30',st:'Paid'},{m:'Year 1 monitoring report',amt:25000,due:'2026-11-30',st:'Paid'},{m:'Q4 monitoring report',amt:25000,due:'2026-12-20',st:'Not due'}]}),
+  P({id:'PRJ-0002',name:'Client B clean cooking dMRV',client:'Client B',cid:'CL-0002',eng:'ENG-002',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'IT Admin',kind:'dmrv',stage:5,health:'A',next:'Installation batch 2',due:'2026-12-04',blocker:'Device shipment held at border',upd:'2026-11-24',budget:45000,spent:30500,contract:52000,received:26000,wk:1800,f:[1,1.1,.9,1.15],hrsWk:0,hrsTot:420,hrsPlan:600,invoices:[{m:'Mobilisation',amt:26000,due:'2026-10-15',st:'Paid'},{m:'Installation complete',amt:26000,due:'2026-11-28',st:'Due – not invoiced'}]}),
+  P({id:'PRJ-0003',name:'Client C dMRV',client:'Client C',cid:'CL-0003',eng:'ENG-003',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'CTO',kind:'dmrv',stage:2,health:'G',next:'Supplier shortlist',due:'2026-12-11',upd:'2026-12-01',budget:38000,spent:6000,contract:44000,received:11000,wk:1500,f:[.4,.6,.8,.5],hrsWk:14,hrsTot:96,hrsPlan:520,invoices:[{m:'Signing advance',amt:11000,due:'2026-11-20',st:'Paid'},{m:'Supplier contracted',amt:16500,due:'2027-01-15',st:'Not due'}]}),
+  P({id:'PRJ-0004',name:'Client D dMRV',client:'Client D',cid:'CL-0004',eng:'ENG-004',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:0,health:'A',next:'Scoping call',due:'2026-11-28',blocker:'Client contact not responding',upd:'2026-11-20',budget:0,spent:0,contract:0,received:0,wk:300,f:[.5,.3,0,0],budgetApproved:false,finContact:false,finStandby:false,hrsWk:0,hrsTot:12,hrsPlan:0}),
+  P({id:'PRJ-0005',name:'Client E dMRV (number to assign)',client:'Client E',cid:'CL-0005',eng:'ENG-005',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'Developer',kind:'dmrv',stage:1,health:'G',next:'Proposal to client',due:'2026-12-09',upd:'2026-12-02',budget:0,spent:0,contract:0,received:0,wk:400,f:[.6,.8,1,.4],budgetApproved:false,finStandby:false,hrsWk:6,hrsTot:30,hrsPlan:0}),
+  P({id:'PRJ-0006',name:'Clean cooking metering – carbon asset management',client:'Client G',cid:'CL-0006',eng:'ENG-006',dept:'CPD',sl:'Carbon Asset Management',sector:3,lead:'Delivery Manager',deputy:'Director',kind:'std',stage:4,health:'G',next:'Monitoring period close',due:'2026-12-18',upd:'2026-12-01',budget:28000,spent:15200,contract:36000,received:18000,wk:1200,f:[1,.9,1,.8],hrsWk:12,hrsTot:180,hrsPlan:320,invoices:[{m:'Inception',amt:18000,due:'2026-10-01',st:'Paid'},{m:'Monitoring report',amt:18000,due:'2026-12-31',st:'Not due'}]}),
+  P({id:'PRJ-0007',name:'Client F project delivery',client:'Client F',cid:'CL-0007',eng:'ENG-007',dept:'CPD',sl:'Climate Advisory Services',sector:14,lead:'Director',deputy:'Delivery Manager',kind:'std',stage:4,health:'R',next:'Draft design document',due:'2026-11-30',blocker:'Field data still outstanding',upd:'2026-11-27',budget:52000,spent:47000,contract:60000,received:30000,wk:2000,f:[1.2,1.1,1.3,1],hrsWk:0,hrsTot:690,hrsPlan:640,invoices:[{m:'Inception report',amt:30000,due:'2026-09-15',st:'Paid'},{m:'Steering Committee report',amt:15000,due:'2026-11-25',st:'Invoiced'},{m:'Final feasibility report',amt:15000,due:'2027-01-31',st:'Not due'}]}),
+  P({id:'PRJ-0008',name:'Tender response (sample bid)',client:'Prospect H',cid:'CL-0008',eng:'ENG-008',dept:'CPD',sl:'Business Development',sector:0,lead:'Delivery Manager',deputy:'Finance Lead',kind:'std',stage:1,health:'G',next:'Submit bid',due:'2026-12-10',upd:'2026-12-02',budget:3000,spent:900,contract:0,received:0,wk:500,f:[0,.3,.8,.7],hrsWk:16,hrsTot:40,hrsPlan:60}),
+  P({id:'PRJ-0009',name:'Client A teacher training (Verst Academy)',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'Verst Academy',sector:0,lead:'Director',deputy:'dMRV Lead',kind:'std',stage:2,health:'A',next:'Contract signature',due:'2026-12-08',upd:'2026-11-30',budget:12000,spent:0,contract:15000,received:0,wk:800,f:[0,0,.2,.1],budgetApproved:false,hrsWk:3,hrsTot:8,hrsPlan:120,invoices:[{m:'Signing advance',amt:7500,due:'2026-12-15',st:'Not due'}]}),
+  P({id:'PRJ-0010',name:'dMRV V2 product build (R&D)',client:'Verst (internal)',cid:'CL-0000',eng:'—',dept:'I&T',sl:'Product development',sector:0,lead:'CTO',deputy:'Developer',kind:'std',stage:4,health:'G',next:'Release candidate',due:'2026-12-16',upd:'2026-12-01',budget:20000,spent:9800,contract:0,received:0,wk:1000,f:[1,1,.9,.9],hrsWk:30,hrsTot:410,hrsPlan:600})],
  approvals:[{id:1,prj:'PRJ-0002',amount:270,note:'Extra customs handling for device shipment',status:'Pending',raised:'1 Dec',by:'dMRV Lead'}],
- reports:[
-  {prj:'PRJ-0001',title:'Status report – November 2026',status:'Sent',date:'28 Nov'},
-  {prj:'PRJ-0001',title:'Status report – December 2026',status:'Draft',date:''},
-  {prj:'PRJ-0002',title:'Status report – December 2026',status:'Draft',date:''},
-  {prj:'PRJ-0006',title:'Monitoring summary – December 2026',status:'Lead approved',date:''},
-  {prj:'PRJ-0007',title:'Meeting deck – progress review',status:'Draft',date:''}],
- avail:{'Delivery Manager':['C','C','P'],'Director':['P','P','A'],'Finance Lead':['C','P','P'],'CTO':['C','P','P'],'Developer':['P','C','C'],'IT Admin':['P','A','A'],'dMRV Lead':['C','C','C']}
-};}
+ reports:[{prj:'PRJ-0001',title:'Status report – November 2026',status:'Sent',date:'28 Nov'},{prj:'PRJ-0001',title:'Status report – December 2026',status:'Draft',date:''},{prj:'PRJ-0002',title:'Status report – December 2026',status:'Draft',date:''},{prj:'PRJ-0006',title:'Monitoring summary – December 2026',status:'Lead approved',date:''},{prj:'PRJ-0007',title:'Progress review – meeting deck',status:'Sent',date:'25 Nov'}],
+ avail:{'Delivery Manager':['C','C','P'],'Director':['P','P','A'],'Finance Lead':['C','P','P'],'CTO':['C','P','P'],'Developer':['P','C','C'],'IT Admin':['P','A','A'],'dMRV Lead':['C','C','C']},
+ issues:[{id:1,t:'Device shipment held at border – installation batch 2 slipping',prj:'PRJ-0002',owner:'dMRV Lead',top:false,st:'Open'},{id:2,t:'Field data still outstanding – design document overdue',prj:'PRJ-0007',owner:'Director',top:false,st:'Open'},{id:3,t:'No holiday cover named for 3 projects (due 16 Dec)',prj:'',owner:'Delivery Manager',top:false,st:'Open'},{id:4,t:'Client D not responding – keep or close the opportunity?',prj:'PRJ-0004',owner:'dMRV Lead',top:false,st:'Open'},{id:5,t:'Sample issue: decide the client report template',prj:'',owner:'Delivery Manager',top:false,st:'Open'}],
+ actions:[{id:1,t:'Send revised budget for teacher training to Finance',owner:'Director',due:'4 Dec',st:'Open',from:'30 Nov'},{id:2,t:'Chase customs agent on shipment release',owner:'dMRV Lead',due:'2 Dec',st:'Done',from:'30 Nov'},{id:3,t:'Share client list with client IDs',owner:'Delivery Manager',due:'7 Dec',st:'Open',from:'30 Nov'},{id:4,t:'Sample action: confirm stage folder template',owner:'IT Admin',due:'11 Dec',st:'Open',from:'30 Nov'}],
+ agendaDone:[],ratings:[],
+ access:[['Delivery Manager','Staff · CPD members','Named account','On','Today 08:12'],['Director','Management · site owner','Named account','On','1 Dec 17:40'],['Finance Lead','Finance · HR site','Named account','On','Today 09:01'],['HR Officer','HR site owner','Named account','On','30 Nov 15:22'],['IT Admin','IT administration','Named admin account','On','Today 07:55'],['dMRV Lead','Staff · CPD members','Named account','On','Today 10:30']]};
+ d.projects.forEach(p=>{p.plan=WEEKS.map(()=>p.wk);p.act=WEEKS.map((_,i)=>i<=CUR?Math.round(p.wk*(p.f[i]||0)):0);});
+ return d;}
 let D=seed();
-D.projects.forEach(p=>{p.plan=WEEKS.map(()=>p.wk);p.act=WEEKS.map((_,i)=>i<=CUR?Math.round(p.wk*(p.f[i]||0)):0);});
-const S={role:null,view:'door',prj:null,tab:'overview',fl:{q:'',sl:'',health:'',phase:''},upd:null,cost:'',price:''};
+const S={door:'choose',user:null,uid:null,client:null,app:'site',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null,cost:'',price:''};
 
-/* ============ HELPERS ============ */
+/* ========== HELPERS ========== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=(n,c='')=>`<span class="ic ${c}">${ICONS[n]||''}</span>`;
 const usd=n=>'USD '+Math.round(n).toLocaleString('en-GB');
-const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fmt=d=>{if(!d)return'—';const x=d.split('-');return +x[2]+' '+M[+x[1]-1];};
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>{if(!d)return'—';const x=d.split('-');return +x[2]+' '+MO[+x[1]-1];};
 const prj=id=>D.projects.find(p=>p.id===id);
-const stages=p=>p.kind==='dmrv'?DMRV_STAGES:STD_STAGES;
-const phaseOf=p=>(p.kind==='dmrv'?DMRV_PH:STD_PH)[p.stage];
-const hc=h=>`<span class="chip ${h}">${{G:'On track',A:'At risk',R:'Off track'}[h]}</span>`;
+const stg=p=>p.kind==='dmrv'?DMRV:STD;
+const phOf=p=>(p.kind==='dmrv'?DMRV_PH:STD_PH)[p.stage];
+const HL={G:'On track',A:'At risk',R:'Off track'};
+const hp=h=>`<span class="pill p${h}">${HL[h]}</span>`;
+const ph4=p=>{const n=phOf(p);return`<span class="ph4">${PHASES.map((x,i)=>`<i class="${i<n?'d':i===n?'n':''}">${x}</i>`).join('')}</span>`;};
 const updated=p=>p.upd>=WEEK_START;
-const compliance=()=>{const n=D.projects.filter(updated).length;return{n,t:D.projects.length,pct:Math.round(100*n/D.projects.length)};};
+const comp=()=>{const n=D.projects.filter(updated).length;return{n,t:D.projects.length,pct:Math.round(100*n/D.projects.length)};};
 const pending=()=>D.approvals.filter(a=>a.status==='Pending');
-function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);}
-function canSee(v){const V=VIEWS.find(x=>x.id===v);if(S.role==='hr')return HR_SEES.includes(v)&&(!V.who||V.who.includes('hr'));return !V.who||V.who.includes(S.role);}
-function go(v,extra){Object.assign(S,{view:v},extra||{});render();window.scrollTo(0,0);}
-function exceptions(){
- const out=[];
- D.projects.forEach(p=>{
-  if(p.health!=='G')out.push({p,t:p.health,m:(p.health==='R'?'Off track':'At risk')+(p.blocker?': '+p.blocker:'')});
-  if(!updated(p))out.push({p,t:'A',m:'No weekly update this week (last '+fmt(p.upd)+')'});
-  if(!p.deputy)out.push({p,t:'A',m:'No deputy named – every lead needs a second person'});
-  if(p.due<TODAY)out.push({p,t:'R',m:'Milestone overdue: '+p.next+' ('+fmt(p.due)+')'});
-  if(phaseOf(p)===1&&!p.budgetApproved)out.push({p,t:'A',m:'At contract stage without a Finance-approved budget'});
- });
- pending().forEach(a=>out.push({p:prj(a.prj),t:'A',m:'Overspend awaiting pre-approval: '+usd(a.amount)}));
- return out;}
+const initials=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const role=()=>S.user&&S.user.role;
+const can=pg=>SEEN[role()].includes(pg)&&(!PAGES.find(x=>x.id===pg).who||PAGES.find(x=>x.id===pg).who.includes(role()));
+const mine=p=>p.lead===S.user.name||p.deputy===S.user.name;
+const finRole=()=>['finance','mgmt'].includes(role());
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3400);}
+function overdueInv(p){return p.invoices.filter(i=>i.st==='Due – not invoiced');}
+function exceptions(){const o=[];D.projects.forEach(p=>{
+ if(p.health!=='G')o.push({p,t:p.health,m:HL[p.health]+(p.blocker?': '+p.blocker:'')});
+ if(!updated(p))o.push({p,t:'A',m:'No weekly update this week (last '+fmt(p.upd)+')'});
+ if(!p.deputy)o.push({p,t:'A',m:'No deputy named'});
+ if(p.due<TODAY)o.push({p,t:'R',m:'Milestone overdue: '+p.next});
+ if(phOf(p)===1&&!p.budgetApproved)o.push({p,t:'A',m:'At contract stage without an approved budget'});
+ overdueInv(p).forEach(i=>o.push({p,t:'R',m:'Invoice due but not raised: '+i.m+' ('+usd(i.amt)+')'}));});
+ pending().forEach(a=>o.push({p:prj(a.prj),t:'A',m:'Overspend awaiting approval: '+usd(a.amount)}));return o;}
 
-/* ============ RENDER ============ */
+/* ========== RENDER ========== */
 function render(){
- const app=$('#app');document.body.className='';
- if(S.view==='door'){app.innerHTML=door();return;}
- if(S.role==='client'){document.body.className='client';app.innerHTML=banner()+clientPortal();return;}
- app.innerHTML=banner()+topBar()+`<div class="shell">${nav()}<main>${view()}</main></div>`;
+ const a=$('#app');
+ let h=demoStrip();
+ if(!S.user&&!S.client)h+=door();
+ else if(S.client)h+=portal();
+ else{h+=suite();h+=S.app==='meet'?meet():S.app==='forms'?forms():site();}
+ if(S.panel)h+=S.panel();
+ a.innerHTML=h;
+ requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);});
  if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
- requestAnimationFrame(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w));
- requestAnimationFrame(()=>document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h));
 }
-const banner=()=>`<div class="banner"><b>Clickable prototype v1 – public-safe copy, sample data only.</b> All names are placeholders; every figure, date and health rating is made up for the demo. Nothing here is live and nothing is sent.</div>`;
-function topBar(){return`<header><div class="logo">Verst <span>OS</span></div><span class="pill">Internal system · staff only</span><div class="sp"></div>
- <label class="small">Viewing as&nbsp;<select data-ch="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?'selected':''}>${v}</option>`).join('')}</select></label>
- <button class="btn ghost sm" data-act="door">Front door</button><button class="btn ghost sm" data-act="reset">Reset demo</button></header>`;}
-function nav(){
- const items=VIEWS.filter(v=>S.role!=='hr'||HR_SEES.includes(v.id)).map(v=>{const ok=canSee(v.id);
-  return`<button class="${S.view===v.id||(S.view==='card'&&v.id==='register')?'on':''} ${ok?'':'locked'}" data-go="${v.id}">${ok?'':'🔒 '}${v.n}<span class="tg">${v.t}</span></button>`;}).join('');
- return`<nav><div class="grp">Verst OS</div>${items}<div class="grp">Coming 2027</div><button data-act="clientpreview">Client portal preview<span class="tg">2027</span></button></nav>`;}
-function view(){
- if(S.view!=='card'&&!canSee(S.view))return locked();
- return({home,structure,register,card,update,monday,mgmt,reports,people,hr})[S.view]();}
-const head=(id,title,sub)=>{const V=VIEWS.find(v=>v.id===id);return`<h1>${title}${V?`<span class="builds">Builds as: ${V.b}</span>`:''}</h1><p class="sub">${sub}</p>`;};
+const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v2</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
 
 /* ---- front door ---- */
-function door(){return`${banner()}<div class="door"><h1>Verst OS</h1><p class="sub" style="text-align:center">One front door. Two separate systems behind it.</p>
- <div class="doors">
-  <div class="dcard"><h2>Verst staff</h2><p class="muted small">Internal system · ready 18 Dec 2026. Projects, weekly updates, finance controls, HR. Staff only.</p>
-   <p class="small">Demo only: choose a role to see what that person sees. In the live system you sign in with your own named work account.</p>
-   <div class="rb">${Object.entries(ROLES).map(([k,v])=>`<button class="btn ${k==='staff'?'':'ghost'}" data-role="${k}">Enter as ${v}</button>`).join('')}</div></div>
-  <div class="dcard"><h2>Clients, partners, investors</h2><p class="muted small">External system · pilot January 2027 with one client. Separate sign-in, separate servers. No route into staff data.</p>
-   <p class="small">Until the pilot, clients receive approved PDF reports and meeting decks.</p>
-   <div class="rb"><button class="btn ghost" data-act="clientpreview">Preview the client view (2027)</button></div></div>
- </div>
- <div class="link">Internal system <b>⇄ linked only by PRJ number and client ID · read-only · checked nightly</b> External system</div></div>`;}
+function door(){
+ const brand=`<div class="brand"><div class="tile">V</div>Verst</div>`;
+ if(S.door==='choose')return`<div class="door"><div class="dbox">${brand}<h1>Welcome</h1><p>Do you work at Verst?</p>
+  <button class="choice" data-door="staff">${ic('person','s32')}<div><b>Yes, I work at Verst</b><span class="d">Sign in with your work account</span></div></button>
+  <button class="choice" data-door="client">${ic('building_bank','s32')}<div><b>No, I'm a client, partner or investor</b><span class="d">Sign in to see your projects</span></div></button></div></div>`;
+ if(S.door==='staff')return`<div class="door"><div class="dbox">${brand}<h1>Sign in</h1><p>Verst staff</p>
+  <input class="field" id="uid" placeholder="Employee number, e.g. VST-001" autocomplete="off">
+  <div class="err" id="err"></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="signin">Sign in</button></div>
+  <div class="note"><b>Demo employee numbers</b> – click one to fill it in:<div class="chips">${Object.entries(USERS).map(([k,u])=>`<button class="chipb" data-fill="${k}">${k} · ${esc(u.title)}</button>`).join('')}</div>
+  <div style="margin-top:10px">Demo only: no password is needed. In the live system each person signs in with their own named work account and two-step verification.</div></div></div></div>`;
+ return`<div class="door"><div class="dbox">${brand}<h1>Client sign-in</h1><p>Clients, partners and investors</p>
+  <input class="field" id="cid" placeholder="Client ID, e.g. CL-0001" autocomplete="off">
+  <div class="err" id="err"></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="clientin">Continue</button></div>
+  <div class="note"><b>Demo client IDs</b> – click one to fill it in:<div class="chips">${Object.entries(CLIENTS).map(([k,c])=>`<button class="chipb" data-cfill="${k}">${k} · ${esc(c)}</button>`).join('')}</div>
+  <div style="margin-top:10px">Client sign-in starts with a pilot in January 2027. It is completely separate from staff sign-in.</div></div></div></div>`;}
 
-/* ---- home ---- */
-function home(){
- const c=compliance(),ex=exceptions(),mine=D.projects.filter(p=>p.lead==='Delivery Manager'||p.deputy==='Delivery Manager');
- return head('home','Good afternoon','Everything starts here: your projects, what is due, and links to every tool, folder and client platform.')+
- `<div class="grid g4">
-  <div class="card kpi"><div class="n">${D.projects.length}</div><div class="l">Projects in the register</div></div>
-  <div class="card kpi"><div class="n">${c.pct}%</div><div class="l">Weekly updates in this week (target 80% by Fri 4 Dec)</div></div>
-  <div class="card kpi" style="cursor:pointer" data-go="monday"><div class="n" style="color:var(--red)">${ex.length}</div><div class="l">Items for Monday meeting →</div></div>
-  <div class="card kpi"><div class="n">${pending().length}</div><div class="l">Overspend requests waiting</div></div></div>
- <div class="grid g2"><div class="card"><h2>My projects (lead or deputy)</h2>
-  <table><tr><th>PRJ</th><th>Project</th><th>Health</th><th>Update</th></tr>${mine.map(p=>`<tr class="click" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}<div class="small muted">${p.lead==='Delivery Manager'?'Lead':'Deputy'}</div></td><td>${hc(p.health)}</td><td>${updated(p)?'<span class="chip G">Done</span>':`<button class="btn sm" data-upd="${p.id}">Update now</button>`}</td></tr>`).join('')}</table></div>
- <div class="card"><h2>Quick links</h2>
-  <h3 class="muted small">Folders</h3><div class="grid g3">${['Project folders','Templates and SOPs','Finance requests'].map(x=>`<button class="tile" data-link="${x}"><b>${x}</b><span>Opens the folder</span></button>`).join('')}</div>
-  <h3 class="muted small" style="margin-top:14px">Client platforms (own named account each)</h3><div class="grid g3">${PLATFORMS.map(x=>`<button class="tile" data-link="${x[0]}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>
-  <h3 class="muted small" style="margin-top:14px">HR and payroll</h3><div class="grid g3"><div class="tile off"><b>verstpay</b><span>Joins Feb 2027 after readiness check and parallel payroll run</span></div></div></div></div>`;}
+/* ---- suite bar ---- */
+function suite(){const u=S.user;
+ return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><span class="app">Verst OS</span>
+ <div class="srch"><div>${ic('search','s16')}Search this site</div></div>
+ <button class="sb" title="Settings">${ic('settings')}</button><button class="sb" title="Help">${ic('question_circle')}</button>
+ <button class="sb" data-act="acct" title="Account" style="width:48px"><span class="av">${initials(u.name)}</span></button>
+ ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['site','globe','Verst OS site','Projects, register and pages'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
+ ${S.menu==='acct'?`<div class="menu acct"><div class="row"><span class="av" style="width:48px;height:48px;background:var(--theme2);color:#fff;font-size:16px">${initials(u.name)}</span><div><b>${esc(u.name)}</b><div class="small">${esc(u.title)}</div><div class="small">${S.uid} · ${ROLE_LABEL[u.role]}</div></div></div><div style="margin-top:14px;text-align:right"><button class="dbtn" data-act="signout">${ic('sign_out','s16')} Sign out</button></div></div>`:''}
+ </div>`;}
 
-/* ---- structure ---- */
+/* ---- SharePoint-style site ---- */
+function site(){
+ const nav=PAGES.filter(p=>SEEN[role()].includes(p.id)&&(p.showAll||!p.who||p.who.includes(role())));
+ return`<div class="sitehead"><div class="slogo">V</div><div><h2>Verst OS – CPD</h2><div class="meta">Private group · Internal: staff only</div></div><div class="rt"><span class="row">${ic('star','s16')}Following</span><span class="row">${ic('people','s16')}${PEOPLE.length} members</span></div></div>
+ <div class="shell"><nav class="ln">${nav.map(p=>`<button class="${(S.page===p.id||(S.page==='project'&&p.id==='register'))?'on':''}" data-go="${p.id}">${ic(p.ic)}${p.n}${p.t!=='18 Dec'?`<span class="tg">${p.t}</span>`:''}</button>`).join('')}<hr><button data-act="docs">${ic('folder')}Documents</button></nav>
+ <main>${page()}</main></div>`;}
+function title(id,txt,sub){const P_=PAGES.find(x=>x.id===id);return`<div class="ptitle"><h1>${txt}</h1>${P_?`<span class="tag">${P_.t}</span>`:''}</div><div class="how">${ic('info','s16')}${sub?sub+' · ':''}Built as ${P_?P_.how:''}</div>`;}
+function page(){
+ if(S.page==='project')return project();
+ if(S.page==='hr'&&!can('hr'))return denied();
+ return({home,structure,register,mgmt,reports,people,hr,admin})[S.page]();}
+
+function home(){const c=comp(),ex=exceptions(),my=D.projects.filter(mine),u=S.user;
+ return title('home','Good afternoon, '+esc(u.name),'Your projects, what is due and links to every tool')+
+ `<div class="cols c4"><div class="wp kpi"><b>${my.length}</b><span>Projects you lead or deputise</span></div><div class="wp kpi"><b>${c.pct}%</b><span>Weekly updates in this week · target 80% by Fri 4 Dec</span><div class="bar" style="margin-top:8px"><i data-w="${c.pct}%" style="width:0"></i></div></div>
+ <div class="wp kpi" style="cursor:pointer" data-go="monday"><b style="color:var(--red)">${ex.length}</b><span>Items for Monday's meeting →</span></div><div class="wp kpi"><b>Fri 16:00</b><span>Weekly update deadline</span></div></div>
+ <div class="cols c21"><div><div class="wp"><h3>${ic('list')}My projects</h3>${my.length?`<table class="ls"><tr><th>PRJ</th><th>Project</th><th>Phase</th><th>Health</th><th>This week</th></tr>${my.map(p=>`<tr class="r" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}<div class="small">${p.lead===u.name?'Lead':'Deputy'}</div></td><td>${ph4(p)}</td><td>${hp(p.health)}</td><td>${updated(p)?'<span class="pill pG">Updated</span>':`<button class="dbtn" data-act="goform">Update</button>`}</td></tr>`).join('')}</table>`:'<p class="small">You are not lead or deputy on any project.</p>'}</div>
+ <div class="wp"><h3>${ic('alert')}Announcements</h3><div class="small" style="margin-bottom:8px"><b style="color:var(--n12)">New Monday meeting format from 7 Dec</b> · 60 minutes, exceptions only. Agenda is in the team channel.</div><div class="small"><b style="color:var(--n12)">Holiday cover</b> · every project lead names a deputy by 16 Dec.</div></div></div>
+ <div class="wp"><h3>${ic('apps_list')}Quick links</h3><div class="ql">
+ ${[['folder','Project folders','One per PRJ number'],['document_text','Templates and SOPs','House style and SOPs'],['money','Expense claims','Log spend daily']].map(x=>`<button class="qlt" data-link="${x[1]}">${ic(x[0],'s24')}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}
+ ${PLATFORMS.map(x=>`<button class="qlt" data-link="${x[0]}">${ic('globe','s24')}<b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}
+ <div class="qlt off">${ic('money','s24')}<b>verstpay</b><span>Payroll moves after the Feb 2027 parallel run</span></div></div></div></div>`;}
+
 function structure(){
- const prjs=(d,l,s)=>D.projects.filter(p=>p.dept===d&&p.sl===l&&(s===undefined||p.sector===s));
- const dept=d=>`<details ${d.name==='CPD'?'open':''}><summary><span class="lvl d">Department</span><b>${d.name}</b> <span class="muted small">${d.full}${d.tbc?' · subsections to confirm':''}</span></summary>
-  ${d.lines.map(l=>{const ps=prjs(d.name,l);const secs=[...new Set(ps.map(p=>p.sector))];
-   return`<details ${l==='dMRV workstream'?'open':''}><summary><span class="lvl">Service line</span>${l} <span class="chip grey">${ps.length}</span></summary>
-   ${secs.length?secs.map(s=>`<details open><summary><span class="lvl s">Sector ${s}</span>${SECTORS[s]}</summary>${prjs(d.name,l,s).map(p=>`<div class="leaf" data-prj="${p.id}"><b>${p.id}</b> ${esc(p.name)} ${hc(p.health)} <span class="chip grey">${PHASES[phaseOf(p)]}</span></div>`).join('')}</details>`).join(''):'<div class="leaf muted small">No sample projects yet</div>'}</details>`;}).join('')}</details>`;
- return head('structure','Structure','Zone › department › service line › sector (scope number) › project. Click to open and close; click a project to open its card.')+
- `<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" data-act="openall">Open all</button><button class="btn ghost sm" data-act="closeall">Close all</button></div>
- <div class="grid g2"><div class="card"><details class="z" open><summary><span class="lvl z">Zone</span><b>Internal system</b> <span class="muted small">staff only · 18 Dec 2026</span></summary>${DEPTS.map(dept).join('')}</details></div>
- <div class="card ext"><details class="z" open><summary><span class="lvl z">Zone</span><b>External system</b> <span class="muted small">clients, partners, investors · 2027</span></summary>
-  <details open><summary><span class="lvl d">Portal</span>Client portal <span class="chip grey">Pilot Jan 2027</span></summary></details>
-  <details open><summary><span class="lvl d">Platforms</span>Programme platforms <span class="chip grey">Feb–Mar 2027</span></summary>${PLATFORMS.map(x=>`<div class="leaf muted">${x[0]}</div>`).join('')}<div class="leaf muted">National carbon registry (government custodian; agreed totals only)</div></details>
-  <details><summary><span class="lvl d">View</span>Investor view <span class="chip grey">2027</span></summary></details></details>
-  <p class="small muted" style="margin-top:14px">The two zones share only the PRJ number and client ID. Government and client data stays with its custodian.</p></div></div>`;}
+ const ps=(d,l,s)=>D.projects.filter(p=>p.dept===d&&p.sl===l&&(s===undefined||p.sector===s));
+ const cv=ic('chevron_right','s16 cv');
+ const dep=d=>`<details ${d.name==='CPD'?'open':''}><summary>${cv}<span class="lvl">Department</span><b>${d.name}</b><span class="small">${d.full}${d.tbc?' · subsections to confirm':''}</span></summary>${d.lines.map(l=>{const x=ps(d.name,l),secs=[...new Set(x.map(p=>p.sector))];
+  return`<details ${l==='dMRV workstream'?'open':''}><summary>${cv}<span class="lvl">Service line</span>${l} <span class="pill pN">${x.length}</span></summary>${secs.length?secs.map(s=>`<details open><summary>${cv}<span class="lvl">Sector ${s}</span>${SECTORS[s]}</summary>${ps(d.name,l,s).map(p=>`<div class="leaf" data-prj="${p.id}">${ic('document_text','s16')}<b>${p.id}</b> ${esc(p.name)} ${hp(p.health)}</div>`).join('')}</details>`).join(''):'<div class="leaf small">No sample projects</div>'}</details>`;}).join('')}</details>`;
+ return title('structure','Structure','Department › service line › sector (scope number) › project')+`<div class="cmd"><button data-act="openall">${ic('chevron_down','s16')}Expand all</button><button data-act="closeall">${ic('chevron_right','s16')}Collapse all</button></div><div class="wp" style="margin-top:14px">${DEPTS.map(dep).join('')}</div>`;}
 
-/* ---- register ---- */
 function register(){
- const f=S.fl,lines=[...new Set(D.projects.map(p=>p.sl))];
- const rows=D.projects.filter(p=>(!f.q||(p.id+p.name+p.client+p.lead).toLowerCase().includes(f.q.toLowerCase()))&&(!f.sl||p.sl===f.sl)&&(!f.health||p.health===f.health)&&(f.phase===''||phaseOf(p)===+f.phase));
- return head('register','Project register','Everything is a project: contracts, bids and R&D. One PRJ number each. Click a row to open the project card.')+
- `<div class="card"><div class="filters"><input placeholder="Search PRJ, name, client, lead" value="${esc(f.q)}" data-fl="q" style="min-width:240px">
-  <select data-fl="sl"><option value="">All service lines</option>${lines.map(l=>`<option ${f.sl===l?'selected':''}>${l}</option>`).join('')}</select>
-  <select data-fl="health"><option value="">All health</option>${['G','A','R'].map(h=>`<option value="${h}" ${f.health===h?'selected':''}>${{G:'On track',A:'At risk',R:'Off track'}[h]}</option>`).join('')}</select>
-  <select data-fl="phase"><option value="">All phases</option>${PHASES.map((x,i)=>`<option value="${i}" ${f.phase===String(i)?'selected':''}>${x}</option>`).join('')}</select>
-  <span class="muted small" style="align-self:center">${rows.length} of ${D.projects.length}</span></div>
- <table><tr><th>PRJ</th><th>Project</th><th>Client (ID)</th><th>Service line · sector</th><th>Lead / deputy</th><th>Phase · stage</th><th>Health</th><th>Next milestone</th><th>Last update</th></tr>
- ${rows.map(p=>`<tr class="click" id="r-${p.id}" data-prj="${p.id}"><td><b>${p.id}</b></td><td>${esc(p.name)}</td><td>${esc(p.client)}<div class="small muted">${p.cid} · ${p.eng}</div></td><td>${p.sl}<div class="small muted">${p.sector} ${SECTORS[p.sector]}</div></td>
-  <td>${p.lead}<div class="small ${p.deputy?'muted':'flag'}">${p.deputy||'No deputy'}</div></td><td><b>${PHASES[phaseOf(p)]}</b><div class="small muted">${stages(p)[p.stage]}</div></td><td>${hc(p.health)}</td>
-  <td>${esc(p.next)}<div class="small ${p.due<TODAY?'flag':'muted'}">${fmt(p.due)}</div></td><td class="${updated(p)?'':'flag'}">${fmt(p.upd)}</td></tr>`).join('')}</table></div>`;}
+ const vs=[['all','All projects'],['mine','My projects'],['attn','Needs attention'],['bysl','By service line']];
+ let rows=D.projects.filter(p=>!S.q||(p.id+p.name+p.client+p.lead).toLowerCase().includes(S.q.toLowerCase()));
+ if(S.view==='mine')rows=rows.filter(mine);
+ if(S.view==='attn'){const ids=new Set(exceptions().map(e=>e.p.id));rows=rows.filter(p=>ids.has(p.id));}
+ if(S.view==='bysl')rows=[...rows].sort((a,b)=>a.sl.localeCompare(b.sl));
+ const ro=role()==='admin';
+ let last='';
+ return title('register','Project register','Everything is a project: contracts, bids and R&D')+
+ `<div class="cmd"><button ${ro?'disabled':''} data-act="newprj">${ic('add','s16')}New</button><button ${ro?'disabled':''} data-act="grid">${ic('edit','s16')}Edit in grid view</button><button data-act="share">${ic('share','s16')}Share</button><button data-act="export">${ic('arrow_export','s16')}Export</button><button data-act="automate">${ic('flash','s16')}Automate</button><span class="sp"></span><input placeholder="Search this list" value="${esc(S.q)}" data-q style="width:200px;height:30px"><button>${ic('filter','s16')}</button></div>
+ <div class="views">${vs.map(v=>`<button class="${S.view===v[0]?'on':''}" data-view="${v[0]}">${v[1]}</button>`).join('')}</div>
+ <table class="ls"><tr><th>PRJ</th><th>Project</th><th>Client</th><th>Service line · sector</th><th>Lead / deputy</th><th>Phase</th><th>Health</th><th>Next milestone</th><th>Hours wk</th><th>Updated</th></tr>
+ ${rows.map(p=>{let g='';if(S.view==='bysl'&&p.sl!==last){last=p.sl;g=`<tr><td colspan="10" style="background:var(--n1);font-weight:600">${ic('chevron_down','s16')} Service line: ${p.sl}</td></tr>`;}
+ return g+`<tr class="r" data-prj="${p.id}"><td><b>${p.id}</b></td><td>${esc(p.name)}</td><td>${esc(p.client)}<div class="small">${p.cid} · ${p.eng}</div></td><td>${p.sl}<div class="small">${p.sector} ${SECTORS[p.sector]}</div></td><td>${p.lead}<div class="small ${p.deputy?'':'flag'}">${p.deputy||'No deputy'}</div></td><td>${ph4(p)}<div class="small">${stg(p)[p.stage]}</div></td><td>${hp(p.health)}</td><td>${esc(p.next)}<div class="small ${p.due<TODAY?'flag':''}">${fmt(p.due)}</div></td><td>${p.hrsWk}</td><td class="${updated(p)?'':'flag'}">${fmt(p.upd)}</td></tr>`;}).join('')}</table>
+ <div class="small" style="margin-top:8px">${rows.length} of ${D.projects.length} items</div>`;}
 
-/* ---- project card ---- */
-function card(){
- const p=prj(S.prj),ph=phaseOf(p),linked=D.projects.filter(x=>x.eng===p.eng&&x.id!==p.id&&p.eng!=='—');
- const tabs=[['overview','Overview'],['stages','Stages'],['budget','Budget & spend'],['checklist','Contract checklist'],['team','Team & client'],['close','Close-out'],['files','Files']];
- return`<div class="crumb">Internal › ${p.dept} › ${p.sl} › Sector ${p.sector} ${SECTORS[p.sector]} › <b>${p.id}</b></div>
- <div class="row"><h1 style="margin:0">${p.id} · ${esc(p.name)}</h1>${hc(p.health)}<div class="sp" style="flex:1"></div><button class="btn ghost sm" data-go="register">← Register</button><button class="btn sm" data-upd="${p.id}">Weekly update</button></div>
- <p class="sub" style="margin-top:6px">${esc(p.client)} · client ID ${p.cid} · engagement ${p.eng}${linked.length?` · linked: ${linked.map(l=>`<a href="#" data-prj="${l.id}">${l.id}</a>`).join(', ')}`:''}</p>
- <div class="phases">${PHASES.map((x,i)=>`<div class="ph ${i<ph?'done':i===ph?'now':''}">${i<ph?'✓ ':''}${x}</div>`).join('')}</div>
- <div class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>${({overview:cOver,stages:cStages,budget:cBudget,checklist:cCheck,team:cTeam,close:cClose,files:cFiles})[S.tab](p)}`;}
-function cOver(p){const lk=D.projects.filter(x=>x.eng===p.eng&&p.eng!=='—');
- return`<div class="grid g3"><div class="card"><h3>Now</h3><p><b>${stages(p)[p.stage]}</b> (stage ${p.stage+1} of ${stages(p).length})</p><p class="small muted">Next: ${esc(p.next)} · ${fmt(p.due)}</p>${p.blocker?`<p class="small flag">Blocker: ${esc(p.blocker)}</p>`:''}<p class="small muted">Last update ${fmt(p.upd)}</p></div>
- <div class="card"><h3>Money</h3><p class="small">Spent ${usd(p.spent)} of ${usd(p.budget)}</p><div class="bar"><i data-w="${p.budget?Math.min(100,100*p.spent/p.budget):0}%" style="width:0" class="${p.spent>p.budget*.9?'over':''}"></i></div><p class="small muted" style="margin-top:10px">Contract ${usd(p.contract)} · received ${usd(p.received)}</p></div>
- <div class="card"><h3>People</h3><p class="small">Lead: <b>${p.lead}</b></p><p class="small">Deputy: ${p.deputy?`<b>${p.deputy}</b>`:'<span class="flag">not named</span>'}</p><p class="small">Client finance contact: ${p.finContact?'✓':'<span class="flag">missing</span>'} · standby: ${p.finStandby?'✓':'<span class="flag">missing</span>'}</p></div></div>
- ${lk.length>1?`<div class="card"><h3>Client engagement ${p.eng} <span class="chip grey">Proposed, D13</span></h3><p class="small muted">One engagement, several PRJ numbers. Each keeps its own contract and money; together they show the client journey.</p>${lk.map(x=>`<div class="leaf" data-prj="${x.id}"><b>${x.id}</b> ${esc(x.name)} · ${x.sl} ${hc(x.health)}</div>`).join('')}</div>`:''}`;}
-function cStages(p){const st=stages(p),PH=p.kind==='dmrv'?DMRV_PH:STD_PH;
- return`<div class="card"><div class="row"><h2 style="margin:0">${p.kind==='dmrv'?'dMRV: ten stages':'Standard stages'}</h2>${p.kind==='dmrv'?'<span class="chip A">Draft names – awaiting dMRV Lead</span>':''}<div style="flex:1"></div>
- <button class="btn ghost sm" data-act="back" ${p.stage===0?'disabled':''}>← Step back</button><button class="btn sm" data-act="advance" ${p.stage===st.length-1?'disabled':''}>Move to next stage →</button></div>
- <div class="stages">${st.map((s,i)=>`<div class="st ${i<p.stage?'done':i===p.stage?'now':''}"><div class="dot">${i<p.stage?'✓':i+1}</div>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}</div>
- <p class="small muted" style="margin-top:10px">Every project uses the same four phases. Each service line keeps its own detailed stages underneath.</p></div>`;}
-function cBudget(p){const mx=Math.max(...p.plan,...p.act,1);const over=p.act[CUR]>p.plan[CUR];
- return`<div class="grid g2"><div class="card"><h2>Budget phased by week</h2>${p.budget?'':'<p class="flag small">No budget yet – must be phased and approved before contract signing.</p>'}
- <div class="wkchart">${WEEKS.map((w,i)=>`<div class="wk"><div class="p" data-h="${100*p.plan[i]/mx}%" style="height:0"></div><div class="a ${p.act[i]>p.plan[i]?'over':''}" data-h="${100*p.act[i]/mx}%" style="height:0"></div></div>`).join('')}</div>
- <div class="wklab">${WEEKS.map((w,i)=>`<div class="${i===CUR?'cur':''}">${w}</div>`).join('')}</div>
- <div class="legend"><span><i style="background:#cfe8d3"></i>Planned</span><span><i style="background:var(--green)"></i>Actual</span><span><i style="background:var(--red)"></i>Over plan</span></div>
- <p class="small" style="margin-top:10px">This week: ${usd(p.act[CUR])} of ${usd(p.plan[CUR])} ${over?'<span class="flag">– over plan</span>':''}</p></div>
- <div class="card"><h2>Log spend and upload receipt</h2><p class="small muted">Receipts go in the same day, tagged to the PRJ number. Spend over the week's plan needs pre-approval.</p>
- <label class="f">What was it for?</label><input id="rdesc" placeholder="e.g. Fuel for field visit" style="width:100%">
- <label class="f">Amount (USD)</label><div class="row"><input id="ramt" type="number" min="1" placeholder="0" style="width:140px"><button class="btn ghost sm" data-act="file">📎 Attach receipt</button><span id="rfile" class="small muted"></span></div>
- <div style="margin-top:12px"><button class="btn" data-act="spend">Log spend</button></div>
- <h3 style="margin-top:16px">Receipts this week</h3>${p.receipts.length?`<table>${p.receipts.map(r=>`<tr><td>${r.date}</td><td>${esc(r.desc)}</td><td>${usd(r.amount)}</td><td>${r.status}</td></tr>`).join('')}</table>`:'<p class="small muted">None logged in the demo yet.</p>'}
- ${D.approvals.filter(a=>a.prj===p.id).map(a=>`<p class="small">Overspend request ${usd(a.amount)}: <span class="chip ${a.status==='Approved'?'G':a.status==='Declined'?'R':'A'}">${a.status}</span></p>`).join('')}</div></div>`;}
-function cCheck(p){const items=[['Budget phased by week',p.budget>0,null],['Budget approved by Finance',p.budgetApproved,'budgetApproved'],['Client finance contact recorded',p.finContact,'finContact'],['Client finance standby recorded',p.finStandby,'finStandby'],['Deputy named for the lead',!!p.deputy,null]];
- const ok=items.every(i=>i[1]),ph=phaseOf(p),fin=['finance','mgmt'].includes(S.role);
- return`<div class="card" style="max-width:640px"><h2>Before contract signing</h2><p class="small muted">The contract cannot be marked signed until every line is ticked. Only Finance or Management can approve the budget.</p>
- ${items.map(i=>`<div class="check"><div class="bx ${i[1]?'y':''}">${i[1]?'✓':''}</div><div style="flex:1">${i[0]}</div>${i[2]?(i[2]==='budgetApproved'&&!fin?'<span class="small muted">Finance only</span>':`<button class="btn ghost sm" data-tick="${i[2]}">${i[1]?'Undo':'Tick'}</button>`):'<span class="small muted">automatic</span>'}</div>`).join('')}
- <div style="margin-top:14px">${ph>=2?'<span class="chip G">Contract signed – project in Deliver</span>':`<button class="btn" data-act="sign" ${ok?'':'disabled'}>Mark contract signed</button>`}</div></div>`;}
-function cTeam(p){return`<div class="grid g2"><div class="card"><h2>Team</h2><label class="f">Project lead</label><div>${p.lead}</div>
- <label class="f">Deputy (second person)</label><select data-ch="deputy"><option value="">— not named —</option>${PEOPLE.filter(x=>x!==p.lead).map(x=>`<option ${p.deputy===x?'selected':''}>${x}</option>`).join('')}</select>
- <p class="small muted">Holiday cover for every project by 16 Dec.</p></div>
- <div class="card"><h2>Client</h2><p>${esc(p.client)} <span class="chip grey">${p.cid}</span></p><p class="small">Engagement: ${p.eng}</p>
- <p class="small">Finance contact: ${p.finContact?'Recorded (sample)':'<span class="flag">Required</span>'}</p><p class="small">Finance standby: ${p.finStandby?'Recorded (sample)':'<span class="flag">Required</span>'}</p></div></div>`;}
-function cClose(p){const c=+S.cost||p.spent,pr=+S.price||p.contract;const mk=c?100*(pr-c)/c:0,mg=pr?100*(pr-c)/pr:0;
- return`<div class="grid g2"><div class="card"><h2>Close-out data for future pricing</h2>
- <label class="f">Actual total cost (USD)</label><input type="number" data-in="cost" value="${S.cost||p.spent}">
- <label class="f">Price charged (USD)</label><input type="number" data-in="price" value="${S.price||p.contract}">
- <div class="grid g2" style="margin-top:14px"><div class="kpi"><div class="n">${mk.toFixed(1)}%</div><div class="l">Markup (on cost)</div></div><div class="kpi"><div class="n">${mg.toFixed(1)}%</div><div class="l">Margin (on price)</div></div></div></div>
- <div class="card"><h2>The 40% rule – which one?</h2><p class="small">For a cost of ${usd(c)}:</p>
- <p class="small">40% <b>markup</b> → price ${usd(c*1.4)} (margin 28.6%)</p><p class="small">40% <b>margin</b> → price ${usd(c/0.6)} (markup 66.7%)</p>
- <p class="small chip A">Rule to confirm with Finance Lead</p></div></div>`;}
-function cFiles(p){const f=[['01 Engage',['Client notes','Scoping']],['02 Agree',['Proposal','Budget (phased by week)','Contract']],['03 Deliver',['Working files','Receipts','Client reports']],['04 Close',['Close-out data','Lessons']]];
- return`<div class="card" style="max-width:560px"><h2>Project folder · ${p.id}</h2><p class="small muted">Same stage folder template for every project, named by PRJ number.</p>${f.map(x=>`<div class="folder" data-link="${p.id} / ${x[0]}">📁 <b>${x[0]}</b></div>${x[1].map(s=>`<div class="folder" style="margin-left:26px" data-link="${p.id} / ${x[0]} / ${s}">📁 ${s}</div>`).join('')}`).join('')}</div>`;}
+/* ---- project page ---- */
+function project(){const p=prj(S.prj),st=stg(p),PH=p.kind==='dmrv'?DMRV_PH:STD_PH,mx=Math.max(...p.plan,...p.act,1),lk=D.projects.filter(x=>x.eng===p.eng&&x.id!==p.id&&p.eng!=='—'),ed=role()!=='admin'&&role()!=='hr';
+ const chk=[['Budget phased by week',p.budget>0,null],['Budget approved by Finance',p.budgetApproved,'budgetApproved'],['Client finance contact recorded',p.finContact,'finContact'],['Client finance standby recorded',p.finStandby,'finStandby'],['Deputy named for the lead',!!p.deputy,null]];const ok=chk.every(c=>c[1]);
+ const c=+S.cost||p.spent,pr=+S.price||p.contract,mk=c?100*(pr-c)/c:0,mg=pr?100*(pr-c)/pr:0;
+ return`<div class="small" style="margin-bottom:6px"><a href="#" data-go="register">Project register</a> › ${p.id}</div>
+ <div class="ptitle"><h1>${p.id} · ${esc(p.name)}</h1>${hp(p.health)}</div>
+ <div class="how">${esc(p.client)} · client ID ${p.cid} · engagement ${p.eng}${lk.length?' · linked: '+lk.map(l=>`<a href="#" data-prj="${l.id}">${l.id}</a>`).join(', '):''} · ${p.dept} › ${p.sl} › sector ${p.sector}</div>
+ <div class="cmd"><button ${ed?'':'disabled'} data-act="edititem">${ic('edit','s16')}Edit item</button><button ${ed?'':'disabled'} data-act="logspend">${ic('money','s16')}Log spend</button><button data-act="goform">${ic('clipboard_task_list_ltr','s16')}Weekly update</button><button data-act="docs">${ic('folder','s16')}Open folder</button><span class="sp"></span>${ph4(p)}</div>
+ <div class="cols c3" style="margin-top:16px">
+  <div class="wp"><h3>${ic('task_list_ltr')}Stages ${p.kind==='dmrv'?'<span class="pill pA">Draft names – awaiting dMRV Lead</span>':''}</h3>${st.map((s,i)=>`<div class="stg ${i<p.stage?'d':i===p.stage?'n':''}"><span class="dot">${i<p.stage?'✓':i+1}</span>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}
+   <div class="row" style="margin-top:12px"><button class="dbtn" ${p.stage&&ed?'':'disabled'} data-act="back">Step back</button><button class="pbtn" ${p.stage<st.length-1&&ed?'':'disabled'} data-act="advance">${ic('flash','s16')} Move to next stage</button></div></div>
+  <div class="wp"><h3>${ic('data_bar_vertical')}Budget by week</h3><div class="chart">${WEEKS.map((w,i)=>`<div class="w"><i class="p" data-h="${100*p.plan[i]/mx}%" style="height:0"></i><i class="a ${p.act[i]>p.plan[i]?'o':''}" data-h="${100*p.act[i]/mx}%" style="height:0"></i></div>`).join('')}</div><div class="clab">${WEEKS.map((w,i)=>`<div class="${i===CUR?'c':''}">${w}</div>`).join('')}</div><div class="leg"><span><i style="background:#b7d9bf"></i>Planned</span><span><i style="background:var(--theme2)"></i>Actual</span><span><i style="background:var(--red)"></i>Over plan</span></div>
+   <p class="small" style="margin-top:10px">Spent ${usd(p.spent)} of ${usd(p.budget)} · this week ${usd(p.act[CUR])} of ${usd(p.plan[CUR])}</p></div>
+  <div class="wp"><h3>${ic('timer')}Hours</h3><div class="cols c2"><div class="kpi"><b>${p.hrsWk}</b><span>This week (from weekly update)</span></div><div class="kpi"><b>${p.hrsTot}</b><span>To date of ${p.hrsPlan||'—'} planned</span></div></div><div class="bar" style="margin-top:12px"><i class="${p.hrsPlan&&p.hrsTot>p.hrsPlan?'o':''}" data-w="${p.hrsPlan?Math.min(100,100*p.hrsTot/p.hrsPlan):0}%" style="width:0"></i></div><p class="small">Hours feed close-out data for pricing.</p></div>
+ </div>
+ <div class="cols c2">
+  <div class="wp"><h3>${ic('money')}Invoice milestones</h3>${p.invoices.length?`<table class="ls"><tr><th>Milestone</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>${p.invoices.map((i,k)=>`<tr><td>${esc(i.m)}</td><td>${usd(i.amt)}</td><td>${fmt(i.due)}</td><td><span class="pill ${i.st==='Paid'?'pG':i.st==='Invoiced'?'pB':i.st==='Not due'?'pN':'pR'}">${i.st}</span></td><td>${i.st==='Due – not invoiced'&&finRole()?`<button class="dbtn" data-inv="${k}">Mark invoiced</button>`:''}</td></tr>`).join('')}</table>`:'<p class="small">No payment milestones yet. They are set at contract signing.</p>'}
+   <p class="small">Contract ${usd(p.contract)} · received ${usd(p.received)} · funds position <b class="${p.received-p.spent<0?'flag':''}">${usd(p.received-p.spent)}</b></p></div>
+  <div class="wp"><h3>${ic('document_text')}Spend and receipts</h3>${p.receipts.length?`<table class="ls"><tr><th>Date</th><th>What for</th><th>Amount</th><th>Status</th></tr>${p.receipts.map(r=>`<tr><td>${r.date}</td><td>${esc(r.desc)}</td><td>${usd(r.amount)}</td><td><span class="pill ${r.status==='Within plan'||r.status==='Approved'?'pG':r.status==='Declined'?'pR':'pA'}">${r.status}</span></td></tr>`).join('')}</table>`:'<p class="small">No spend logged this week. Use <b>Log spend</b> above; receipts are filed in the project folder the same day.</p>'}
+   ${D.approvals.filter(a=>a.prj===p.id).map(a=>`<p class="small">Overspend request ${usd(a.amount)}: <span class="pill ${a.status==='Approved'?'pG':a.status==='Rejected'?'pR':'pA'}">${a.status}</span></p>`).join('')}</div>
+ </div>
+ <div class="cols c3">
+  <div class="wp"><h3>${ic('checkmark_circle')}Before contract signing</h3>${chk.map(x=>`<div class="chk"><span class="bx ${x[1]?'y':''}">${x[1]?ic('checkmark','s16'):''}</span><span style="flex:1">${x[0]}</span>${x[2]?(x[2]==='budgetApproved'&&!finRole()?'<span class="small">Finance only</span>':ed?`<button class="lbtn" data-tick="${x[2]}">${x[1]?'Undo':'Set'}</button>`:''):'<span class="small">automatic</span>'}</div>`).join('')}
+   <div style="margin-top:12px">${phOf(p)>=2?'<span class="pill pG">Contract signed – in Deliver</span>':`<button class="pbtn" data-act="sign" ${ok&&ed?'':'disabled'}>${ic('flash','s16')} Mark contract signed</button>`}</div></div>
+  <div class="wp"><h3>${ic('people')}Team and client</h3><p class="small">Lead</p><p style="margin:2px 0 10px"><b>${p.lead}</b></p><p class="small">Deputy</p>${ed?`<select data-ch="deputy" style="width:100%"><option value="">— not named —</option>${PEOPLE.filter(x=>x!==p.lead).map(x=>`<option ${p.deputy===x?'selected':''}>${x}</option>`).join('')}</select>`:`<p>${p.deputy||'—'}</p>`}
+   <p class="small" style="margin-top:12px">Client finance contact: ${p.finContact?'recorded':'<span class="flag">required</span>'} · standby: ${p.finStandby?'recorded':'<span class="flag">required</span>'}</p></div>
+  <div class="wp"><h3>${ic('calculator')}Close-out and pricing</h3><label class="f">Actual cost (USD)</label><input type="number" data-in="cost" value="${S.cost||p.spent}" style="width:100%"><label class="f">Price charged (USD)</label><input type="number" data-in="price" value="${S.price||p.contract}" style="width:100%">
+   <p style="margin-top:12px"><b>${mk.toFixed(1)}%</b> markup · <b>${mg.toFixed(1)}%</b> margin</p><p class="small">40% markup = 28.6% margin; a 40% margin needs 66.7% markup. Rule to confirm with Finance Lead.</p></div>
+ </div>`;}
 
-/* ---- weekly update ---- */
-function update(){const c=compliance(),p=prj(S.upd||D.projects.find(x=>!updated(x))?.id||D.projects[0].id);
- return head('update','Weekly update','Two minutes per project, by Friday. It writes straight into the register and feeds Monday’s meeting.')+
- `<div class="grid g2"><div class="card"><h2>Update a project</h2>
- <label class="f">Project</label><select data-ch="updprj" style="width:100%">${D.projects.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${x.id} · ${esc(x.name)} ${updated(x)?'✓':''}</option>`).join('')}</select>
- <label class="f">Health this week</label><div class="radios">${['G','A','R'].map(h=>`<label><input type="radio" name="h" value="${h}" ${p.health===h?'checked':''}>${{G:'On track',A:'At risk',R:'Off track'}[h]}</label>`).join('')}</div>
- <label class="f">What moved this week?</label><textarea id="u-prog" placeholder="Short and factual"></textarea>
- <label class="f">Main blocker (if any)</label><input id="u-blk" value="${esc(p.blocker)}" style="width:100%">
- <div class="row"><div style="flex:2"><label class="f">Next milestone</label><input id="u-next" value="${esc(p.next)}" style="width:100%"></div><div style="flex:1"><label class="f">Date</label><input id="u-due" type="date" value="${p.due}"></div></div>
- <label class="row small" style="margin-top:10px"><input type="checkbox" id="u-adv"> Moved to the next stage (${stages(p)[Math.min(p.stage+1,stages(p).length-1)]})</label>
- <div style="margin-top:14px"><button class="btn" data-act="submit">Submit update</button></div></div>
- <div class="card"><h2>This week’s updates</h2><div class="kpi"><div class="n">${c.n} of ${c.t} · ${c.pct}%</div><div class="l">projects updated since Mon 30 Nov</div></div>
- <div class="gauge"><i data-w="${c.pct}%" style="width:0"></i><div class="tgt" style="left:80%"><span>80% · 4 Dec</span></div><div class="tgt" style="left:90%"><span>90% · 11 Dec</span></div></div>
- <p class="small muted">Targets step up: 80% by 4 Dec, 90% by 11 Dec, 100% by 18 Dec.</p>
- <h3>Still to update</h3>${D.projects.filter(x=>!updated(x)).map(x=>`<div class="ex"><span class="chip A">Due</span><div style="flex:1"><b>${x.id}</b> ${esc(x.name)}<div class="small muted">${x.lead} · last ${fmt(x.upd)}</div></div><button class="btn ghost sm" data-upd="${x.id}">Update</button></div>`).join('')||'<p class="chip G">All projects updated 🎉</p>'}</div></div>`;}
+function mgmt(){const t=k=>D.projects.reduce((s,p)=>s+p[k],0),inv=D.projects.flatMap(p=>overdueInv(p).map(i=>({p,i}))),mx=Math.max(...D.projects.map(p=>Math.max(p.budget,p.spent)),1);
+ return title('mgmt','Management view','All projects, all income and spend. Management and Finance only')+
+ `<div class="cols c4"><div class="wp kpi"><b>${usd(t('contract'))}</b><span>Contracted income</span></div><div class="wp kpi"><b>${usd(t('received'))}</b><span>Received</span></div><div class="wp kpi"><b>${usd(t('spent'))}</b><span>Spent to date</span></div><div class="wp kpi"><b>${pending().length}</b><span>Overspend approvals waiting · <a href="#" data-act="goapprovals">open</a></span></div></div>
+ <div class="cols c21"><div class="wp"><h3>${ic('data_bar_vertical')}Budget used by project</h3>${D.projects.filter(p=>p.budget).map(p=>{const u=100*p.spent/p.budget;return`<div class="row" style="margin-bottom:8px;cursor:pointer" data-prj="${p.id}"><span style="width:84px" class="small">${p.id}</span><div class="bar" style="flex:1;height:14px"><i class="${u>90?'o':''}" data-w="${Math.min(100,u)}%" style="width:0"></i></div><span class="small" style="width:44px;text-align:right">${Math.round(u)}%</span></div>`;}).join('')}</div>
+ <div class="wp"><h3>${ic('warning')}Invoices due but not raised</h3>${inv.length?inv.map(x=>`<div class="chk"><span style="flex:1"><a href="#" data-prj="${x.p.id}">${x.p.id}</a> ${esc(x.i.m)}</span><b>${usd(x.i.amt)}</b></div>`).join(''):'<p class="small">None. Good.</p>'}</div></div>
+ <div class="wp"><h3>${ic('list')}Money by project</h3><table class="ls"><tr><th>PRJ</th><th>Project</th><th>Budget</th><th>Spent</th><th>Contract</th><th>Received</th><th>Funds position</th><th>Margin flag</th></tr>${D.projects.map(p=>{const f=p.received-p.spent,m=p.contract?(p.contract-p.budget)/p.contract:null;return`<tr class="r" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}</td><td>${usd(p.budget)}</td><td>${usd(p.spent)}</td><td>${usd(p.contract)}</td><td>${usd(p.received)}</td><td class="${f<0?'flag':''}">${usd(f)}</td><td>${m===null?'<span class="pill pN">n/a</span>':m<.4?'<span class="pill pR">Below 40%</span>':m<.5?'<span class="pill pA">40–50%</span>':'<span class="pill pG">50%+</span>'}</td></tr>`;}).join('')}</table></div>`;}
 
-/* ---- monday ---- */
-function monday(){const ex=exceptions(),by={};ex.forEach(e=>{(by[e.p.id]=by[e.p.id]||[]).push(e);});
- const ok=D.projects.filter(p=>!by[p.id]);
- return head('monday','Monday meeting – exceptions only','Built automatically from the register. Only what needs a decision; projects on track are not discussed.')+
- `<div class="grid g2"><div class="card"><h2>Needs discussion (${Object.keys(by).length} projects, ${ex.length} items)</h2>
- ${Object.entries(by).map(([id,es])=>`<div class="ex"><div style="flex:1"><a href="#" data-prj="${id}"><b>${id}</b></a> ${esc(prj(id).name)} <span class="small muted">· ${prj(id).lead}</span>${es.map(e=>`<div class="small" style="margin-top:4px"><span class="chip ${e.t}">${e.t==='R'?'Act':'Watch'}</span> ${esc(e.m)}</div>`).join('')}</div></div>`).join('')}</div>
- <div class="card"><h2>On track, no discussion (${ok.length})</h2>${ok.map(p=>`<div class="ex"><span class="chip G">OK</span><div><a href="#" data-prj="${p.id}">${p.id}</a> ${esc(p.name)}</div></div>`).join('')||'<p class="small muted">None yet.</p>'}
- <p class="small muted" style="margin-top:12px">Try it: submit a weekly update, name a deputy, or approve an overspend, then come back here.</p></div></div>`;}
+function reports(){
+ return title('reports','Client reports','Clients get approved PDF reports and decks until the portal. Pilot with 3–5 clients in December')+
+ `<div class="cmd"><button data-act="rsign" ${S.sel===null||D.reports[S.sel].status!=='Draft'?'disabled':''}>${ic('checkmark_circle','s16')}Approve as lead</button><button data-act="rsend" ${S.sel===null||D.reports[S.sel].status!=='Lead approved'?'disabled':''}>${ic('send','s16')}Export PDF and mark sent</button><span class="sp"></span><span class="small">Select a report</span></div>
+ <table class="ls"><tr><th></th><th>Name</th><th>Client</th><th>PRJ</th><th>Status</th><th>Sent</th></tr>${D.reports.map((r,i)=>`<tr class="r ${S.sel===i?'sel':''}" data-rsel="${i}"><td>${ic('document_pdf')}</td><td>${esc(r.title)}</td><td>${esc(prj(r.prj).client)}</td><td>${r.prj}</td><td><span class="pill ${r.status==='Sent'?'pG':r.status==='Lead approved'?'pB':'pN'}">${r.status}</span></td><td>${r.date||'—'}</td></tr>`).join('')}</table>
+ <p class="small" style="margin-top:10px">Nothing reaches a client without the project lead's approval, and the lead sends it. Sent reports appear in the client portal from 2027.</p>`;}
 
-/* ---- management ---- */
-function mgmt(){const t=k=>D.projects.reduce((s,p)=>s+p[k],0);
- return head('mgmt','Management view','All projects, all income and expenses. Management and Finance only.')+
- `<div class="grid g4"><div class="card kpi"><div class="n">${usd(t('contract'))}</div><div class="l">Contracted income</div></div><div class="card kpi"><div class="n">${usd(t('received'))}</div><div class="l">Received</div></div>
- <div class="card kpi"><div class="n">${usd(t('budget'))}</div><div class="l">Approved budgets</div></div><div class="card kpi"><div class="n">${usd(t('spent'))}</div><div class="l">Spent to date</div></div></div>
- <div class="card"><h2>Overspend pre-approvals</h2><p class="small muted">Silence is not approval: a request stays pending until someone decides.</p>
- ${D.approvals.length?`<table><tr><th>PRJ</th><th>Raised by</th><th>Amount over plan</th><th>Reason</th><th>Status</th><th></th></tr>${D.approvals.map(a=>`<tr id="ap-${a.id}"><td><a href="#" data-prj="${a.prj}">${a.prj}</a></td><td>${a.by} · ${a.raised}</td><td>${usd(a.amount)}</td><td>${esc(a.note)}</td><td><span class="chip ${a.status==='Approved'?'G':a.status==='Declined'?'R':'A'}">${a.status}</span>${a.dec?`<div class="small muted">${a.dec}</div>`:''}</td>
- <td>${a.status==='Pending'?`<button class="btn sm" data-appr="${a.id}">Approve</button> <button class="btn sm red" data-decl="${a.id}">Decline</button>`:''}</td></tr>`).join('')}</table>`:'<p class="small muted">None.</p>'}</div>
- <div class="card"><h2>Budget and income by project</h2><table><tr><th>PRJ</th><th>Project</th><th>Budget used</th><th>Spent / budget</th><th>Contract</th><th>Received</th><th>Still to collect</th></tr>
- ${D.projects.map(p=>{const u=p.budget?100*p.spent/p.budget:0;return`<tr class="click" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}</td><td style="width:160px"><div class="bar"><i data-w="${Math.min(100,u)}%" style="width:0" class="${u>90?'over':''}"></i></div><div class="small muted">${p.budget?Math.round(u)+'%':'no budget'}</div></td><td>${usd(p.spent)} / ${usd(p.budget)}</td><td>${usd(p.contract)}</td><td>${usd(p.received)}</td><td>${usd(p.contract-p.received)}</td></tr>`;}).join('')}</table></div>`;}
+function people(){const L={C:['Committed','pR'],P:['Partly available','pA'],A:['Available','pG']},ms=['Dec 2026','Jan 2027','Feb 2027'];
+ return title('people','People and availability','Who is free over the next three months. Click a status to change it')+
+ `<table class="ls"><tr><th>Person</th><th>Leads</th><th>Deputy on</th>${ms.map(m=>`<th>${m}</th>`).join('')}</tr>${PEOPLE.map(n=>`<tr><td>${ic('person','s16')} ${n}</td><td>${D.projects.filter(p=>p.lead===n).length}</td><td>${D.projects.filter(p=>p.deputy===n).length}</td>${D.avail[n].map((v,i)=>`<td><button class="pill ${L[v][1]}" style="border:0" data-av="${n}|${i}">${L[v][0]}</button></td>`).join('')}</tr>`).join('')}</table>`;}
 
-/* ---- reports ---- */
-function reports(){const lead=r=>prj(r.prj).lead;
- return head('reports','Client reports','Until the client portal, clients get approved PDF reports and meeting decks. Pilot with 3–5 clients in December.')+
- `<div class="card"><table><tr><th>Client</th><th>PRJ</th><th>Report</th><th>Status</th><th>Next step</th></tr>
- ${D.reports.map((r,i)=>`<tr><td>${esc(prj(r.prj).client)}</td><td><a href="#" data-prj="${r.prj}">${r.prj}</a></td><td>${esc(r.title)}</td>
- <td>${['Draft','Lead approved','Sent'].map(s=>`<span class="chip ${r.status===s?(s==='Sent'?'G':'A'):'grey'}">${s}</span>`).join(' → ')}${r.date?`<div class="small muted">Sent ${r.date}</div>`:''}</td>
- <td>${r.status==='Draft'?`<button class="btn sm" data-rapp="${i}">Approve as lead (${lead(r)})</button>`:r.status==='Lead approved'?`<button class="btn sm" data-rsend="${i}">Export PDF and mark sent</button>`:'<span class="small muted">Visible in 2027 portal</span>'}</td></tr>`).join('')}</table>
- <p class="small muted" style="margin-top:10px">Nothing goes to a client without the project lead’s approval. In the live system the lead sends it; nothing is sent automatically.</p></div>`;}
+function hr(){return title('hr','HR records','Restricted site: HR and Finance only')+`<div class="cols c3">${[['folder','Staff files and contracts'],['calendar_ltr','Leave records'],['people','Recruitment candidate files']].map(x=>`<div class="wp"><h3>${ic(x[0])}${x[1]}</h3><p class="small">Restricted content – placeholder in the demo.</p></div>`).join('')}</div><div class="wp"><h3>${ic('money')}Payroll</h3><p class="small">Leave moves to the Verst Hub once its features are confirmed. Payroll stays where it is until a readiness check (11 Dec) and a parallel run (Feb 2027).</p></div>`;}
+function denied(){return`<div class="lock">${ic('lock_closed','s48')}<h1>You need access to this site</h1><p class="small">Signed in as ${esc(S.user.name)} (${ROLE_LABEL[role()]}). HR records are open to HR and Finance only.</p><button class="pbtn" data-act="reqaccess">Request access</button></div>`;}
 
-/* ---- people ---- */
-function people(){const months=['Dec 2026','Jan 2027','Feb 2027'],L={C:'Committed',P:'Partly available',A:'Available'};
- return head('people','People & availability','Who is free over the next three months. Click a cell to change it.')+
- `<div class="card"><table><tr><th>Person</th><th>Leads</th><th>Deputy on</th>${months.map(m=>`<th>${m}</th>`).join('')}</tr>
- ${PEOPLE.map(n=>`<tr><td><b>${n}</b></td><td>${D.projects.filter(p=>p.lead===n).length}</td><td>${D.projects.filter(p=>p.deputy===n).length}</td>${D.avail[n].map((v,i)=>`<td><button class="cell ${v==='A'?'Av':v}" data-av="${n}|${i}">${L[v]}</button></td>`).join('')}</tr>`).join('')}</table>
- <p class="small muted" style="margin-top:10px">Stretch item for December. People with many projects and no availability are a delivery risk.</p></div>`;}
+function admin(){
+ return title('admin','Access and continuity','Who can get in, and whether we can recover if something breaks')+
+ `<div class="cols c4">${[['Named accounts',`${D.access.filter(a=>a[2].startsWith('Named')).length} of ${D.access.length}`,'G'],['Two-step verification',`${D.access.filter(a=>a[3]==='On').length} of ${D.access.length} on`,'A'],['Last access review','Not yet · due 18 Dec','A'],['Last restore test','Due 11 Dec','A']].map(k=>`<div class="wp kpi"><b style="font-size:20px">${k[1]}</b><span>${k[0]}</span></div>`).join('')}</div>
+ <div class="cols c21"><div class="wp"><h3>${ic('people')}Who has access</h3><table class="ls"><tr><th>Account</th><th>Access</th><th>Type</th><th>Two-step</th><th>Last sign-in</th></tr>${D.access.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td>${a[2].includes('Shared')?`<span class="pill pR">${a[2]}</span>`:a[2]}</td><td><span class="pill ${a[3]==='On'?'pG':a[3]==='Off'?'pR':'pA'}">${a[3]}</span></td><td class="small">${a[4]}</td></tr>`).join('')}</table></div>
+ <div><div class="wp"><h3>${ic('arrow_sync')}Backups</h3>${[['Register and lists export to a separate backup location','Daily 02:00','Last run: 2 Dec 02:00 ✓','G'],['Project folders','Version history + monthly offsite copy','Next copy: 1 Jan','A'],['Restore test','Monthly','First test due 11 Dec','A']].map(b=>`<div class="chk"><span style="flex:1"><b>${b[0]}</b><div class="small">${b[1]} · ${b[2]}</div></span><span class="pill p${b[3]}">${b[3]==='G'?'OK':'Due'}</span></div>`).join('')}</div>
+ <div class="wp"><h3>${ic('shield_checkmark')}Open security actions</h3>${[['Sample: quarterly access review','IT Admin · 18 Dec'],['Sample: check sharing settings before new tools connect','IT Admin · 11 Dec'],['Two named administrators per client platform','CTO · Jan 2027']].map(x=>`<div class="chk"><span class="bx"></span><span style="flex:1">${x[0]}<div class="small">${x[1]}</div></span></div>`).join('')}</div></div></div>`;}
 
-/* ---- hr ---- */
-function hr(){return head('hr','HR records','Restricted: HR and Finance only. No one else can open this area.')+
- `<div class="grid g3">${['Staff files and contracts','Leave records','Recruitment candidate files'].map(x=>`<div class="card"><h3>🔒 ${x}</h3><p class="small muted">Restricted content. Shown as a placeholder in the demo.</p></div>`).join('')}</div>
- <div class="card"><h2>Payroll</h2><p class="small">verstpay does not move in December. Readiness check and test restore by 11 Dec; move only after a parallel payroll run in February 2027.</p></div>`;}
-function locked(){const V=VIEWS.find(v=>v.id===S.view);return`<div class="lock"><div class="ic">🔒</div><h1>${V.n}</h1><p class="sub">You are viewing as <b>${ROLES[S.role]}</b>. This area is for ${V.who.map(w=>ROLES[w]).join(' and ')} only.</p><p class="small muted">Access follows your role, not a filter on a shared page.</p></div>`;}
+/* ---- Forms-style weekly update ---- */
+function forms(){const my=D.projects.filter(mine),list=my.length?my:D.projects;
+ if(S.submitted)return`<div class="fm"><div class="fcard"><div class="band"></div><div class="in" style="text-align:center;padding:40px">${ic('checkmark_circle','s48')}<h1 style="margin-top:12px">Your response was submitted</h1><p class="small">It is now in the register. Weekly updates this week: <b>${comp().pct}%</b></p><div class="row" style="justify-content:center;margin-top:16px"><button class="dbtn" data-act="another">Submit another response</button><button class="pbtn" data-appgo="site">Back to Verst OS</button></div></div></div></div>`;
+ return`<div class="fm"><div class="fcard"><div class="band"></div><div class="in"><h1>CPD Weekly Update</h1><p class="small">Week ending Friday 4 December · due <b>Friday 16:00</b> · about two minutes per project. Hi ${esc(S.user.name)}, when you submit this form the owner sees your name.</p></div></div>
+ <div class="fcard"><div class="in">
+ <div class="q"><div class="qt">1. Project <em>*</em></div><select id="f-prj" style="width:100%">${list.map(p=>`<option value="${p.id}">${p.id} · ${esc(p.name)}${updated(p)?' (updated)':''}</option>`).join('')}</select></div>
+ <div class="q"><div class="qt">2. Status this week <em>*</em></div>${['G','A','R'].map(h=>`<label class="opt"><input type="radio" name="f-h" value="${h}"> ${HL[h]}</label>`).join('')}</div>
+ <div class="q"><div class="qt">3. What got done (add links) <em>*</em></div><textarea id="f-done" placeholder="Enter your answer"></textarea></div>
+ <div class="q"><div class="qt">4. Next week's top task</div><input id="f-next" style="width:100%" placeholder="Enter your answer"></div>
+ <div class="q"><div class="qt">5. Blocker, risk or help needed</div><input id="f-blk" style="width:100%" placeholder="Enter your answer"></div>
+ <div class="q"><div class="qt">6. Deliverable this week</div>${['None','Submitted','Accepted by client'].map(x=>`<label class="opt"><input type="radio" name="f-del" value="${x}" ${x==='None'?'checked':''}> ${x}</label>`).join('')}<div class="small">"Accepted" tells Finance an invoice is due.</div></div>
+ <div class="q"><div class="qt">7. Hours on this project this week <em>*</em></div><input id="f-hrs" type="number" min="0" style="width:140px" placeholder="0"></div>
+ <div class="q"><div class="qt">8. One issue for Monday's meeting (optional)</div><input id="f-iss" style="width:100%" placeholder="Enter your answer"></div>
+ <div class="q"><div class="qt">9. Is all your spend logged in the expense form?</div>${['Yes','No','No spend this week'].map(x=>`<label class="opt"><input type="radio" name="f-sp" value="${x}"> ${x}</label>`).join('')}</div>
+ <div class="err" id="err"></div><button class="pbtn" data-act="fsubmit">Submit</button></div></div></div>`;}
 
-/* ---- client portal preview ---- */
-function clientPortal(){const mine=D.projects.filter(p=>p.cid==='CL-0001'),reps=D.reports.filter(r=>r.status==='Sent'&&prj(r.prj).cid==='CL-0001');
- return`<header><div class="logo" style="color:var(--forest)">Verst <span style="color:var(--leaf)">client portal</span></div><span class="pill">Preview · pilot January 2027</span><div class="sp"></div><span class="small">Signed in as: Client A (CL-0001)</span><button class="btn ghost sm" data-act="door">Front door</button></header>
- <main style="max-width:1000px;margin:0 auto">${`<h1>Your projects with Verst</h1><p class="sub">Read-only. You see your own engagement and nothing else.</p>`}
- <div class="grid g2">${mine.map(p=>{const ph=phaseOf(p);return`<div class="card"><h2>${p.id} · ${esc(p.name.replace(' (Verst Academy)',''))}</h2>${hc(p.health)}<div class="phases">${PHASES.map((x,i)=>`<div class="ph ${i<ph?'done':i===ph?'now':''}">${x}</div>`).join('')}</div><p class="small">Next: ${esc(p.next)} · ${fmt(p.due)}</p></div>`;}).join('')}</div>
- <div class="grid g2"><div class="card"><h2>Approved reports</h2>${reps.map(r=>`<div class="ex">📄 <div>${esc(r.title)}<div class="small muted">Approved and sent ${r.date}</div></div></div>`).join('')||'<p class="small muted">None yet.</p>'}</div>
- <div class="card"><h2>Programme data</h2><p class="small">Figures come from the programme platform over a read-only link, refreshed nightly. Last refresh: 2 Dec 2026, 02:00 (sample).</p><div class="grid g2"><div class="kpi"><div class="n">—</div><div class="l">Schools reporting (shown in pilot)</div></div><div class="kpi"><div class="n">—</div><div class="l">Devices active (shown in pilot)</div></div></div></div></div>
- <div class="card"><h2>What a client can never see</h2><p class="small">Budgets and spend · internal notes and blockers · other clients · staff, HR and payroll · the internal register. These live in a separate system that a client account cannot reach.</p></div></main>`;}
+/* ---- Teams-style meetings app ---- */
+function meet(){const pa=pending().length;
+ const rails=[['activity','alert','Activity',pa&&finRole()?pa:0],['chat','chat_multiple','Chat',0],['teams','people_team','Teams',0],['calendar','calendar_ltr','Calendar',0],['approvals','checkmark_circle','Approvals',pa]];
+ let body;
+ if(S.rail==='approvals')body=approvalsView();
+ else if(S.rail==='activity')body=`<div class="chead"><h2>${ic('alert')}Activity</h2></div><div class="cbody">${pending().map(a=>`<div class="post"><b>Approval requested</b> · ${a.prj} overspend ${usd(a.amount)} · ${a.raised}<div class="small">${finRole()?'Waiting for you':'Waiting for Finance or Management'}</div></div>`).join('')}<div class="post"><b>Reminder</b> · Weekly update due Friday 16:00<div class="small">From the weekly update flow</div></div></div>`;
+ else if(S.rail!=='teams')body=`<div class="cbody"><p class="small">Not part of this demo. Use Teams → CPD → Monday meeting, or Approvals.</p></div>`;
+ else body=channel();
+ return`<div class="mt"><div class="rail">${rails.map(r=>`<button class="${S.rail===r[0]?'on':''}" data-rail="${r[0]}">${ic(r[1],'s24')}${r[2]}${r[3]?`<span class="badge">${r[3]}</span>`:''}</button>`).join('')}</div>
+ ${S.rail==='teams'?`<div class="tlist"><h4>Teams</h4><div class="tm"><span class="slogo" style="width:28px;height:28px;font-size:13px">V</span>CPD</div><button class="ch">General</button><button class="ch on">Monday meeting</button><button class="ch">Projects</button></div>`:''}
+ <div class="cmain">${body}</div></div>`;}
+function channel(){const tabs=[['posts','Posts'],['agenda','Agenda'],['score','Scorecard'],['issues','Issues'],['actions','Actions']];
+ const v=({posts:cPosts,agenda:cAgenda,score:cScore,issues:cIssues,actions:cActions})[S.tab]();
+ return`<div class="chead"><h2>Monday meeting <span class="tag">18 Dec</span><span class="small" style="font-weight:400;margin-left:auto">Mon 7 Dec · 09:00–10:00 · recorded and transcribed</span></h2><div class="ctabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="cbody">${v}</div>`;}
+function cPosts(){const ex=exceptions(),c=comp();return`<div class="post"><div class="who"><span class="av">VO</span><b>Verst OS</b><span class="small">Mon 08:00</span></div><b>Monday summary – week ending 4 Dec</b><div class="small" style="margin:6px 0">${c.pct}% of projects updated · ${ex.length} exceptions across ${new Set(ex.map(e=>e.p.id)).size} projects · ${pending().length} approvals waiting</div>${ex.slice(0,5).map(e=>`<div class="small">• <a href="#" data-prjsite="${e.p.id}">${e.p.id}</a> ${esc(e.m)}</div>`).join('')}${ex.length>5?`<div class="small">…and ${ex.length-5} more in the Issues tab</div>`:''}</div>
+ ${pending().map(a=>approvalCard(a)).join('')}`;}
+function approvalCard(a){return`<div class="post"><div class="who"><span class="av">AP</span><b>Approvals</b><span class="small">${a.raised}</span></div><div class="card"><h4>${ic('money','s16')}Overspend approval: ${a.prj}</h4><div class="small">Requested by ${esc(a.by)} · ${usd(a.amount)} over this week's plan</div><p style="margin:8px 0">${esc(a.note)}</p>${a.status==='Pending'?(finRole()?`<div class="row"><button class="pbtn" data-appr="${a.id}">Approve</button><button class="dbtn" data-rej="${a.id}">Reject</button></div>`:`<span class="pill pA">Waiting for Finance or Management</span>`):`<span class="pill ${a.status==='Approved'?'pG':'pR'}">${a.status} ${a.dec||''}</span>`}</div></div>`;}
+function approvalsView(){return`<div class="chead"><h2>${ic('checkmark_circle')}Approvals</h2></div><div class="cbody"><p class="small">Silence is not approval: a request stays pending until someone decides.</p>${D.approvals.length?D.approvals.map(approvalCard).join(''):'<p class="small">No approvals.</p>'}</div>`;}
+function cAgenda(){const A=[[5,'Check-in','Something personal and one work headline','Everyone'],[5,'Scorecard','Read the numbers, no discussion','Facilitator'],[10,'Project round','Exceptions only','Project leads'],[5,'Bids due within 14 days','Go or no-go','Director'],[5,"Last week's actions",'Done or not done','Facilitator'],[25,'Issues','Top 3: name it, discuss it, decide it, owner and date','Director decides'],[5,'Wrap-up','Read back actions; rate the meeting 1–10','Facilitator']];let t=0;
+ const avg=D.ratings.length?(D.ratings.reduce((a,b)=>a+b,0)/D.ratings.length).toFixed(1):'—';
+ return`<div class="post" style="max-width:860px"><b>Agenda · 60 minutes</b><div class="small" style="margin:4px 0 10px">Facilitator: Delivery and Operations Manager · Decisions: Director · Actions go straight into the Actions list</div>
+ <table class="ls"><tr><th></th><th>Time</th><th>Item</th><th>How</th><th>Lead</th></tr>${A.map((a,i)=>{const st=`09:${String(t).padStart(2,'0')}`;t+=a[0];return`<tr><td><span class="bx ${D.agendaDone.includes(i)?'y':''}" data-ag="${i}" style="cursor:pointer">${D.agendaDone.includes(i)?ic('checkmark','s16'):''}</span></td><td>${st} · ${a[0]} min</td><td><b>${a[1]}</b></td><td class="small">${a[2]}</td><td class="small">${a[3]}</td></tr>`;}).join('')}</table>
+ <div class="row" style="margin-top:12px"><span class="small">Rate this meeting:</span>${[...Array(10)].map((_,i)=>`<button class="chipb" data-rate="${i+1}">${i+1}</button>`).join('')}<span class="small">Average: <b>${avg}</b> (${D.ratings.length} ratings)</span></div></div>`;}
+function scorecard(){const c=comp(),tot=D.projects.length,fresh=D.projects.filter(p=>p.upd>='2026-11-25').length,hit=D.projects.filter(p=>p.due>=TODAY).length,la=D.actions.filter(a=>a.from==='30 Nov'),ld=la.filter(a=>a.st==='Done').length,inv=D.projects.reduce((s,p)=>s+overdueInv(p).length,0),low=D.projects.filter(p=>p.contract&&(p.contract-p.budget)/p.contract<.4).length;
+ return[['Weekly updates in on time',c.pct+'%','80%',c.pct>=80],['Register rows up to date (7 days)',Math.round(100*fresh/tot)+'%','100%',fresh===tot],['Milestones on time',Math.round(100*hit/tot)+'%','100%',hit===tot],["Last week's actions done",la.length?Math.round(100*ld/la.length)+'%':'—','90%',la.length&&ld/la.length>=.9],['Invoices due but not raised',inv,'0',inv===0],['Projects below 40% margin floor',low,'0',low===0]];}
+function cScore(){return`<div class="post" style="max-width:760px"><b>Scorecard · read it, don't discuss it</b><table class="ls" style="margin-top:10px"><tr><th>Measure</th><th>This week</th><th>Target</th><th>Status</th></tr>${scorecard().map(s=>`<tr><td>${s[0]}</td><td><b>${s[1]}</b></td><td>${s[2]}</td><td><span class="pill ${s[3]?'pG':'pR'}">${s[3]?'On target':'Off target'}</span></td></tr>`).join('')}</table><p class="small">Off-target measures go to the Issues list if they need a decision.</p></div>`;}
+function cIssues(){const open=D.issues.filter(i=>i.st==='Open'),top=open.filter(i=>i.top).length;
+ return`<div class="post" style="max-width:900px"><div class="row"><b>Issues</b><span class="small">Pick the top 3 (${top}/3), then decide each one. A decision creates an action with an owner and a date.</span><span style="flex:1"></span><button class="dbtn" data-act="pullex">${ic('arrow_sync','s16')} Add register exceptions</button></div>
+ <table class="ls" style="margin-top:10px"><tr><th>Top 3</th><th>Issue</th><th>PRJ</th><th>Raised by / owner</th><th>Status</th><th></th></tr>${D.issues.map(i=>`<tr id="is-${i.id}"><td>${i.st==='Open'?`<span class="bx ${i.top?'y':''}" data-top="${i.id}" style="cursor:pointer">${i.top?ic('checkmark','s16'):''}</span>`:''}</td><td>${esc(i.t)}${i.dec?`<div class="small">Decision: ${esc(i.dec)}</div>`:''}</td><td>${i.prj?`<a href="#" data-prjsite="${i.prj}">${i.prj}</a>`:'—'}</td><td class="small">${esc(i.owner)}</td><td><span class="pill ${i.st==='Open'?'pA':'pG'}">${i.st}</span></td><td>${i.st==='Open'&&i.top?`<button class="pbtn" data-decide="${i.id}">Decide</button>`:''}</td></tr>`).join('')}</table></div>`;}
+function cActions(){return`<div class="post" style="max-width:900px"><b>Actions</b><div class="small" style="margin:4px 0 10px">Every action has one owner and a date. Last week's are read out as done or not done.</div><table class="ls"><tr><th>Action</th><th>Owner</th><th>Due</th><th>From meeting</th><th>Status</th></tr>${D.actions.map(a=>`<tr id="ac-${a.id}"><td>${esc(a.t)}</td><td>${esc(a.owner)}</td><td>${a.due}</td><td>${a.from}</td><td><button class="pill ${a.st==='Done'?'pG':'pA'}" style="border:0" data-acst="${a.id}">${a.st==='Done'?'Done':'Not done'}</button></td></tr>`).join('')}</table></div>`;}
 
-/* ============ EVENTS ============ */
+/* ---- client portal ---- */
+function portal(){const cn=CLIENTS[S.client],ps=D.projects.filter(p=>p.cid===S.client),rs=D.reports.filter(r=>r.status==='Sent'&&prj(r.prj).cid===S.client);
+ return`<div class="cp"><header><div class="brand"><div class="tile">V</div>Verst <span style="font-weight:400;color:var(--n10)">client portal</span></div><span class="pill pB">Preview · pilot January 2027</span><span style="flex:1"></span><span class="small">${esc(cn)} · ${S.client}</span><button class="dbtn" data-act="signout">${ic('sign_out','s16')} Sign out</button></header>
+ <main><div class="ptitle"><h1>Your projects with Verst</h1></div><p class="small" style="margin-bottom:16px">Read-only. You only ever see your own organisation's projects.</p>
+ <div class="cols c2">${ps.map(p=>{const n=phOf(p);return`<div class="wp"><h3>${p.id} · ${esc(p.name.replace(' (Verst Academy)',''))}</h3>${hp(p.health)}<div class="cph">${PHASES.map((x,i)=>`<div class="${i<n?'d':i===n?'n':''}">${x}</div>`).join('')}</div><p class="small">Current stage: <b>${stg(p)[p.stage]}</b></p><p class="small">Next: ${esc(p.next)} · ${fmt(p.due)}</p></div>`;}).join('')}</div>
+ <div class="cols c2"><div class="wp"><h3>${ic('document_pdf')}Approved reports</h3>${rs.length?rs.map(r=>`<div class="chk">${ic('document_pdf')}<span style="flex:1">${esc(r.title)}<div class="small">Approved and sent ${r.date}</div></span><button class="lbtn" data-link="${esc(r.title)} (PDF)">Download</button></div>`).join(''):'<p class="small">No reports shared yet.</p>'}</div>
+ <div class="wp"><h3>${ic('data_bar_vertical')}Programme data</h3><p class="small">Figures come from your programme platform over a read-only link, refreshed nightly. Last refresh: 2 Dec 2026, 02:00.</p><div class="cols c2"><div class="kpi"><b>—</b><span>Sites reporting (shown in the pilot)</span></div><div class="kpi"><b>—</b><span>Devices active (shown in the pilot)</span></div></div></div></div>
+ <div class="wp"><h3>${ic('question_circle')}Need something?</h3><p class="small">Your project lead is your contact. Requests made here go to them, and they reply within two working days.</p></div></main></div>`;}
+
+/* ---- panels / dialogs ---- */
+const spendPanel=()=>`<div class="scrim" data-close="1"><div class="panel"><h2>Log spend <button data-act="closepanel">${ic('dismiss')}</button></h2><p class="small">${S.prj} · receipts go in the same day. Spend over this week's plan needs approval first.</p>
+ <label class="f">What was it for?</label><input id="rdesc" style="width:100%" placeholder="e.g. Fuel for field visit"><label class="f">Amount (USD)</label><input id="ramt" type="number" min="1" style="width:160px"><label class="f">Receipt</label><button class="dbtn" data-act="attach">${ic('attach','s16')} Attach</button> <span class="small" id="rfile"></span>
+ <div class="err" id="err"></div><div class="row" style="margin-top:20px"><button class="pbtn" data-act="spend">Save</button><button class="dbtn" data-act="closepanel">Cancel</button></div></div></div>`;
+const editPanel=()=>{const p=prj(S.prj);return`<div class="scrim" data-close="1"><div class="panel"><h2>Edit item <button data-act="closepanel">${ic('dismiss')}</button></h2><label class="f">Health</label><select id="e-h">${['G','A','R'].map(h=>`<option value="${h}" ${p.health===h?'selected':''}>${HL[h]}</option>`).join('')}</select><label class="f">Next milestone</label><input id="e-next" value="${esc(p.next)}" style="width:100%"><label class="f">Milestone date</label><input id="e-due" type="date" value="${p.due}"><label class="f">Main blocker</label><input id="e-blk" value="${esc(p.blocker)}" style="width:100%"><div class="row" style="margin-top:20px"><button class="pbtn" data-act="saveitem">Save</button><button class="dbtn" data-act="closepanel">Cancel</button></div></div></div>`;};
+const decidePanel=id=>()=>{const i=D.issues.find(x=>x.id===id);return`<div class="scrim" data-close="1"><div class="panel"><h2>Decide issue <button data-act="closepanel">${ic('dismiss')}</button></h2><p>${esc(i.t)}</p><label class="f">Decision</label><textarea id="d-dec" placeholder="What did we decide?"></textarea><label class="f">Action owner</label><select id="d-own">${PEOPLE.map(x=>`<option ${x===i.owner?'selected':''}>${x}</option>`).join('')}</select><label class="f">Due</label><select id="d-due">${['9 Dec','11 Dec','14 Dec','18 Dec'].map(x=>`<option>${x}</option>`).join('')}</select><div class="err" id="err"></div><div class="row" style="margin-top:20px"><button class="pbtn" data-act="decide" data-id="${id}">Save decision</button><button class="dbtn" data-act="closepanel">Cancel</button></div></div></div>`;};
+const feedbackDlg=()=>`<div class="dialog"><div><h2 style="margin:0 0 6px;font-size:20px">Give feedback</h2><p class="small">What would you need this system to do for you? Be specific ("I need to see…", "I need to approve…").</p><textarea id="fb" style="min-height:120px"></textarea><p class="small">This demo can't save anything. Copy your feedback and paste it into the Verst OS feedback chat.</p><div class="row" style="justify-content:flex-end"><button class="dbtn" data-act="closepanel">Close</button><button class="pbtn" data-act="copyfb">Copy feedback</button></div></div></div>`;
+
+/* ========== EVENTS ========== */
+function signin(){const v=($('#uid').value||'').trim().toUpperCase(),u=USERS[v];if(!u){$('#err').textContent="We couldn't find that employee number. Try one of the demo numbers below.";return;}
+ S.user=u;S.uid=v;S.app='site';S.page='home';S.view='all';render();toast('Signed in as '+esc(u.name)+' · '+ROLE_LABEL[u.role]+'. What you see depends on who you are.');}
+function clientin(){const v=($('#cid').value||'').trim().toUpperCase();if(!CLIENTS[v]){$('#err').textContent="We couldn't find that client ID. Try one of the demo IDs below.";return;}S.client=v;render();}
+function goPage(id){const P_=PAGES.find(x=>x.id===id);S.menu=null;if(P_&&P_.app){S.app=P_.app;if(P_.app==='forms')S.submitted=false;if(P_.app==='meet'){S.rail='teams';S.tab='agenda';}}else{S.app='site';S.page=id;}S.sel=null;render();window.scrollTo(0,0);}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if($('#uid')&&document.activeElement===$('#uid'))signin();if($('#cid')&&document.activeElement===$('#cid'))clientin();}});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-act],[data-go],[data-prj],[data-role],[data-tab],[data-upd],[data-link],[data-appr],[data-decl],[data-rapp],[data-rsend],[data-av],[data-tick]');if(!t)return;
+ if(S.menu&&!e.target.closest('.menu')&&!e.target.closest('[data-act="waffle"],[data-act="acct"]')){S.menu=null;render();}
+ const sc=e.target.closest('[data-close]');if(sc&&e.target===sc){S.panel=null;render();return;}
+ const t=e.target.closest('[data-act],[data-door],[data-fill],[data-cfill],[data-go],[data-prj],[data-prjsite],[data-view],[data-appgo],[data-rail],[data-tab],[data-link],[data-appr],[data-rej],[data-inv],[data-tick],[data-av],[data-rsel],[data-top],[data-decide],[data-acst],[data-ag],[data-rate]');if(!t)return;
  const d=t.dataset;if(t.tagName==='A')e.preventDefault();
- if(d.role){S.role=d.role;go('home');toast('Viewing as '+ROLES[d.role]+'. Change role any time at the top right.');return;}
- if(d.go){go(d.go);return;}
- if(d.prj){go('card',{prj:d.prj,tab:'overview',cost:'',price:''});return;}
+ if(d.door){S.door=d.door;render();setTimeout(()=>{const f=$('#uid')||$('#cid');if(f)f.focus();},50);return;}
+ if(d.fill){$('#uid').value=d.fill;$('#err').textContent='';return;}
+ if(d.cfill){$('#cid').value=d.cfill;$('#err').textContent='';return;}
+ if(d.go){goPage(d.go);return;}
+ if(d.prj||d.prjsite){if(!['staff','mgmt','finance','admin'].includes(role())){toast('Project pages are for project staff.');return;}S.app='site';S.page='project';S.prj=d.prj||d.prjsite;S.cost='';S.price='';S.panel=null;render();window.scrollTo(0,0);return;}
+ if(d.view){S.view=d.view;render();return;}
+ if(d.appgo){S.menu=null;S.app=d.appgo;if(d.appgo==='forms')S.submitted=false;if(d.appgo==='meet')S.rail='teams';render();return;}
+ if(d.rail){S.rail=d.rail;render();return;}
  if(d.tab){S.tab=d.tab;render();return;}
- if(d.upd){go('update',{upd:d.upd});return;}
  if(d.link){toast('In the live system this opens <b>'+esc(d.link)+'</b>'+(PLATFORMS.some(p=>p[0]===d.link)?' with your own named account.':'.'));return;}
- if(d.appr||d.decl){const a=D.approvals.find(x=>x.id==(d.appr||d.decl));a.status=d.appr?'Approved':'Declined';a.dec='by '+ROLES[S.role]+', 2 Dec';
-  if(d.appr){const p=prj(a.prj);p.receipts.filter(r=>r.status==='Awaiting approval').forEach(r=>r.status='Approved');}
-  S.flash='ap-'+a.id;render();toast('Overspend '+a.status.toLowerCase()+' and logged. The Monday list updates automatically.');return;}
- if(d.rapp){D.reports[d.rapp].status='Lead approved';render();toast('Approved by the project lead. Ready to export as PDF.');return;}
- if(d.rsend){D.reports[d.rsend].status='Sent';D.reports[d.rsend].date='2 Dec';render();toast('PDF exported. In the live system the lead sends it to the client.');return;}
- if(d.av){const[n,i]=d.av.split('|');const c=D.avail[n][i];D.avail[n][i]={C:'P',P:'A',A:'C'}[c];render();return;}
+ if(d.appr||d.rej){const a=D.approvals.find(x=>x.id==(d.appr||d.rej));a.status=d.appr?'Approved':'Rejected';a.dec='by '+S.user.name+', 2 Dec';prj(a.prj).receipts.filter(r=>r.status==='Awaiting approval').forEach(r=>r.status=d.appr?'Approved':'Declined');render();toast('Overspend '+a.status.toLowerCase()+'. The requester is notified and the decision is logged.');return;}
+ if(d.inv){const p=prj(S.prj);p.invoices[d.inv].st='Invoiced';render();toast('Marked as invoiced. It leaves the "invoices due" list.');return;}
  if(d.tick){const p=prj(S.prj);p[d.tick]=!p[d.tick];render();return;}
+ if(d.av){const[n,i]=d.av.split('|');D.avail[n][i]={C:'P',P:'A',A:'C'}[D.avail[n][i]];render();return;}
+ if(d.rsel!==undefined){S.sel=+d.rsel;render();return;}
+ if(d.top){const i=D.issues.find(x=>x.id==d.top);if(!i.top&&D.issues.filter(x=>x.top&&x.st==='Open').length>=3){toast('Only 3 issues at a time. Untick one first.');return;}i.top=!i.top;render();return;}
+ if(d.decide){S.panel=decidePanel(+d.decide);render();return;}
+ if(d.acst){const a=D.actions.find(x=>x.id==d.acst);a.st=a.st==='Done'?'Open':'Done';render();return;}
+ if(d.ag!==undefined){const i=+d.ag,k=D.agendaDone.indexOf(i);k<0?D.agendaDone.push(i):D.agendaDone.splice(k,1);render();return;}
+ if(d.rate){D.ratings.push(+d.rate);render();toast('Thanks – rating recorded.');return;}
  const p=S.prj&&prj(S.prj);
  switch(d.act){
-  case'door':S.view='door';S.role=null;render();break;
-  case'reset':D=seed();D.projects.forEach(p=>{p.plan=WEEKS.map(()=>p.wk);p.act=WEEKS.map((_,i)=>i<=CUR?Math.round(p.wk*(p.f[i]||0)):0);});go('home');toast('Demo reset to starting data.');break;
-  case'clientpreview':S.role='client';S.view='client';render();toast('Client view preview. This is the 2027 external system, on separate servers.');break;
+  case'signin':signin();break;
+  case'clientin':clientin();break;
+  case'signout':S.user=null;S.client=null;S.uid=null;S.door='choose';S.menu=null;S.panel=null;render();break;
+  case'restart':D=seed();Object.assign(S,{door:'choose',user:null,uid:null,client:null,app:'site',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null});render();toast('Demo restarted with the starting data.');break;
+  case'waffle':S.menu=S.menu==='waffle'?null:'waffle';render();break;
+  case'acct':S.menu=S.menu==='acct'?null:'acct';render();break;
+  case'feedback':S.panel=feedbackDlg;render();break;
+  case'copyfb':{const txt='Verst OS demo feedback'+(S.user?' ('+ROLE_LABEL[role()]+')':'')+': '+$('#fb').value;try{navigator.clipboard.writeText(txt);toast('Copied. Paste it into the Verst OS feedback chat.');}catch(x){toast('Select the text and copy it manually.');}S.panel=null;render();break;}
+  case'closepanel':S.panel=null;render();break;
   case'openall':document.querySelectorAll('main details').forEach(x=>x.open=true);break;
-  case'closeall':document.querySelectorAll('main details:not(.z)').forEach(x=>x.open=false);break;
-  case'advance':if(p.stage<stages(p).length-1){p.stage++;render();toast('Moved to <b>'+stages(p)[p.stage]+'</b> ('+PHASES[phaseOf(p)]+' phase).');}break;
+  case'closeall':document.querySelectorAll('main details').forEach(x=>x.open=false);break;
+  case'docs':toast('In the live system this opens the document library: one folder per PRJ number with 01 Engage, 02 Agree, 03 Deliver and 04 Close.');break;
+  case'newprj':toast('New opens a short form. The PRJ number is given automatically.');break;
+  case'grid':toast('Grid view lets you edit many rows at once, like a spreadsheet.');break;
+  case'share':toast('Sharing stays inside Verst. External sharing is switched off for this site.');break;
+  case'export':toast('Export downloads the current view as a spreadsheet.');break;
+  case'automate':toast('Automate shows the flows on this list: weekly reminders, overspend approvals, Monday summary.');break;
+  case'goform':S.app='forms';S.submitted=false;render();break;
+  case'goapprovals':S.app='meet';S.rail='approvals';render();break;
+  case'reqaccess':toast('Demo: in the live system this sends an access request to the HR site owner.');break;
+  case'edititem':S.panel=editPanel;render();break;
+  case'saveitem':p.health=$('#e-h').value;p.next=$('#e-next').value;p.due=$('#e-due').value||p.due;p.blocker=$('#e-blk').value;S.panel=null;render();toast('Saved to the register.');break;
+  case'logspend':S.panel=spendPanel;render();break;
+  case'attach':$('#rfile').textContent='receipt_photo.jpg (sample)';break;
+  case'spend':{const amt=+$('#ramt').value,desc=$('#rdesc').value||'Sample expense';if(!amt||amt<=0){$('#err').textContent='Enter an amount.';break;}
+   p.act[CUR]+=amt;p.spent+=amt;const over=p.act[CUR]-p.plan[CUR];S.panel=null;
+   if(over>0){D.approvals.push({id:Date.now(),prj:p.id,amount:Math.min(over,amt),note:desc,status:'Pending',raised:'2 Dec',by:S.user.name});p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Awaiting approval'});render();toast('This takes the week '+usd(over)+' over plan. An approval request went to Finance and Management in the team app.');}
+   else{p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Within plan'});render();toast('Spend logged. Receipt filed in the project folder.');}break;}
+  case'advance':if(p.stage<stg(p).length-1){p.stage++;render();toast('Moved to <b>'+stg(p)[p.stage]+'</b> ('+PHASES[phOf(p)]+' phase).');}break;
   case'back':if(p.stage>0){p.stage--;render();}break;
-  case'sign':{const st=stages(p);p.stage=(p.kind==='dmrv'?DMRV_PH:STD_PH).indexOf(2);render();toast('Contract marked signed. '+p.id+' is now in <b>Deliver</b>: '+st[p.stage]+'.');break;}
-  case'file':$('#rfile').textContent='receipt_photo.jpg (sample)';break;
-  case'spend':{const amt=+$('#ramt').value,desc=$('#rdesc').value||'Sample expense';if(!amt||amt<=0){toast('Enter an amount first.');break;}
-   const before=p.act[CUR];p.act[CUR]+=amt;p.spent+=amt;const over=p.act[CUR]-p.plan[CUR];
-   if(over>0){const ov=Math.min(over,amt);D.approvals.push({id:Date.now(),prj:p.id,amount:ov,note:desc,status:'Pending',raised:'2 Dec',by:ROLES[S.role]});
-    p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Awaiting approval'});render();toast('This takes the week '+usd(over)+' over plan. A pre-approval request has gone to Finance and Management.');}
-   else{p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Within plan'});render();toast('Spend logged against '+p.id+'. Receipt filed in the project folder.');}
-   break;}
-  case'submit':{const sel=$('[data-ch="updprj"]').value,q=prj(sel),h=document.querySelector('input[name=h]:checked');
-   q.health=h?h.value:q.health;q.blocker=$('#u-blk').value;q.next=$('#u-next').value||q.next;q.due=$('#u-due').value||q.due;q.upd=TODAY;
-   if($('#u-adv').checked&&q.stage<stages(q).length-1)q.stage++;
-   const nx=D.projects.find(x=>!updated(x));S.upd=nx?nx.id:sel;render();toast('Update saved to the register for <b>'+q.id+'</b>. Compliance is now '+compliance().pct+'%.');break;}
+  case'sign':p.stage=(p.kind==='dmrv'?DMRV_PH:STD_PH).indexOf(2);render();toast('Contract marked signed. '+p.id+' is now in <b>Deliver</b>.');break;
+  case'rsign':D.reports[S.sel].status='Lead approved';render();toast('Approved by the project lead.');break;
+  case'rsend':D.reports[S.sel].status='Sent';D.reports[S.sel].date='2 Dec';render();toast('PDF exported. The lead sends it to the client; it will also show in the 2027 portal.');break;
+  case'pullex':{let n=0;exceptions().filter(x=>x.t==='R').forEach(x=>{const tx=x.m+' – '+x.p.id;if(!D.issues.some(i=>i.t===tx)){D.issues.push({id:Date.now()+n,t:tx,prj:x.p.id,owner:x.p.lead,top:false,st:'Open'});n++;}});render();toast(n?n+' red exceptions added from the register.':'Nothing new to add.');break;}
+  case'decide':{const id=+t.dataset.id,i=D.issues.find(x=>x.id===id),dec=$('#d-dec').value.trim();if(!dec){$('#err').textContent='Write the decision first.';break;}
+   i.dec=dec;i.st='Solved';i.top=false;const aid=Date.now();D.actions.push({id:aid,t:dec,owner:$('#d-own').value,due:$('#d-due').value,st:'Open',from:'7 Dec'});S.panel=null;S.tab='actions';S.flash='ac-'+aid;render();toast('Decision logged and an action created.');break;}
+  case'another':S.submitted=false;render();break;
+  case'fsubmit':{const id=$('#f-prj').value,q=prj(id),h=document.querySelector('input[name=f-h]:checked'),done=$('#f-done').value.trim(),hrs=$('#f-hrs').value;
+   if(!h||!done||hrs===''){$('#err').textContent='Please answer the required questions (marked *).';break;}
+   q.health=h.value;q.upd=TODAY;q.blocker=$('#f-blk').value.trim();q.hrsWk=+hrs;q.hrsTot+=+hrs;
+   const del=document.querySelector('input[name=f-del]:checked').value;let extra='';
+   if(del==='Accepted by client'){const nx=q.invoices.find(i=>i.st==='Not due');if(nx){nx.st='Due – not invoiced';extra=' Finance has been told an invoice is due.';}}
+   const iss=$('#f-iss').value.trim();if(iss)D.issues.push({id:Date.now(),t:iss,prj:id,owner:S.user.name,top:false,st:'Open'});
+   S.submitted=true;render();toast('Saved to the register for '+id+'.'+extra);break;}
  }});
 document.addEventListener('change',e=>{const d=e.target.dataset;
- if(d.ch==='role'){S.role=e.target.value;if(S.view==='card'&&S.role==='hr')S.view='home';render();toast('Now viewing as '+ROLES[S.role]+'. Watch the menu change.');}
  if(d.ch==='deputy'){prj(S.prj).deputy=e.target.value;render();toast(e.target.value?e.target.value+' is now deputy on '+S.prj+'.':'Deputy removed.');}
- if(d.ch==='updprj'){S.upd=e.target.value;render();}
- if(d.fl!==undefined&&e.target.tagName==='SELECT'){S.fl[d.fl]=e.target.value;render();}
  if(d.in){S[d.in]=e.target.value;render();}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.fl==='q'){S.fl.q=e.target.value;const pos=e.target.selectionStart;render();const i=document.querySelector('[data-fl="q"]');i.focus();i.setSelectionRange(pos,pos);}});
+document.addEventListener('input',e=>{if(e.target.dataset.q!==undefined){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=document.querySelector('[data-q]');i.focus();i.setSelectionRange(pos,pos);}});
 render();
 </script>
 </body>
