@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verst OS – Prototype v3</title>
+<title>Verst OS – Prototype v4</title>
 <style>
 :root{--theme:#036423;--theme2:#008037;--themeLight:#e6f2ea;--leaf:#589630;--n0:#ffffff;--n1:#faf9f8;--n2:#f3f2f1;--n3:#edebe9;--n4:#e1dfdd;--n6:#c8c6c4;--n8:#a19f9d;--n10:#605e5c;--n12:#323130;--red:#a4262c;--redBg:#fde7e9;--amber:#8a5d00;--amberBg:#fff4ce;--green:#0b6a0b;--greenBg:#dff6dd;--blue:#005a9e;--blueBg:#deecf9}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ a{color:var(--theme2);text-decoration:none}a:hover{text-decoration:underline}
 /* suite bar */
 .suite{height:48px;background:var(--theme);color:#fff;display:flex;align-items:center;gap:6px;padding-right:8px}
 .suite .wf{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff}.suite .wf:hover,.suite .sb:hover{background:rgba(255,255,255,.15)}
-.suite .app{font-weight:600;font-size:16px;padding:0 10px}
+.suite .app{font-weight:600;font-size:16px;padding:0 10px;height:48px;background:none;border:0;color:#fff}.suite .app:hover{background:rgba(255,255,255,.15)}
 .suite .srch{flex:1;display:flex;justify-content:center}
 .suite .srch div{width:min(468px,40vw);height:32px;background:rgba(255,255,255,.92);border-radius:4px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--n10);font-size:13.5px}
 .suite .sb{width:40px;height:48px;background:none;border:0;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -285,7 +285,7 @@ function render(){
  requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);});
  if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
 }
-const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v3</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
+const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v4</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
 
 /* ---- front door ---- */
 function door(){
@@ -308,7 +308,7 @@ function door(){
 
 /* ---- suite bar ---- */
 function suite(){const u=S.user;
- return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><span class="app">Verst OS</span>
+ return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><button class="app" data-act="home" title="Go to your home page">Verst OS</button>
  <div class="srch"><div>${ic('search','s16')}Search this site</div></div>
  <button class="sb" title="Settings">${ic('settings')}</button><button class="sb" title="Help">${ic('question_circle')}</button>
  <button class="sb" data-act="acct" title="Account" style="width:48px"><span class="av">${initials(u.name)}</span></button>
@@ -319,7 +319,7 @@ function suite(){const u=S.user;
 /* ---- SharePoint-style site ---- */
 function site(){
  const nav=PAGES.filter(p=>SEEN[role()].includes(p.id)&&(p.showAll||!p.who||p.who.includes(role())));
- return`<div class="sitehead"><div class="slogo">V</div><div><h2>Verst OS – CPD</h2><div class="meta">Private group · Internal: staff only</div></div><div class="rt"><span class="row">${ic('star','s16')}Following</span><span class="row">${ic('people','s16')}${PEOPLE.length} members</span></div></div>
+ return`<div class="sitehead"><div class="slogo" data-act="home" style="cursor:pointer" title="Home">V</div><div><h2 data-act="home" style="cursor:pointer" title="Home">Verst OS – CPD</h2><div class="meta">Private group · Internal: staff only</div></div><div class="rt"><span class="row">${ic('star','s16')}Following</span><span class="row">${ic('people','s16')}${PEOPLE.length} members</span></div></div>
  <div class="shell"><nav class="ln">${nav.map(p=>`<button class="${(S.page===p.id||(S.page==='project'&&p.id==='register'))?'on':''}" data-go="${p.id}">${ic(p.ic)}${p.n}${p.t!=='18 Dec'?`<span class="tg">${p.t}</span>`:''}</button>`).join('')}<hr><button data-act="docs">${ic('folder')}Documents</button></nav>
  <main>${page()}</main></div>`;}
 function title(id,txt,sub){const P_=PAGES.find(x=>x.id===id);return`<div class="ptitle"><h1>${txt}</h1>${P_?`<span class="tag">${P_.t}</span>`:''}</div><div class="how">${ic('info','s16')}${sub?sub+' · ':''}Built as ${P_?P_.how:''}</div>`;}
@@ -531,6 +531,7 @@ document.addEventListener('click',e=>{
   case'clientin':clientin();break;
   case'signout':S.user=null;S.client=null;S.investor=null;S.uid=null;S.door='choose';S.menu=null;S.panel=null;render();break;
   case'restart':D=seed();Object.assign(S,{door:'choose',user:null,uid:null,client:null,investor:null,app:'site',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null});render();toast('Demo restarted with the starting data.');break;
+  case'home':S.app='site';S.page='home';S.menu=null;S.panel=null;S.sel=null;render();window.scrollTo(0,0);break;
   case'waffle':S.menu=S.menu==='waffle'?null:'waffle';render();break;
   case'acct':S.menu=S.menu==='acct'?null:'acct';render();break;
   case'feedback':S.panel=feedbackDlg;render();break;
