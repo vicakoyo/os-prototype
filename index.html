@@ -325,7 +325,7 @@ function cOver(p){const lk=D.projects.filter(x=>x.eng===p.eng&&p.eng!=='—');
  <div class="card"><h3>People</h3><p class="small">Lead: <b>${p.lead}</b></p><p class="small">Deputy: ${p.deputy?`<b>${p.deputy}</b>`:'<span class="flag">not named</span>'}</p><p class="small">Client finance contact: ${p.finContact?'✓':'<span class="flag">missing</span>'} · standby: ${p.finStandby?'✓':'<span class="flag">missing</span>'}</p></div></div>
  ${lk.length>1?`<div class="card"><h3>Client engagement ${p.eng} <span class="chip grey">Proposed, D13</span></h3><p class="small muted">One engagement, several PRJ numbers. Each keeps its own contract and money; together they show the client journey.</p>${lk.map(x=>`<div class="leaf" data-prj="${x.id}"><b>${x.id}</b> ${esc(x.name)} · ${x.sl} ${hc(x.health)}</div>`).join('')}</div>`:''}`;}
 function cStages(p){const st=stages(p),PH=p.kind==='dmrv'?DMRV_PH:STD_PH;
- return`<div class="card"><div class="row"><h2 style="margin:0">${p.kind==='dmrv'?'dMRV: ten stages':'Standard stages'}</h2>${p.kind==='dmrv'?'<span class="chip A">Draft names – awaiting George</span>':''}<div style="flex:1"></div>
+ return`<div class="card"><div class="row"><h2 style="margin:0">${p.kind==='dmrv'?'dMRV: ten stages':'Standard stages'}</h2>${p.kind==='dmrv'?'<span class="chip A">Draft names – awaiting dMRV Lead</span>':''}<div style="flex:1"></div>
  <button class="btn ghost sm" data-act="back" ${p.stage===0?'disabled':''}>← Step back</button><button class="btn sm" data-act="advance" ${p.stage===st.length-1?'disabled':''}>Move to next stage →</button></div>
  <div class="stages">${st.map((s,i)=>`<div class="st ${i<p.stage?'done':i===p.stage?'now':''}"><div class="dot">${i<p.stage?'✓':i+1}</div>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}</div>
  <p class="small muted" style="margin-top:10px">Every project uses the same four phases. Each service line keeps its own detailed stages underneath.</p></div>`;}
@@ -358,7 +358,7 @@ function cClose(p){const c=+S.cost||p.spent,pr=+S.price||p.contract;const mk=c?1
  <div class="grid g2" style="margin-top:14px"><div class="kpi"><div class="n">${mk.toFixed(1)}%</div><div class="l">Markup (on cost)</div></div><div class="kpi"><div class="n">${mg.toFixed(1)}%</div><div class="l">Margin (on price)</div></div></div></div>
  <div class="card"><h2>The 40% rule – which one?</h2><p class="small">For a cost of ${usd(c)}:</p>
  <p class="small">40% <b>markup</b> → price ${usd(c*1.4)} (margin 28.6%)</p><p class="small">40% <b>margin</b> → price ${usd(c/0.6)} (markup 66.7%)</p>
- <p class="small chip A">Rule to confirm with Ruth</p></div></div>`;}
+ <p class="small chip A">Rule to confirm with Finance Lead</p></div></div>`;}
 function cFiles(p){const f=[['01 Engage',['Client notes','Scoping']],['02 Agree',['Proposal','Budget (phased by week)','Contract']],['03 Deliver',['Working files','Receipts','Client reports']],['04 Close',['Close-out data','Lessons']]];
  return`<div class="card" style="max-width:560px"><h2>Project folder · ${p.id}</h2><p class="small muted">Same stage folder template for every project, named by PRJ number.</p>${f.map(x=>`<div class="folder" data-link="${p.id} / ${x[0]}">📁 <b>${x[0]}</b></div>${x[1].map(s=>`<div class="folder" style="margin-left:26px" data-link="${p.id} / ${x[0]} / ${s}">📁 ${s}</div>`).join('')}`).join('')}</div>`;}
 
