@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verst OS – Clickable Prototype v1</title>
+<style>
+:root{--forest:#036423;--green:#008037;--leaf:#589630;--mint:#e8f3ea;--ink:#1d2a22;--muted:#5d6b62;--line:#dfe6e1;--bg:#f4f7f4;--card:#fff;--amber:#b97d00;--amberbg:#fff4d6;--red:#b8322a;--redbg:#fde7e5;--grey:#eef1ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Aptos Narrow","Aptos","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:14px;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:60px;resize:vertical}
+a{color:var(--green)}
+.btn{background:var(--green);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;transition:background .15s,transform .1s}
+.btn:hover{background:var(--forest)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--forest);border:1px solid var(--line)}.btn.ghost:hover{background:var(--mint)}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn.red{background:var(--red)}
+.btn[disabled]{background:#b9c4bd;cursor:not-allowed;transform:none}
+.banner{background:#fff8e1;border-bottom:1px solid #f0dca0;color:#6b5300;font-size:12.5px;padding:6px 18px;text-align:center}
+header{background:var(--forest);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px}
+header .logo{font-weight:800;font-size:19px;letter-spacing:.3px}
+header .logo span{color:#bfe3c4;font-weight:600}
+header .pill{background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;font-size:12px}
+header .sp{flex:1}
+header select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+header select option{color:var(--ink)}
+header .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+header .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.shell{display:flex;min-height:calc(100vh - 86px)}
+nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:12px 8px;flex-shrink:0}
+nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:14px 10px 6px}
+nav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:8px 10px;color:var(--ink);transition:background .15s}
+nav button:hover{background:var(--mint)}
+nav button.on{background:var(--green);color:#fff}
+nav button.locked{color:#9aa69f}
+nav .tg{margin-left:auto;white-space:nowrap;font-size:10.5px;border-radius:10px;padding:1px 7px;background:var(--grey);color:var(--muted)}
+nav button.on .tg{background:rgba(255,255,255,.2);color:#fff}
+main{flex:1;padding:22px 26px;min-width:0;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:22px;margin:0 0 4px;color:var(--forest)}
+h2{font-size:16px;margin:0 0 10px;color:var(--forest)}
+h3{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.builds{display:inline-block;font-size:12px;background:var(--mint);color:var(--forest);border-radius:12px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .n{font-size:26px;font-weight:800;color:var(--forest)}.kpi .l{color:var(--muted);font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--forest);color:#fff;text-align:left;font-weight:600;font-size:12.5px;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr.click{cursor:pointer;transition:background .12s}tr.click:hover{background:var(--mint)}
+.chip{display:inline-block;border-radius:12px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.G{background:#dff1e2;color:var(--forest)}.A{background:var(--amberbg);color:var(--amber)}.R{background:var(--redbg);color:var(--red)}
+.chip.grey{background:var(--grey);color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.flag{color:var(--red);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 16px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:8px 12px;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
+.tabs button.on{color:var(--forest);border-color:var(--green)}
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.crumb b{color:var(--ink);font-weight:600}
+/* phase stepper */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
+.ph{position:relative;background:var(--grey);border-radius:6px;padding:8px 10px;font-weight:700;color:var(--muted);text-align:center;transition:all .4s}
+.ph.done{background:#cfe8d3;color:var(--forest)}.ph.now{background:var(--green);color:#fff;box-shadow:0 0 0 3px #bfe3c4}
+.stages{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.st{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);transition:all .35s}
+.st .dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--grey);color:var(--muted);flex-shrink:0;transition:all .35s}
+.st.done .dot{background:var(--leaf);color:#fff}.st.now{border-color:var(--green);background:var(--mint)}.st.now .dot{background:var(--green);color:#fff}
+.st .phn{margin-left:auto;font-size:11.5px;color:var(--muted)}
+/* bars */
+.bar{height:10px;background:var(--grey);border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--leaf);border-radius:6px;transition:width .8s ease}
+.bar>i.over{background:var(--red)}
+.wkchart{display:flex;gap:10px;align-items:flex-end;height:150px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;position:relative}
+.wk .p,.wk .a{flex:1;border-radius:4px 4px 0 0;transition:height .8s ease}
+.wk .p{background:#cfe8d3}.wk .a{background:var(--green)}.wk .a.over{background:var(--red)}
+.wklab{display:flex;gap:10px}.wklab div{flex:1;text-align:center;font-size:11.5px;color:var(--muted)}
+.wklab div.cur{color:var(--forest);font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* gauge */
+.gauge{position:relative;height:18px;background:var(--grey);border-radius:10px;overflow:visible;margin:10px 0 22px}
+.gauge>i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--leaf),var(--green));transition:width 1s ease}
+.gauge .tgt{position:absolute;top:-4px;height:26px;border-left:2px dashed var(--forest)}
+.gauge .tgt span{position:absolute;top:27px;left:-18px;font-size:11px;color:var(--forest);white-space:nowrap}
+/* tree */
+details{margin-left:16px;border-left:1px dashed #c9d6cc;padding-left:10px}
+details.z{margin-left:0;border:0;padding:0}
+summary{cursor:pointer;padding:5px 6px;border-radius:6px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--green);transition:transform .2s;display:inline-block;width:10px}
+details[open]>summary:before{transform:rotate(90deg)}
+summary:hover{background:var(--mint)}
+.lvl{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--leaf);border-radius:4px;padding:1px 6px}
+.lvl.z{background:var(--forest)}.lvl.d{background:var(--green)}.lvl.s{background:#8aa991}
+.leaf{margin-left:26px;padding:4px 8px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.leaf:hover{background:var(--mint)}
+.ext summary{color:var(--muted)}
+/* door */
+.door{max-width:960px;margin:40px auto;padding:0 20px;animation:fade .3s}
+.door h1{font-size:30px;text-align:center}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(3,100,35,.1)}
+.dcard .rb{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.link{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--muted);font-size:13px}
+.link b{background:var(--mint);color:var(--forest);padding:4px 10px;border-radius:12px}
+.lock{text-align:center;padding:60px 20px}
+.lock .ic{font-size:44px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff;transition:all .15s;text-align:left;width:100%}
+.tile:hover{border-color:var(--green);background:var(--mint)}
+.tile.off{opacity:.55;cursor:default}
+.tile b{display:block}.tile span{font-size:12px;color:var(--muted)}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border:0}
+.cell{width:100%;border:0;border-radius:6px;padding:6px;font-weight:600;font-size:12px}
+.cell.C{background:var(--redbg);color:var(--red)}.cell.P{background:var(--amberbg);color:var(--amber)}.cell.Av{background:#dff1e2;color:var(--forest)}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.check .bx{width:22px;height:22px;border-radius:5px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;transition:all .25s;flex-shrink:0}
+.check .bx.y{background:var(--green);border-color:var(--green)}
+.folder{padding:6px 10px;border-radius:6px;cursor:pointer}.folder:hover{background:var(--mint)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--forest);color:#fff;padding:11px 18px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s ease;z-index:9;max-width:560px;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.client header{background:#fff;color:var(--forest);border-bottom:3px solid var(--green)}
+.client header .pill{background:var(--mint)}
+.client header .btn.ghost{color:var(--forest);border-color:var(--line)}
+.flash{animation:flash 1.2s ease}
+@keyframes flash{0%{background:#fff6c2}100%{background:transparent}}
+label.f{display:block;font-weight:600;font-size:12.5px;margin:10px 0 4px}
+.radios{display:flex;gap:8px}
+.radios label{border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+.radios input{margin-right:5px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* ============ REFERENCE DATA ============ */
+const TODAY='2026-12-02', WEEK_START='2026-11-30';
+const SECTORS={0:'General',1:'Energy Industries',3:'Energy Demand',7:'Transport',13:'Waste',14:'LULUCF/AFOLU',15:'Agriculture',16:'CCUS'};
+const DEPTS=[
+ {name:'CPD',full:'Carbon Project Development',lines:['Climate Advisory Services','Carbon Asset Management','dMRV workstream','Business Development','Verst Academy','R&D','CPD Operations']},
+ {name:'I&T',full:'Innovation and Technology',lines:['Platforms and hosting','Product development'],tbc:true},
+ {name:'Operations',full:'Operations',lines:['Finance','HR','Administration'],tbc:true}];
+const PHASES=['Engage','Agree','Deliver','Close'];
+const DMRV_STAGES=['Client discussion','Scoping and proposal','Agreement signed','Supplier sourcing','Build and test','Installation','Activation','Monitoring','Reporting','Close-out'];
+const DMRV_PH=[0,0,1,2,2,2,2,2,2,3];
+const STD_STAGES=['Lead and scoping','Proposal','Contract and budget','Kick-off','Delivery','Review','Handover','Close-out'];
+const STD_PH=[0,0,1,2,2,2,3,3];
+const PEOPLE=['Delivery Manager','Director','Finance Lead','CTO','Developer','IT Admin','dMRV Lead'];
+const WEEKS=['9 Nov','16 Nov','23 Nov','30 Nov','7 Dec','14 Dec','21 Dec','28 Dec'];const CUR=3;
+const PLATFORMS=[['Programme platform A','Country dashboards'],['Programme platform B','Cooker metering'],['Programme platform C','Schools programme management'],['Programme platform D','Programme platform'],['dMRV V2','Monitoring platform']];
+const ROLES={staff:'Staff / project lead',mgmt:'Management (Director)',finance:'Finance',hr:'HR'};
+const VIEWS=[
+ {id:'home',n:'Staff entry page',t:'18 Dec',b:'a staff landing page with links'},
+ {id:'structure',n:'Structure',t:'18 Dec',b:'folders and the register, grouped the same way'},
+ {id:'register',n:'Project register',t:'18 Dec',b:'one shared list, one row per PRJ number'},
+ {id:'update',n:'Weekly update',t:'18 Dec',b:'a short form that writes to the register'},
+ {id:'monday',n:'Monday meeting',t:'18 Dec',b:'a filtered view of the register'},
+ {id:'mgmt',n:'Management view',t:'18 Dec',b:'a dashboard over the register and finance lists',who:['mgmt','finance']},
+ {id:'reports',n:'Client reports',t:'Pilot',b:'a report template, PDF export and an approval step'},
+ {id:'people',n:'People & availability',t:'Stretch',b:'a shared list'},
+ {id:'hr',n:'HR records',t:'18 Dec',b:'a restricted area for HR and Finance',who:['hr','finance']}];
+const HR_SEES=['home','structure','people','hr'];
+
+/* ============ SAMPLE DATA ============ */
+function P(o){return Object.assign({deputy:'',blocker:'',budgetApproved:true,finContact:true,finStandby:true,receipts:[],closeCost:'',closePrice:''},o);}
+function seed(){return{
+ projects:[
+  P({id:'PRJ-0001',name:'Client A schools dMRV',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:7,health:'G',next:'Quarterly monitoring report',due:'2026-12-15',upd:'2026-12-01',budget:60000,spent:41000,contract:75000,received:50000,wk:2400,f:[.9,1,.95,.7]}),
+  P({id:'PRJ-0002',name:'Client B clean cooking dMRV',client:'Client B',cid:'CL-0002',eng:'ENG-002',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'IT Admin',kind:'dmrv',stage:5,health:'A',next:'Installation batch 2',due:'2026-12-04',blocker:'Device shipment held at border',upd:'2026-11-24',budget:45000,spent:30500,contract:52000,received:26000,wk:1800,f:[1,1.1,.9,1.15]}),
+  P({id:'PRJ-0003',name:'Client C dMRV',client:'Client C',cid:'CL-0003',eng:'ENG-003',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'CTO',kind:'dmrv',stage:2,health:'G',next:'Supplier shortlist',due:'2026-12-11',upd:'2026-12-01',budget:38000,spent:6000,contract:44000,received:11000,wk:1500,f:[.4,.6,.8,.5]}),
+  P({id:'PRJ-0004',name:'Client D dMRV',client:'Client D',cid:'CL-0004',eng:'ENG-004',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',kind:'dmrv',stage:0,health:'A',next:'Scoping call',due:'2026-11-28',blocker:'Client contact not responding',upd:'2026-11-20',budget:0,spent:0,contract:0,received:0,wk:300,f:[.5,.3,0,0],budgetApproved:false,finContact:false,finStandby:false}),
+  P({id:'PRJ-0005',name:'Client E dMRV (number to assign)',client:'Client E',cid:'CL-0005',eng:'ENG-005',dept:'CPD',sl:'dMRV workstream',sector:3,lead:'dMRV Lead',deputy:'Developer',kind:'dmrv',stage:1,health:'G',next:'Proposal to client',due:'2026-12-09',upd:'2026-12-02',budget:0,spent:0,contract:0,received:0,wk:400,f:[.6,.8,1,.4],budgetApproved:false,finStandby:false}),
+  P({id:'PRJ-0006',name:'Clean cooking metering – carbon asset management',client:'Client G',cid:'CL-0006',eng:'ENG-006',dept:'CPD',sl:'Carbon Asset Management',sector:3,lead:'Delivery Manager',deputy:'Director',kind:'std',stage:4,health:'G',next:'Monitoring period close',due:'2026-12-18',upd:'2026-12-01',budget:28000,spent:15200,contract:36000,received:18000,wk:1200,f:[1,.9,1,.8]}),
+  P({id:'PRJ-0007',name:'Client F project delivery',client:'Client F',cid:'CL-0007',eng:'ENG-007',dept:'CPD',sl:'Climate Advisory Services',sector:14,lead:'Director',deputy:'Delivery Manager',kind:'std',stage:4,health:'R',next:'Draft design document',due:'2026-11-30',blocker:'Field data still outstanding',upd:'2026-11-27',budget:52000,spent:47000,contract:60000,received:30000,wk:2000,f:[1.2,1.1,1.3,1]}),
+  P({id:'PRJ-0008',name:'Tender response (sample bid)',client:'Prospect H',cid:'CL-0008',eng:'ENG-008',dept:'CPD',sl:'Business Development',sector:0,lead:'Delivery Manager',deputy:'Finance Lead',kind:'std',stage:1,health:'G',next:'Submit bid',due:'2026-12-10',upd:'2026-12-02',budget:3000,spent:900,contract:0,received:0,wk:500,f:[0,.3,.8,.7]}),
+  P({id:'PRJ-0009',name:'Client A teacher training (Verst Academy)',client:'Client A',cid:'CL-0001',eng:'ENG-001',dept:'CPD',sl:'Verst Academy',sector:0,lead:'Director',deputy:'dMRV Lead',kind:'std',stage:2,health:'A',next:'Contract signature',due:'2026-12-08',upd:'2026-11-30',budget:12000,spent:0,contract:15000,received:0,wk:800,f:[0,0,.2,.1],budgetApproved:false}),
+  P({id:'PRJ-0010',name:'dMRV V2 product build (R&D)',client:'Verst (internal)',cid:'CL-0000',eng:'—',dept:'I&T',sl:'Product development',sector:0,lead:'CTO',deputy:'Developer',kind:'std',stage:4,health:'G',next:'Release candidate',due:'2026-12-16',upd:'2026-12-01',budget:20000,spent:9800,contract:0,received:0,wk:1000,f:[1,1,.9,.9]})],
+ approvals:[{id:1,prj:'PRJ-0002',amount:270,note:'Extra customs handling for device shipment',status:'Pending',raised:'1 Dec',by:'dMRV Lead'}],
+ reports:[
+  {prj:'PRJ-0001',title:'Status report – November 2026',status:'Sent',date:'28 Nov'},
+  {prj:'PRJ-0001',title:'Status report – December 2026',status:'Draft',date:''},
+  {prj:'PRJ-0002',title:'Status report – December 2026',status:'Draft',date:''},
+  {prj:'PRJ-0006',title:'Monitoring summary – December 2026',status:'Lead approved',date:''},
+  {prj:'PRJ-0007',title:'Meeting deck – progress review',status:'Draft',date:''}],
+ avail:{'Delivery Manager':['C','C','P'],'Director':['P','P','A'],'Finance Lead':['C','P','P'],'CTO':['C','P','P'],'Developer':['P','C','C'],'IT Admin':['P','A','A'],'dMRV Lead':['C','C','C']}
+};}
+let D=seed();
+D.projects.forEach(p=>{p.plan=WEEKS.map(()=>p.wk);p.act=WEEKS.map((_,i)=>i<=CUR?Math.round(p.wk*(p.f[i]||0)):0);});
+const S={role:null,view:'door',prj:null,tab:'overview',fl:{q:'',sl:'',health:'',phase:''},upd:null,cost:'',price:''};
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>'USD '+Math.round(n).toLocaleString('en-GB');
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>{if(!d)return'—';const x=d.split('-');return +x[2]+' '+M[+x[1]-1];};
+const prj=id=>D.projects.find(p=>p.id===id);
+const stages=p=>p.kind==='dmrv'?DMRV_STAGES:STD_STAGES;
+const phaseOf=p=>(p.kind==='dmrv'?DMRV_PH:STD_PH)[p.stage];
+const hc=h=>`<span class="chip ${h}">${{G:'On track',A:'At risk',R:'Off track'}[h]}</span>`;
+const updated=p=>p.upd>=WEEK_START;
+const compliance=()=>{const n=D.projects.filter(updated).length;return{n,t:D.projects.length,pct:Math.round(100*n/D.projects.length)};};
+const pending=()=>D.approvals.filter(a=>a.status==='Pending');
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);}
+function canSee(v){const V=VIEWS.find(x=>x.id===v);if(S.role==='hr')return HR_SEES.includes(v)&&(!V.who||V.who.includes('hr'));return !V.who||V.who.includes(S.role);}
+function go(v,extra){Object.assign(S,{view:v},extra||{});render();window.scrollTo(0,0);}
+function exceptions(){
+ const out=[];
+ D.projects.forEach(p=>{
+  if(p.health!=='G')out.push({p,t:p.health,m:(p.health==='R'?'Off track':'At risk')+(p.blocker?': '+p.blocker:'')});
+  if(!updated(p))out.push({p,t:'A',m:'No weekly update this week (last '+fmt(p.upd)+')'});
+  if(!p.deputy)out.push({p,t:'A',m:'No deputy named – every lead needs a second person'});
+  if(p.due<TODAY)out.push({p,t:'R',m:'Milestone overdue: '+p.next+' ('+fmt(p.due)+')'});
+  if(phaseOf(p)===1&&!p.budgetApproved)out.push({p,t:'A',m:'At contract stage without a Finance-approved budget'});
+ });
+ pending().forEach(a=>out.push({p:prj(a.prj),t:'A',m:'Overspend awaiting pre-approval: '+usd(a.amount)}));
+ return out;}
+
+/* ============ RENDER ============ */
+function render(){
+ const app=$('#app');document.body.className='';
+ if(S.view==='door'){app.innerHTML=door();return;}
+ if(S.role==='client'){document.body.className='client';app.innerHTML=banner()+clientPortal();return;}
+ app.innerHTML=banner()+topBar()+`<div class="shell">${nav()}<main>${view()}</main></div>`;
+ if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
+ requestAnimationFrame(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w));
+ requestAnimationFrame(()=>document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h));
+}
+const banner=()=>`<div class="banner"><b>Clickable prototype v1 – public-safe copy, sample data only.</b> All names are placeholders; every figure, date and health rating is made up for the demo. Nothing here is live and nothing is sent.</div>`;
+function topBar(){return`<header><div class="logo">Verst <span>OS</span></div><span class="pill">Internal system · staff only</span><div class="sp"></div>
+ <label class="small">Viewing as&nbsp;<select data-ch="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${S.role===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <button class="btn ghost sm" data-act="door">Front door</button><button class="btn ghost sm" data-act="reset">Reset demo</button></header>`;}
+function nav(){
+ const items=VIEWS.filter(v=>S.role!=='hr'||HR_SEES.includes(v.id)).map(v=>{const ok=canSee(v.id);
+  return`<button class="${S.view===v.id||(S.view==='card'&&v.id==='register')?'on':''} ${ok?'':'locked'}" data-go="${v.id}">${ok?'':'🔒 '}${v.n}<span class="tg">${v.t}</span></button>`;}).join('');
+ return`<nav><div class="grp">Verst OS</div>${items}<div class="grp">Coming 2027</div><button data-act="clientpreview">Client portal preview<span class="tg">2027</span></button></nav>`;}
+function view(){
+ if(S.view!=='card'&&!canSee(S.view))return locked();
+ return({home,structure,register,card,update,monday,mgmt,reports,people,hr})[S.view]();}
+const head=(id,title,sub)=>{const V=VIEWS.find(v=>v.id===id);return`<h1>${title}${V?`<span class="builds">Builds as: ${V.b}</span>`:''}</h1><p class="sub">${sub}</p>`;};
+
+/* ---- front door ---- */
+function door(){return`${banner()}<div class="door"><h1>Verst OS</h1><p class="sub" style="text-align:center">One front door. Two separate systems behind it.</p>
+ <div class="doors">
+  <div class="dcard"><h2>Verst staff</h2><p class="muted small">Internal system · ready 18 Dec 2026. Projects, weekly updates, finance controls, HR. Staff only.</p>
+   <p class="small">Demo only: choose a role to see what that person sees. In the live system you sign in with your own named work account.</p>
+   <div class="rb">${Object.entries(ROLES).map(([k,v])=>`<button class="btn ${k==='staff'?'':'ghost'}" data-role="${k}">Enter as ${v}</button>`).join('')}</div></div>
+  <div class="dcard"><h2>Clients, partners, investors</h2><p class="muted small">External system · pilot January 2027 with one client. Separate sign-in, separate servers. No route into staff data.</p>
+   <p class="small">Until the pilot, clients receive approved PDF reports and meeting decks.</p>
+   <div class="rb"><button class="btn ghost" data-act="clientpreview">Preview the client view (2027)</button></div></div>
+ </div>
+ <div class="link">Internal system <b>⇄ linked only by PRJ number and client ID · read-only · checked nightly</b> External system</div></div>`;}
+
+/* ---- home ---- */
+function home(){
+ const c=compliance(),ex=exceptions(),mine=D.projects.filter(p=>p.lead==='Delivery Manager'||p.deputy==='Delivery Manager');
+ return head('home','Good afternoon','Everything starts here: your projects, what is due, and links to every tool, folder and client platform.')+
+ `<div class="grid g4">
+  <div class="card kpi"><div class="n">${D.projects.length}</div><div class="l">Projects in the register</div></div>
+  <div class="card kpi"><div class="n">${c.pct}%</div><div class="l">Weekly updates in this week (target 80% by Fri 4 Dec)</div></div>
+  <div class="card kpi" style="cursor:pointer" data-go="monday"><div class="n" style="color:var(--red)">${ex.length}</div><div class="l">Items for Monday meeting →</div></div>
+  <div class="card kpi"><div class="n">${pending().length}</div><div class="l">Overspend requests waiting</div></div></div>
+ <div class="grid g2"><div class="card"><h2>My projects (lead or deputy)</h2>
+  <table><tr><th>PRJ</th><th>Project</th><th>Health</th><th>Update</th></tr>${mine.map(p=>`<tr class="click" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}<div class="small muted">${p.lead==='Delivery Manager'?'Lead':'Deputy'}</div></td><td>${hc(p.health)}</td><td>${updated(p)?'<span class="chip G">Done</span>':`<button class="btn sm" data-upd="${p.id}">Update now</button>`}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Quick links</h2>
+  <h3 class="muted small">Folders</h3><div class="grid g3">${['Project folders','Templates and SOPs','Finance requests'].map(x=>`<button class="tile" data-link="${x}"><b>${x}</b><span>Opens the folder</span></button>`).join('')}</div>
+  <h3 class="muted small" style="margin-top:14px">Client platforms (own named account each)</h3><div class="grid g3">${PLATFORMS.map(x=>`<button class="tile" data-link="${x[0]}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div>
+  <h3 class="muted small" style="margin-top:14px">HR and payroll</h3><div class="grid g3"><div class="tile off"><b>verstpay</b><span>Joins Feb 2027 after readiness check and parallel payroll run</span></div></div></div></div>`;}
+
+/* ---- structure ---- */
+function structure(){
+ const prjs=(d,l,s)=>D.projects.filter(p=>p.dept===d&&p.sl===l&&(s===undefined||p.sector===s));
+ const dept=d=>`<details ${d.name==='CPD'?'open':''}><summary><span class="lvl d">Department</span><b>${d.name}</b> <span class="muted small">${d.full}${d.tbc?' · subsections to confirm':''}</span></summary>
+  ${d.lines.map(l=>{const ps=prjs(d.name,l);const secs=[...new Set(ps.map(p=>p.sector))];
+   return`<details ${l==='dMRV workstream'?'open':''}><summary><span class="lvl">Service line</span>${l} <span class="chip grey">${ps.length}</span></summary>
+   ${secs.length?secs.map(s=>`<details open><summary><span class="lvl s">Sector ${s}</span>${SECTORS[s]}</summary>${prjs(d.name,l,s).map(p=>`<div class="leaf" data-prj="${p.id}"><b>${p.id}</b> ${esc(p.name)} ${hc(p.health)} <span class="chip grey">${PHASES[phaseOf(p)]}</span></div>`).join('')}</details>`).join(''):'<div class="leaf muted small">No sample projects yet</div>'}</details>`;}).join('')}</details>`;
+ return head('structure','Structure','Zone › department › service line › sector (scope number) › project. Click to open and close; click a project to open its card.')+
+ `<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" data-act="openall">Open all</button><button class="btn ghost sm" data-act="closeall">Close all</button></div>
+ <div class="grid g2"><div class="card"><details class="z" open><summary><span class="lvl z">Zone</span><b>Internal system</b> <span class="muted small">staff only · 18 Dec 2026</span></summary>${DEPTS.map(dept).join('')}</details></div>
+ <div class="card ext"><details class="z" open><summary><span class="lvl z">Zone</span><b>External system</b> <span class="muted small">clients, partners, investors · 2027</span></summary>
+  <details open><summary><span class="lvl d">Portal</span>Client portal <span class="chip grey">Pilot Jan 2027</span></summary></details>
+  <details open><summary><span class="lvl d">Platforms</span>Programme platforms <span class="chip grey">Feb–Mar 2027</span></summary>${PLATFORMS.map(x=>`<div class="leaf muted">${x[0]}</div>`).join('')}<div class="leaf muted">National carbon registry (government custodian; agreed totals only)</div></details>
+  <details><summary><span class="lvl d">View</span>Investor view <span class="chip grey">2027</span></summary></details></details>
+  <p class="small muted" style="margin-top:14px">The two zones share only the PRJ number and client ID. Government and client data stays with its custodian.</p></div></div>`;}
+
+/* ---- register ---- */
+function register(){
+ const f=S.fl,lines=[...new Set(D.projects.map(p=>p.sl))];
+ const rows=D.projects.filter(p=>(!f.q||(p.id+p.name+p.client+p.lead).toLowerCase().includes(f.q.toLowerCase()))&&(!f.sl||p.sl===f.sl)&&(!f.health||p.health===f.health)&&(f.phase===''||phaseOf(p)===+f.phase));
+ return head('register','Project register','Everything is a project: contracts, bids and R&D. One PRJ number each. Click a row to open the project card.')+
+ `<div class="card"><div class="filters"><input placeholder="Search PRJ, name, client, lead" value="${esc(f.q)}" data-fl="q" style="min-width:240px">
+  <select data-fl="sl"><option value="">All service lines</option>${lines.map(l=>`<option ${f.sl===l?'selected':''}>${l}</option>`).join('')}</select>
+  <select data-fl="health"><option value="">All health</option>${['G','A','R'].map(h=>`<option value="${h}" ${f.health===h?'selected':''}>${{G:'On track',A:'At risk',R:'Off track'}[h]}</option>`).join('')}</select>
+  <select data-fl="phase"><option value="">All phases</option>${PHASES.map((x,i)=>`<option value="${i}" ${f.phase===String(i)?'selected':''}>${x}</option>`).join('')}</select>
+  <span class="muted small" style="align-self:center">${rows.length} of ${D.projects.length}</span></div>
+ <table><tr><th>PRJ</th><th>Project</th><th>Client (ID)</th><th>Service line · sector</th><th>Lead / deputy</th><th>Phase · stage</th><th>Health</th><th>Next milestone</th><th>Last update</th></tr>
+ ${rows.map(p=>`<tr class="click" id="r-${p.id}" data-prj="${p.id}"><td><b>${p.id}</b></td><td>${esc(p.name)}</td><td>${esc(p.client)}<div class="small muted">${p.cid} · ${p.eng}</div></td><td>${p.sl}<div class="small muted">${p.sector} ${SECTORS[p.sector]}</div></td>
+  <td>${p.lead}<div class="small ${p.deputy?'muted':'flag'}">${p.deputy||'No deputy'}</div></td><td><b>${PHASES[phaseOf(p)]}</b><div class="small muted">${stages(p)[p.stage]}</div></td><td>${hc(p.health)}</td>
+  <td>${esc(p.next)}<div class="small ${p.due<TODAY?'flag':'muted'}">${fmt(p.due)}</div></td><td class="${updated(p)?'':'flag'}">${fmt(p.upd)}</td></tr>`).join('')}</table></div>`;}
+
+/* ---- project card ---- */
+function card(){
+ const p=prj(S.prj),ph=phaseOf(p),linked=D.projects.filter(x=>x.eng===p.eng&&x.id!==p.id&&p.eng!=='—');
+ const tabs=[['overview','Overview'],['stages','Stages'],['budget','Budget & spend'],['checklist','Contract checklist'],['team','Team & client'],['close','Close-out'],['files','Files']];
+ return`<div class="crumb">Internal › ${p.dept} › ${p.sl} › Sector ${p.sector} ${SECTORS[p.sector]} › <b>${p.id}</b></div>
+ <div class="row"><h1 style="margin:0">${p.id} · ${esc(p.name)}</h1>${hc(p.health)}<div class="sp" style="flex:1"></div><button class="btn ghost sm" data-go="register">← Register</button><button class="btn sm" data-upd="${p.id}">Weekly update</button></div>
+ <p class="sub" style="margin-top:6px">${esc(p.client)} · client ID ${p.cid} · engagement ${p.eng}${linked.length?` · linked: ${linked.map(l=>`<a href="#" data-prj="${l.id}">${l.id}</a>`).join(', ')}`:''}</p>
+ <div class="phases">${PHASES.map((x,i)=>`<div class="ph ${i<ph?'done':i===ph?'now':''}">${i<ph?'✓ ':''}${x}</div>`).join('')}</div>
+ <div class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>${({overview:cOver,stages:cStages,budget:cBudget,checklist:cCheck,team:cTeam,close:cClose,files:cFiles})[S.tab](p)}`;}
+function cOver(p){const lk=D.projects.filter(x=>x.eng===p.eng&&p.eng!=='—');
+ return`<div class="grid g3"><div class="card"><h3>Now</h3><p><b>${stages(p)[p.stage]}</b> (stage ${p.stage+1} of ${stages(p).length})</p><p class="small muted">Next: ${esc(p.next)} · ${fmt(p.due)}</p>${p.blocker?`<p class="small flag">Blocker: ${esc(p.blocker)}</p>`:''}<p class="small muted">Last update ${fmt(p.upd)}</p></div>
+ <div class="card"><h3>Money</h3><p class="small">Spent ${usd(p.spent)} of ${usd(p.budget)}</p><div class="bar"><i data-w="${p.budget?Math.min(100,100*p.spent/p.budget):0}%" style="width:0" class="${p.spent>p.budget*.9?'over':''}"></i></div><p class="small muted" style="margin-top:10px">Contract ${usd(p.contract)} · received ${usd(p.received)}</p></div>
+ <div class="card"><h3>People</h3><p class="small">Lead: <b>${p.lead}</b></p><p class="small">Deputy: ${p.deputy?`<b>${p.deputy}</b>`:'<span class="flag">not named</span>'}</p><p class="small">Client finance contact: ${p.finContact?'✓':'<span class="flag">missing</span>'} · standby: ${p.finStandby?'✓':'<span class="flag">missing</span>'}</p></div></div>
+ ${lk.length>1?`<div class="card"><h3>Client engagement ${p.eng} <span class="chip grey">Proposed, D13</span></h3><p class="small muted">One engagement, several PRJ numbers. Each keeps its own contract and money; together they show the client journey.</p>${lk.map(x=>`<div class="leaf" data-prj="${x.id}"><b>${x.id}</b> ${esc(x.name)} · ${x.sl} ${hc(x.health)}</div>`).join('')}</div>`:''}`;}
+function cStages(p){const st=stages(p),PH=p.kind==='dmrv'?DMRV_PH:STD_PH;
+ return`<div class="card"><div class="row"><h2 style="margin:0">${p.kind==='dmrv'?'dMRV: ten stages':'Standard stages'}</h2>${p.kind==='dmrv'?'<span class="chip A">Draft names – awaiting dMRV Lead</span>':''}<div style="flex:1"></div>
+ <button class="btn ghost sm" data-act="back" ${p.stage===0?'disabled':''}>← Step back</button><button class="btn sm" data-act="advance" ${p.stage===st.length-1?'disabled':''}>Move to next stage →</button></div>
+ <div class="stages">${st.map((s,i)=>`<div class="st ${i<p.stage?'done':i===p.stage?'now':''}"><div class="dot">${i<p.stage?'✓':i+1}</div>${s}<span class="phn">${PHASES[PH[i]]}</span></div>`).join('')}</div>
+ <p class="small muted" style="margin-top:10px">Every project uses the same four phases. Each service line keeps its own detailed stages underneath.</p></div>`;}
+function cBudget(p){const mx=Math.max(...p.plan,...p.act,1);const over=p.act[CUR]>p.plan[CUR];
+ return`<div class="grid g2"><div class="card"><h2>Budget phased by week</h2>${p.budget?'':'<p class="flag small">No budget yet – must be phased and approved before contract signing.</p>'}
+ <div class="wkchart">${WEEKS.map((w,i)=>`<div class="wk"><div class="p" data-h="${100*p.plan[i]/mx}%" style="height:0"></div><div class="a ${p.act[i]>p.plan[i]?'over':''}" data-h="${100*p.act[i]/mx}%" style="height:0"></div></div>`).join('')}</div>
+ <div class="wklab">${WEEKS.map((w,i)=>`<div class="${i===CUR?'cur':''}">${w}</div>`).join('')}</div>
+ <div class="legend"><span><i style="background:#cfe8d3"></i>Planned</span><span><i style="background:var(--green)"></i>Actual</span><span><i style="background:var(--red)"></i>Over plan</span></div>
+ <p class="small" style="margin-top:10px">This week: ${usd(p.act[CUR])} of ${usd(p.plan[CUR])} ${over?'<span class="flag">– over plan</span>':''}</p></div>
+ <div class="card"><h2>Log spend and upload receipt</h2><p class="small muted">Receipts go in the same day, tagged to the PRJ number. Spend over the week's plan needs pre-approval.</p>
+ <label class="f">What was it for?</label><input id="rdesc" placeholder="e.g. Fuel for field visit" style="width:100%">
+ <label class="f">Amount (USD)</label><div class="row"><input id="ramt" type="number" min="1" placeholder="0" style="width:140px"><button class="btn ghost sm" data-act="file">📎 Attach receipt</button><span id="rfile" class="small muted"></span></div>
+ <div style="margin-top:12px"><button class="btn" data-act="spend">Log spend</button></div>
+ <h3 style="margin-top:16px">Receipts this week</h3>${p.receipts.length?`<table>${p.receipts.map(r=>`<tr><td>${r.date}</td><td>${esc(r.desc)}</td><td>${usd(r.amount)}</td><td>${r.status}</td></tr>`).join('')}</table>`:'<p class="small muted">None logged in the demo yet.</p>'}
+ ${D.approvals.filter(a=>a.prj===p.id).map(a=>`<p class="small">Overspend request ${usd(a.amount)}: <span class="chip ${a.status==='Approved'?'G':a.status==='Declined'?'R':'A'}">${a.status}</span></p>`).join('')}</div></div>`;}
+function cCheck(p){const items=[['Budget phased by week',p.budget>0,null],['Budget approved by Finance',p.budgetApproved,'budgetApproved'],['Client finance contact recorded',p.finContact,'finContact'],['Client finance standby recorded',p.finStandby,'finStandby'],['Deputy named for the lead',!!p.deputy,null]];
+ const ok=items.every(i=>i[1]),ph=phaseOf(p),fin=['finance','mgmt'].includes(S.role);
+ return`<div class="card" style="max-width:640px"><h2>Before contract signing</h2><p class="small muted">The contract cannot be marked signed until every line is ticked. Only Finance or Management can approve the budget.</p>
+ ${items.map(i=>`<div class="check"><div class="bx ${i[1]?'y':''}">${i[1]?'✓':''}</div><div style="flex:1">${i[0]}</div>${i[2]?(i[2]==='budgetApproved'&&!fin?'<span class="small muted">Finance only</span>':`<button class="btn ghost sm" data-tick="${i[2]}">${i[1]?'Undo':'Tick'}</button>`):'<span class="small muted">automatic</span>'}</div>`).join('')}
+ <div style="margin-top:14px">${ph>=2?'<span class="chip G">Contract signed – project in Deliver</span>':`<button class="btn" data-act="sign" ${ok?'':'disabled'}>Mark contract signed</button>`}</div></div>`;}
+function cTeam(p){return`<div class="grid g2"><div class="card"><h2>Team</h2><label class="f">Project lead</label><div>${p.lead}</div>
+ <label class="f">Deputy (second person)</label><select data-ch="deputy"><option value="">— not named —</option>${PEOPLE.filter(x=>x!==p.lead).map(x=>`<option ${p.deputy===x?'selected':''}>${x}</option>`).join('')}</select>
+ <p class="small muted">Holiday cover for every project by 16 Dec.</p></div>
+ <div class="card"><h2>Client</h2><p>${esc(p.client)} <span class="chip grey">${p.cid}</span></p><p class="small">Engagement: ${p.eng}</p>
+ <p class="small">Finance contact: ${p.finContact?'Recorded (sample)':'<span class="flag">Required</span>'}</p><p class="small">Finance standby: ${p.finStandby?'Recorded (sample)':'<span class="flag">Required</span>'}</p></div></div>`;}
+function cClose(p){const c=+S.cost||p.spent,pr=+S.price||p.contract;const mk=c?100*(pr-c)/c:0,mg=pr?100*(pr-c)/pr:0;
+ return`<div class="grid g2"><div class="card"><h2>Close-out data for future pricing</h2>
+ <label class="f">Actual total cost (USD)</label><input type="number" data-in="cost" value="${S.cost||p.spent}">
+ <label class="f">Price charged (USD)</label><input type="number" data-in="price" value="${S.price||p.contract}">
+ <div class="grid g2" style="margin-top:14px"><div class="kpi"><div class="n">${mk.toFixed(1)}%</div><div class="l">Markup (on cost)</div></div><div class="kpi"><div class="n">${mg.toFixed(1)}%</div><div class="l">Margin (on price)</div></div></div></div>
+ <div class="card"><h2>The 40% rule – which one?</h2><p class="small">For a cost of ${usd(c)}:</p>
+ <p class="small">40% <b>markup</b> → price ${usd(c*1.4)} (margin 28.6%)</p><p class="small">40% <b>margin</b> → price ${usd(c/0.6)} (markup 66.7%)</p>
+ <p class="small chip A">Rule to confirm with Finance Lead</p></div></div>`;}
+function cFiles(p){const f=[['01 Engage',['Client notes','Scoping']],['02 Agree',['Proposal','Budget (phased by week)','Contract']],['03 Deliver',['Working files','Receipts','Client reports']],['04 Close',['Close-out data','Lessons']]];
+ return`<div class="card" style="max-width:560px"><h2>Project folder · ${p.id}</h2><p class="small muted">Same stage folder template for every project, named by PRJ number.</p>${f.map(x=>`<div class="folder" data-link="${p.id} / ${x[0]}">📁 <b>${x[0]}</b></div>${x[1].map(s=>`<div class="folder" style="margin-left:26px" data-link="${p.id} / ${x[0]} / ${s}">📁 ${s}</div>`).join('')}`).join('')}</div>`;}
+
+/* ---- weekly update ---- */
+function update(){const c=compliance(),p=prj(S.upd||D.projects.find(x=>!updated(x))?.id||D.projects[0].id);
+ return head('update','Weekly update','Two minutes per project, by Friday. It writes straight into the register and feeds Monday’s meeting.')+
+ `<div class="grid g2"><div class="card"><h2>Update a project</h2>
+ <label class="f">Project</label><select data-ch="updprj" style="width:100%">${D.projects.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${x.id} · ${esc(x.name)} ${updated(x)?'✓':''}</option>`).join('')}</select>
+ <label class="f">Health this week</label><div class="radios">${['G','A','R'].map(h=>`<label><input type="radio" name="h" value="${h}" ${p.health===h?'checked':''}>${{G:'On track',A:'At risk',R:'Off track'}[h]}</label>`).join('')}</div>
+ <label class="f">What moved this week?</label><textarea id="u-prog" placeholder="Short and factual"></textarea>
+ <label class="f">Main blocker (if any)</label><input id="u-blk" value="${esc(p.blocker)}" style="width:100%">
+ <div class="row"><div style="flex:2"><label class="f">Next milestone</label><input id="u-next" value="${esc(p.next)}" style="width:100%"></div><div style="flex:1"><label class="f">Date</label><input id="u-due" type="date" value="${p.due}"></div></div>
+ <label class="row small" style="margin-top:10px"><input type="checkbox" id="u-adv"> Moved to the next stage (${stages(p)[Math.min(p.stage+1,stages(p).length-1)]})</label>
+ <div style="margin-top:14px"><button class="btn" data-act="submit">Submit update</button></div></div>
+ <div class="card"><h2>This week’s updates</h2><div class="kpi"><div class="n">${c.n} of ${c.t} · ${c.pct}%</div><div class="l">projects updated since Mon 30 Nov</div></div>
+ <div class="gauge"><i data-w="${c.pct}%" style="width:0"></i><div class="tgt" style="left:80%"><span>80% · 4 Dec</span></div><div class="tgt" style="left:90%"><span>90% · 11 Dec</span></div></div>
+ <p class="small muted">Targets step up: 80% by 4 Dec, 90% by 11 Dec, 100% by 18 Dec.</p>
+ <h3>Still to update</h3>${D.projects.filter(x=>!updated(x)).map(x=>`<div class="ex"><span class="chip A">Due</span><div style="flex:1"><b>${x.id}</b> ${esc(x.name)}<div class="small muted">${x.lead} · last ${fmt(x.upd)}</div></div><button class="btn ghost sm" data-upd="${x.id}">Update</button></div>`).join('')||'<p class="chip G">All projects updated 🎉</p>'}</div></div>`;}
+
+/* ---- monday ---- */
+function monday(){const ex=exceptions(),by={};ex.forEach(e=>{(by[e.p.id]=by[e.p.id]||[]).push(e);});
+ const ok=D.projects.filter(p=>!by[p.id]);
+ return head('monday','Monday meeting – exceptions only','Built automatically from the register. Only what needs a decision; projects on track are not discussed.')+
+ `<div class="grid g2"><div class="card"><h2>Needs discussion (${Object.keys(by).length} projects, ${ex.length} items)</h2>
+ ${Object.entries(by).map(([id,es])=>`<div class="ex"><div style="flex:1"><a href="#" data-prj="${id}"><b>${id}</b></a> ${esc(prj(id).name)} <span class="small muted">· ${prj(id).lead}</span>${es.map(e=>`<div class="small" style="margin-top:4px"><span class="chip ${e.t}">${e.t==='R'?'Act':'Watch'}</span> ${esc(e.m)}</div>`).join('')}</div></div>`).join('')}</div>
+ <div class="card"><h2>On track, no discussion (${ok.length})</h2>${ok.map(p=>`<div class="ex"><span class="chip G">OK</span><div><a href="#" data-prj="${p.id}">${p.id}</a> ${esc(p.name)}</div></div>`).join('')||'<p class="small muted">None yet.</p>'}
+ <p class="small muted" style="margin-top:12px">Try it: submit a weekly update, name a deputy, or approve an overspend, then come back here.</p></div></div>`;}
+
+/* ---- management ---- */
+function mgmt(){const t=k=>D.projects.reduce((s,p)=>s+p[k],0);
+ return head('mgmt','Management view','All projects, all income and expenses. Management and Finance only.')+
+ `<div class="grid g4"><div class="card kpi"><div class="n">${usd(t('contract'))}</div><div class="l">Contracted income</div></div><div class="card kpi"><div class="n">${usd(t('received'))}</div><div class="l">Received</div></div>
+ <div class="card kpi"><div class="n">${usd(t('budget'))}</div><div class="l">Approved budgets</div></div><div class="card kpi"><div class="n">${usd(t('spent'))}</div><div class="l">Spent to date</div></div></div>
+ <div class="card"><h2>Overspend pre-approvals</h2><p class="small muted">Silence is not approval: a request stays pending until someone decides.</p>
+ ${D.approvals.length?`<table><tr><th>PRJ</th><th>Raised by</th><th>Amount over plan</th><th>Reason</th><th>Status</th><th></th></tr>${D.approvals.map(a=>`<tr id="ap-${a.id}"><td><a href="#" data-prj="${a.prj}">${a.prj}</a></td><td>${a.by} · ${a.raised}</td><td>${usd(a.amount)}</td><td>${esc(a.note)}</td><td><span class="chip ${a.status==='Approved'?'G':a.status==='Declined'?'R':'A'}">${a.status}</span>${a.dec?`<div class="small muted">${a.dec}</div>`:''}</td>
+ <td>${a.status==='Pending'?`<button class="btn sm" data-appr="${a.id}">Approve</button> <button class="btn sm red" data-decl="${a.id}">Decline</button>`:''}</td></tr>`).join('')}</table>`:'<p class="small muted">None.</p>'}</div>
+ <div class="card"><h2>Budget and income by project</h2><table><tr><th>PRJ</th><th>Project</th><th>Budget used</th><th>Spent / budget</th><th>Contract</th><th>Received</th><th>Still to collect</th></tr>
+ ${D.projects.map(p=>{const u=p.budget?100*p.spent/p.budget:0;return`<tr class="click" data-prj="${p.id}"><td>${p.id}</td><td>${esc(p.name)}</td><td style="width:160px"><div class="bar"><i data-w="${Math.min(100,u)}%" style="width:0" class="${u>90?'over':''}"></i></div><div class="small muted">${p.budget?Math.round(u)+'%':'no budget'}</div></td><td>${usd(p.spent)} / ${usd(p.budget)}</td><td>${usd(p.contract)}</td><td>${usd(p.received)}</td><td>${usd(p.contract-p.received)}</td></tr>`;}).join('')}</table></div>`;}
+
+/* ---- reports ---- */
+function reports(){const lead=r=>prj(r.prj).lead;
+ return head('reports','Client reports','Until the client portal, clients get approved PDF reports and meeting decks. Pilot with 3–5 clients in December.')+
+ `<div class="card"><table><tr><th>Client</th><th>PRJ</th><th>Report</th><th>Status</th><th>Next step</th></tr>
+ ${D.reports.map((r,i)=>`<tr><td>${esc(prj(r.prj).client)}</td><td><a href="#" data-prj="${r.prj}">${r.prj}</a></td><td>${esc(r.title)}</td>
+ <td>${['Draft','Lead approved','Sent'].map(s=>`<span class="chip ${r.status===s?(s==='Sent'?'G':'A'):'grey'}">${s}</span>`).join(' → ')}${r.date?`<div class="small muted">Sent ${r.date}</div>`:''}</td>
+ <td>${r.status==='Draft'?`<button class="btn sm" data-rapp="${i}">Approve as lead (${lead(r)})</button>`:r.status==='Lead approved'?`<button class="btn sm" data-rsend="${i}">Export PDF and mark sent</button>`:'<span class="small muted">Visible in 2027 portal</span>'}</td></tr>`).join('')}</table>
+ <p class="small muted" style="margin-top:10px">Nothing goes to a client without the project lead’s approval. In the live system the lead sends it; nothing is sent automatically.</p></div>`;}
+
+/* ---- people ---- */
+function people(){const months=['Dec 2026','Jan 2027','Feb 2027'],L={C:'Committed',P:'Partly available',A:'Available'};
+ return head('people','People & availability','Who is free over the next three months. Click a cell to change it.')+
+ `<div class="card"><table><tr><th>Person</th><th>Leads</th><th>Deputy on</th>${months.map(m=>`<th>${m}</th>`).join('')}</tr>
+ ${PEOPLE.map(n=>`<tr><td><b>${n}</b></td><td>${D.projects.filter(p=>p.lead===n).length}</td><td>${D.projects.filter(p=>p.deputy===n).length}</td>${D.avail[n].map((v,i)=>`<td><button class="cell ${v==='A'?'Av':v}" data-av="${n}|${i}">${L[v]}</button></td>`).join('')}</tr>`).join('')}</table>
+ <p class="small muted" style="margin-top:10px">Stretch item for December. People with many projects and no availability are a delivery risk.</p></div>`;}
+
+/* ---- hr ---- */
+function hr(){return head('hr','HR records','Restricted: HR and Finance only. No one else can open this area.')+
+ `<div class="grid g3">${['Staff files and contracts','Leave records','Recruitment candidate files'].map(x=>`<div class="card"><h3>🔒 ${x}</h3><p class="small muted">Restricted content. Shown as a placeholder in the demo.</p></div>`).join('')}</div>
+ <div class="card"><h2>Payroll</h2><p class="small">verstpay does not move in December. Readiness check and test restore by 11 Dec; move only after a parallel payroll run in February 2027.</p></div>`;}
+function locked(){const V=VIEWS.find(v=>v.id===S.view);return`<div class="lock"><div class="ic">🔒</div><h1>${V.n}</h1><p class="sub">You are viewing as <b>${ROLES[S.role]}</b>. This area is for ${V.who.map(w=>ROLES[w]).join(' and ')} only.</p><p class="small muted">Access follows your role, not a filter on a shared page.</p></div>`;}
+
+/* ---- client portal preview ---- */
+function clientPortal(){const mine=D.projects.filter(p=>p.cid==='CL-0001'),reps=D.reports.filter(r=>r.status==='Sent'&&prj(r.prj).cid==='CL-0001');
+ return`<header><div class="logo" style="color:var(--forest)">Verst <span style="color:var(--leaf)">client portal</span></div><span class="pill">Preview · pilot January 2027</span><div class="sp"></div><span class="small">Signed in as: Client A (CL-0001)</span><button class="btn ghost sm" data-act="door">Front door</button></header>
+ <main style="max-width:1000px;margin:0 auto">${`<h1>Your projects with Verst</h1><p class="sub">Read-only. You see your own engagement and nothing else.</p>`}
+ <div class="grid g2">${mine.map(p=>{const ph=phaseOf(p);return`<div class="card"><h2>${p.id} · ${esc(p.name.replace(' (Verst Academy)',''))}</h2>${hc(p.health)}<div class="phases">${PHASES.map((x,i)=>`<div class="ph ${i<ph?'done':i===ph?'now':''}">${x}</div>`).join('')}</div><p class="small">Next: ${esc(p.next)} · ${fmt(p.due)}</p></div>`;}).join('')}</div>
+ <div class="grid g2"><div class="card"><h2>Approved reports</h2>${reps.map(r=>`<div class="ex">📄 <div>${esc(r.title)}<div class="small muted">Approved and sent ${r.date}</div></div></div>`).join('')||'<p class="small muted">None yet.</p>'}</div>
+ <div class="card"><h2>Programme data</h2><p class="small">Figures come from the programme platform over a read-only link, refreshed nightly. Last refresh: 2 Dec 2026, 02:00 (sample).</p><div class="grid g2"><div class="kpi"><div class="n">—</div><div class="l">Schools reporting (shown in pilot)</div></div><div class="kpi"><div class="n">—</div><div class="l">Devices active (shown in pilot)</div></div></div></div></div>
+ <div class="card"><h2>What a client can never see</h2><p class="small">Budgets and spend · internal notes and blockers · other clients · staff, HR and payroll · the internal register. These live in a separate system that a client account cannot reach.</p></div></main>`;}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act],[data-go],[data-prj],[data-role],[data-tab],[data-upd],[data-link],[data-appr],[data-decl],[data-rapp],[data-rsend],[data-av],[data-tick]');if(!t)return;
+ const d=t.dataset;if(t.tagName==='A')e.preventDefault();
+ if(d.role){S.role=d.role;go('home');toast('Viewing as '+ROLES[d.role]+'. Change role any time at the top right.');return;}
+ if(d.go){go(d.go);return;}
+ if(d.prj){go('card',{prj:d.prj,tab:'overview',cost:'',price:''});return;}
+ if(d.tab){S.tab=d.tab;render();return;}
+ if(d.upd){go('update',{upd:d.upd});return;}
+ if(d.link){toast('In the live system this opens <b>'+esc(d.link)+'</b>'+(PLATFORMS.some(p=>p[0]===d.link)?' with your own named account.':'.'));return;}
+ if(d.appr||d.decl){const a=D.approvals.find(x=>x.id==(d.appr||d.decl));a.status=d.appr?'Approved':'Declined';a.dec='by '+ROLES[S.role]+', 2 Dec';
+  if(d.appr){const p=prj(a.prj);p.receipts.filter(r=>r.status==='Awaiting approval').forEach(r=>r.status='Approved');}
+  S.flash='ap-'+a.id;render();toast('Overspend '+a.status.toLowerCase()+' and logged. The Monday list updates automatically.');return;}
+ if(d.rapp){D.reports[d.rapp].status='Lead approved';render();toast('Approved by the project lead. Ready to export as PDF.');return;}
+ if(d.rsend){D.reports[d.rsend].status='Sent';D.reports[d.rsend].date='2 Dec';render();toast('PDF exported. In the live system the lead sends it to the client.');return;}
+ if(d.av){const[n,i]=d.av.split('|');const c=D.avail[n][i];D.avail[n][i]={C:'P',P:'A',A:'C'}[c];render();return;}
+ if(d.tick){const p=prj(S.prj);p[d.tick]=!p[d.tick];render();return;}
+ const p=S.prj&&prj(S.prj);
+ switch(d.act){
+  case'door':S.view='door';S.role=null;render();break;
+  case'reset':D=seed();D.projects.forEach(p=>{p.plan=WEEKS.map(()=>p.wk);p.act=WEEKS.map((_,i)=>i<=CUR?Math.round(p.wk*(p.f[i]||0)):0);});go('home');toast('Demo reset to starting data.');break;
+  case'clientpreview':S.role='client';S.view='client';render();toast('Client view preview. This is the 2027 external system, on separate servers.');break;
+  case'openall':document.querySelectorAll('main details').forEach(x=>x.open=true);break;
+  case'closeall':document.querySelectorAll('main details:not(.z)').forEach(x=>x.open=false);break;
+  case'advance':if(p.stage<stages(p).length-1){p.stage++;render();toast('Moved to <b>'+stages(p)[p.stage]+'</b> ('+PHASES[phaseOf(p)]+' phase).');}break;
+  case'back':if(p.stage>0){p.stage--;render();}break;
+  case'sign':{const st=stages(p);p.stage=(p.kind==='dmrv'?DMRV_PH:STD_PH).indexOf(2);render();toast('Contract marked signed. '+p.id+' is now in <b>Deliver</b>: '+st[p.stage]+'.');break;}
+  case'file':$('#rfile').textContent='receipt_photo.jpg (sample)';break;
+  case'spend':{const amt=+$('#ramt').value,desc=$('#rdesc').value||'Sample expense';if(!amt||amt<=0){toast('Enter an amount first.');break;}
+   const before=p.act[CUR];p.act[CUR]+=amt;p.spent+=amt;const over=p.act[CUR]-p.plan[CUR];
+   if(over>0){const ov=Math.min(over,amt);D.approvals.push({id:Date.now(),prj:p.id,amount:ov,note:desc,status:'Pending',raised:'2 Dec',by:ROLES[S.role]});
+    p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Awaiting approval'});render();toast('This takes the week '+usd(over)+' over plan. A pre-approval request has gone to Finance and Management.');}
+   else{p.receipts.push({date:'2 Dec',desc,amount:amt,status:'Within plan'});render();toast('Spend logged against '+p.id+'. Receipt filed in the project folder.');}
+   break;}
+  case'submit':{const sel=$('[data-ch="updprj"]').value,q=prj(sel),h=document.querySelector('input[name=h]:checked');
+   q.health=h?h.value:q.health;q.blocker=$('#u-blk').value;q.next=$('#u-next').value||q.next;q.due=$('#u-due').value||q.due;q.upd=TODAY;
+   if($('#u-adv').checked&&q.stage<stages(q).length-1)q.stage++;
+   const nx=D.projects.find(x=>!updated(x));S.upd=nx?nx.id:sel;render();toast('Update saved to the register for <b>'+q.id+'</b>. Compliance is now '+compliance().pct+'%.');break;}
+ }});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+ if(d.ch==='role'){S.role=e.target.value;if(S.view==='card'&&S.role==='hr')S.view='home';render();toast('Now viewing as '+ROLES[S.role]+'. Watch the menu change.');}
+ if(d.ch==='deputy'){prj(S.prj).deputy=e.target.value;render();toast(e.target.value?e.target.value+' is now deputy on '+S.prj+'.':'Deputy removed.');}
+ if(d.ch==='updprj'){S.upd=e.target.value;render();}
+ if(d.fl!==undefined&&e.target.tagName==='SELECT'){S.fl[d.fl]=e.target.value;render();}
+ if(d.in){S[d.in]=e.target.value;render();}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.fl==='q'){S.fl.q=e.target.value;const pos=e.target.selectionStart;render();const i=document.querySelector('[data-fl="q"]');i.focus();i.setSelectionRange(pos,pos);}});
+render();
+</script>
+</body>
+</html>
