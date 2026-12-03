@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verst OS – Prototype v7</title>
+<title>Verst OS – Prototype v8</title>
 <style>
 :root{--theme:#036423;--theme2:#008037;--themeLight:#e6f2ea;--leaf:#589630;--n0:#ffffff;--n1:#faf9f8;--n2:#f3f2f1;--n3:#edebe9;--n4:#e1dfdd;--n6:#c8c6c4;--n8:#a19f9d;--n10:#605e5c;--n12:#323130;--red:#a4262c;--redBg:#fde7e9;--amber:#8a5d00;--amberBg:#fff4ce;--green:#0b6a0b;--greenBg:#dff6dd;--blue:#005a9e;--blueBg:#deecf9}
 *{box-sizing:border-box}
@@ -101,6 +101,16 @@ table.ls tr.sel td{background:var(--themeLight)}
 .wp h3{margin:0 0 12px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
 .cols{display:grid;gap:16px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:1100px){.c3,.c4,.c21{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hubbar{background:var(--theme2);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 24px;flex-wrap:wrap}.hubbar>b{font-size:20px;font-weight:600}.hublogo{background:#fff;color:var(--theme2);font-weight:800;letter-spacing:.5px;padding:6px 10px;border-radius:4px;font-size:13px}.hubbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.hubbar nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 8px;border-radius:4px;opacity:.9}.hubbar nav a:hover,.hubbar nav a.on{background:rgba(255,255,255,.18);opacity:1}
+.hubbg{background:radial-gradient(circle at 8% 10%,#d9ecd9 0,transparent 30%),radial-gradient(circle at 92% 30%,#fbf3d0 0,transparent 25%),radial-gradient(circle at 85% 85%,#dcefe0 0,transparent 30%),#f2f8f1;min-height:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 18px}.hero .kick{color:var(--theme2);font-weight:700;letter-spacing:.3px}.hero h1{font-size:30px;margin:4px 0 8px}.hero p{margin:0;color:var(--n12);max-width:620px}.quote{background:var(--theme2);color:#fff;font-weight:600;font-size:18px;padding:22px;border-radius:8px}
+.hsec{color:var(--theme2);font-size:17px;font-weight:700;letter-spacing:.3px;margin:22px 0 8px}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1100px){.c5,.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.c5,.hero{grid-template-columns:1fr}}
+.chip{border:1px solid var(--theme2);background:#fff;color:var(--theme2);border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.jdot{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--n3);color:var(--n10);margin-right:8px}.jdot.done{background:var(--theme2);color:#fff}.jdot.now{background:#fff;border:2px solid var(--theme2);color:var(--theme2)}
+.lt{width:100%;border-collapse:collapse}.lt td{padding:6px 4px;border-bottom:1px solid var(--n3);font-size:13px}.lt tr.r{cursor:pointer}
+.tlh,.tlr{display:grid;grid-template-columns:80px 300px 1fr 110px;gap:8px;align-items:center}.tlr{padding:6px 0;border-bottom:1px solid var(--n3);cursor:pointer}.tlh{font-size:12px;color:var(--n10);height:18px}
+.tlt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.tltrack{position:relative;height:16px;background:var(--n2,#f3f2f1);border-radius:3px}.tlh .tltrack{background:none}
+.tlbar{position:absolute;top:0;height:16px;border-radius:3px}.tltoday{position:absolute;top:-3px;width:2px;height:22px;background:#323130}.tlm{position:absolute;top:0;font-size:11px;color:var(--n10)}
 .top{max-width:1240px;margin:0 auto;padding:24px 28px 40px;animation:up .2s}
 .spc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:1px solid var(--n3);border-radius:6px;padding:18px;min-height:230px;cursor:pointer;transition:box-shadow .15s,border-color .15s}
 .spc:hover{border-color:var(--theme2);box-shadow:0 4px 14px rgba(0,0,0,.08)}.spc.mine{border:2px solid var(--theme2)}
@@ -206,9 +216,9 @@ const USERS={
  'VC906':{name:'dMRV Lead',title:'dMRV Lead',role:'staff',dept:'cpd'},
  'VC907':{name:'Marketing Lead',title:'Marketing (title to confirm)',role:'staff',dept:'mkt'}};
 const SPACES={
- cpd:{n:'Carbon Project Development',s:'CPD',ic:'leaf_two',own:'Director, CPD',st:'Built by 18 Dec',c:'pG',d:'Projects, register, weekly updates, Monday meeting and client reports'},
+ cpd:{n:'CPD Projects',s:'CPD Projects',ic:'leaf_two',own:'Director, CPD',st:'Built by 18 Dec',c:'pG',d:'Project register, milestones timeline, weekly updates, Monday meeting, approvals and client reports'},
  it:{n:'Innovation and Technology',s:'I&T',ic:'laptop',own:'CTO',st:'Placeholder · from Feb 2027',c:'pA',d:'Client platforms, hosting, technical requests, access and backups'},
- ops:{n:'Operations',s:'Operations',ic:'building',own:'Operations: HR and Finance',st:'Placeholder · from Feb 2027',c:'pA',d:'HR (Verst Hub and HR records), Finance and Administration'},
+ ops:{n:'Operations',s:'Operations',ic:'building',own:'Operations: HR and Finance',st:'Placeholder · from Feb 2027',c:'pA',d:'HR records, Finance and Administration (the employee journey lives here on the Hub)'},
  mkt:{n:'Marketing and Communications',s:'Marketing',ic:'megaphone',own:'Marketing',st:'Where it sits: to confirm',c:'pN',d:'Brand, content, events and new leads for Business Development'}};
 const CLIENTS={'CL-0001':'Client A','CL-0007':'Client F'};
 const INVESTORS={'INV-001':{name:'Sample impact investor',funds:['PRJ-0003','PRJ-0006']}};
@@ -217,6 +227,7 @@ const ROLE_LABEL={staff:'Staff',mgmt:'Management',finance:'Finance',hr:'HR',admi
 const PAGES=[
  {id:'home',n:'Home',ic:'home',t:'18 Dec',how:'a department site home page with links and list views',sp:['cpd']},
  {id:'structure',n:'Structure',ic:'organization',t:'18 Dec',how:'folders and list views grouped the same way',sp:['cpd']},
+ {id:'timeline',n:'Milestones timeline',ic:'calendar_ltr',t:'18 Dec',how:'a milestones list shown as a timeline',sp:['cpd']},
  {id:'register',n:'Project register',ic:'list',t:'18 Dec',how:'one shared list, one row per PRJ number, with saved views',sp:['cpd']},
  {id:'update',n:'Weekly update',ic:'clipboard_task_list_ltr',t:'18 Dec',how:'a short form that writes into the register',app:'forms',sp:['cpd']},
  {id:'monday',n:'Monday meeting',ic:'people_team',t:'18 Dec',how:'a team channel with tabs for agenda, scorecard, issues and actions',app:'meet',sp:['cpd']},
@@ -230,7 +241,7 @@ const PAGES=[
  {id:'mkt',n:'Home',ic:'home',t:'To confirm',how:'a department site home page',sp:['mkt']},
  {id:'admin',n:'Access and continuity',ic:'shield_checkmark',t:'11 Dec',how:'an admin page fed by the access and backup lists',who:['admin','mgmt'],sp:['it']}];
 const SHARED=['ops','fin','hr','it','mkt'];
-const SEEN={staff:['home','structure','register','update','monday','reports','people',...SHARED],mgmt:['home','structure','register','update','monday','mgmt','reports','people','admin',...SHARED],finance:['home','structure','register','update','monday','mgmt','reports','people',...SHARED],hr:['home','structure','people','monday',...SHARED],admin:['home','structure','register','monday','admin',...SHARED]};
+const SEEN={staff:['home','structure','timeline','register','update','monday','reports','people',...SHARED],mgmt:['home','structure','timeline','register','update','monday','mgmt','reports','people','admin',...SHARED],finance:['home','structure','timeline','register','update','monday','mgmt','reports','people',...SHARED],hr:['home','structure','people','monday',...SHARED],admin:['home','structure','register','monday','admin',...SHARED]};
 
 /* ========== DATA ========== */
 function P(o){return Object.assign({deputy:'',blocker:'',budgetApproved:true,finContact:true,finStandby:true,receipts:[],invoices:[],hrsWk:0,hrsTot:0,hrsPlan:0},o);}
@@ -310,7 +321,7 @@ function render(){
  requestAnimationFrame(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);});
  if(S.flash){const e=document.getElementById(S.flash);if(e)e.classList.add('flash');S.flash=null;}
 }
-const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v7</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
+const demoStrip=()=>`<div class="demo">${ic('info','s16')}<span><b>Prototype v8</b> · public-safe copy · sample data · not for circulation outside Verst · nothing you type is saved or sent anywhere</span><span class="sp"></span><button data-act="feedback">${ic('comment','s16')}Give feedback</button><button data-act="restart">${ic('arrow_sync','s16')}Restart demo</button></div>`;
 
 /* ---- front door ---- */
 function door(){
@@ -323,7 +334,7 @@ function door(){
   <div class="err" id="err"></div>
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="lbtn" data-door="choose">Back</button><button class="pbtn" data-act="signin">Sign in</button></div>
   <div class="note"><b>Demo employee numbers</b> – click one to fill it in:<div class="chips">${Object.entries(USERS).map(([k,u])=>`<button class="chipb" data-fill="${k}">${k} · ${esc(u.title)}</button>`).join('')}</div>
-  <div style="margin-top:10px">Demo numbers only (real ones use the same VC format). No password is needed here. In the live system staff open Verst OS from the Verst Hub in Teams, already signed in with their own named work account and two-step verification.</div></div></div></div>`;
+  <div style="margin-top:10px">Demo numbers only (real ones use the same VC format). No password is needed here. In the live system staff open the Verst Hub in Teams, already signed in with their own named work account and two-step verification.</div></div></div></div>`;
  return`<div class="door"><div class="dbox">${brand}<h1>Guest sign-in</h1><p>Clients, partners and investors</p>
   <input class="field" id="cid" placeholder="Guest ID, e.g. CL-0001 or INV-001" autocomplete="off">
   <div class="err" id="err"></div>
@@ -333,18 +344,18 @@ function door(){
 
 /* ---- suite bar ---- */
 function suite(){const u=S.user;
- return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><button class="app" data-act="home" title="Go to your home page">Verst OS</button>
+ return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><button class="app" data-act="home" title="Back to the Verst Hub">Verst Hub</button>
  <div class="srch"><div>${ic('search','s16')}Search this site</div></div>
  <button class="sb" title="Settings">${ic('settings')}</button><button class="sb" title="Help">${ic('question_circle')}</button>
  <button class="sb" data-act="acct" title="Account" style="width:48px"><span class="av">${initials(u.name)}</span></button>
- ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['top','apps','Verst OS home','Choose CPD, I&T, Operations or Marketing'],['hub','home','Verst Hub','Your ID, onboarding, SOPs'],['site','globe','Department site','The site you were last in'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
+ ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['top','home','Verst Hub','Your journey, your work and every department'],['site','globe','Department site','The site you were last in'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
  ${S.menu==='acct'?`<div class="menu acct"><div class="row"><span class="av" style="width:48px;height:48px;background:var(--theme2);color:#fff;font-size:16px">${initials(u.name)}</span><div><b>${esc(u.name)}</b><div class="small">${esc(u.title)}</div><div class="small">${S.uid} · ${ROLE_LABEL[u.role]}</div></div></div><div style="margin-top:14px;text-align:right"><button class="dbtn" data-act="signout">${ic('sign_out','s16')} Sign out</button></div></div>`:''}
  </div>`;}
 
 /* ---- SharePoint-style site ---- */
 function site(){
  const sp=SPACES[S.space],nav=PAGES.filter(p=>p.sp.includes(S.space)&&SEEN[role()].includes(p.id)&&(p.showAll||!p.who||p.who.includes(role()))).sort((x,y)=>(S.space==='ops'?['ops','fin','mgmt','hr']:[]).indexOf(x.id)-(S.space==='ops'?['ops','fin','mgmt','hr']:[]).indexOf(y.id));
- return`<div class="sitehead"><div class="slogo" data-act="shome" style="cursor:pointer" title="${esc(sp.s)} home">${ic(sp.ic,'s24')}</div><div><div class="crumb"><a href="#" data-act="home">Verst OS</a> › ${esc(sp.s)}</div><h2 data-act="shome" style="cursor:pointer" title="${esc(sp.s)} home">${esc(sp.n)}</h2><div class="meta">Department site · Internal: staff only${S.space==='cpd'?'':' · '+sp.st}</div></div><div class="rt"><button class="dbtn" data-act="home" title="Back to Verst OS home">${ic('apps','s16')} Switch department</button></div></div>
+ return`<div class="sitehead"><div class="slogo" data-act="shome" style="cursor:pointer" title="${esc(sp.s)} home">${ic(sp.ic,'s24')}</div><div><div class="crumb"><a href="#" data-act="home">Verst Hub</a> › ${esc(sp.s)}</div><h2 data-act="shome" style="cursor:pointer" title="${esc(sp.s)} home">${esc(sp.n)}</h2><div class="meta">Department site · Internal: staff only${S.space==='cpd'?'':' · '+sp.st}</div></div><div class="rt"><button class="dbtn" data-act="home" title="Back to the Verst Hub">${ic('home','s16')} Back to Verst Hub</button></div></div>
  <div class="shell"><nav class="ln">${nav.map(p=>`<button class="${(S.page===p.id||(S.page==='project'&&p.id==='register'))?'on':''}" data-go="${p.id}">${ic(p.ic)}${p.n}${p.t!=='18 Dec'?`<span class="tg">${p.t}</span>`:''}</button>`).join('')}<hr><button data-act="docs">${ic('folder')}Documents</button></nav>
  <main>${page()}</main></div>`;}
 function title(id,txt,sub){const P_=PAGES.find(x=>x.id===id);return`<div class="ptitle"><h1>${txt}</h1>${P_?`<span class="tag">${P_.t}</span>`:''}</div><div class="how">${ic('info','s16')}${sub?sub+' · ':''}Built as ${P_?P_.how:''}</div>`;}
@@ -352,7 +363,7 @@ function page(){
  if(S.page==='project')return project();
  if(S.page==='hr'&&!can('hr'))return denied();
  if(S.page==='fin'&&!SEEN[role()].includes('fin'))return denied();
- return({home,structure,register,mgmt,reports,people,hr,admin,ops,fin,it,mkt})[S.page]();}
+ return({home,structure,timeline,register,mgmt,reports,people,hr,admin,ops,fin,it,mkt})[S.page]();}
 
 function home(){const c=comp(),ex=exceptions(),my=D.projects.filter(mine),u=S.user;
  return title('home','CPD home','Your projects, what is due and links to CPD tools')+
@@ -439,16 +450,54 @@ function hr(){return title('hr','HR records','Part of Operations · restricted: 
 function denied(){return`<div class="lock">${ic('lock_closed','s48')}<h1>You need access to this site</h1><p class="small">Signed in as ${esc(S.user.name)} (${ROLE_LABEL[role()]}). HR records are open to HR and Finance only.</p><button class="pbtn" data-act="reqaccess">Request access</button></div>`;}
 
 /* ---- Verst OS home (company level) ---- */
+function msAll(){const out=[];D.projects.forEach(p=>{if(p.next&&p.due)out.push({prj:p.id,p,t:p.next,type:'Deliverable',start:p.due,due:p.due,money:false});(p.invoices||[]).forEach(i=>{if(i.st!=='Paid')out.push({prj:p.id,p,t:'Invoice: '+i.m,type:'Invoice point',start:i.due,due:i.due,money:false});});});
+ const k=D.projects.find(p=>p.id==='PRJ-0007');if(k){[['Field equipment in hand (GPS, tapes, clinometers)','Procurement','2026-11-02','2026-12-31','Delayed'],['Field window: site A (6 days)','Field visit','2027-01-06','2027-01-11'],['Field window: site B (8 days)','Field visit','2027-01-12','2027-01-19'],['Field window: site C (5 days)','Field visit','2027-01-20','2027-01-24']].forEach(x=>out.push({prj:k.id,p:k,t:x[0],type:x[1],start:x[2],due:x[3],money:true,st:x[4]}));}
+ return out.sort((x,y)=>x.due<y.due?-1:1);}
+const addD=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);};
+function timeline(){const W0=addD(TODAY,-14),SPAN=134,pos=d=>Math.max(0,Math.min(100,(new Date(d)-new Date(W0))/864e5/SPAN*100));
+ const rows=msAll().filter(m=>m.due>=W0&&m.start<=addD(W0,SPAN));const months=[];for(let i=0;i<5;i++){const d=new Date(W0+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+i,1);const iso=d.toISOString().slice(0,10);if(iso>=W0)months.push([iso,d.toLocaleString('en-GB',{month:'short'})]);}
+ const col=m=>m.st==='Delayed'||m.due<TODAY?'#d13438':m.money?'#ca5010':'#008037';
+ return title('timeline','Milestones timeline','Deliverables, field visits, procurement and invoice points from 2 weeks ago to 4 months ahead')+`<div class="wp"><div class="tlh"><span></span><span></span><div class="tltrack">${months.map(m=>`<span class="tlm" style="left:${pos(m[0])}%">${m[1]}</span>`).join('')}</div><span></span></div>
+ ${rows.map(m=>`<div class="tlr" data-prj="${m.prj}"><b>${m.prj}</b><span class="tlt" title="${esc(m.t)}">${esc(m.t)}<span class="small"> · ${m.type}${m.money?' · money needed':''}</span></span><div class="tltrack"><div class="tlbar" style="left:${pos(m.start)}%;width:${Math.max(1.2,pos(m.due)-pos(m.start))}%;background:${col(m)}" title="${fmt(m.start)} to ${fmt(m.due)}"></div><div class="tltoday" style="left:${pos(TODAY)}%"></div></div><span class="small ${m.due<TODAY?'flag':''}">Due ${fmt(m.due)}</span></div>`).join('')}
+ <div class="small" style="margin-top:10px">${hp('G')} on track · <span class="pill" style="background:#fbe5d6;color:#ca5010">money needed</span> Finance is warned 14 days ahead · ${hp('R')} delayed or overdue. Black line: today.</div></div>`;}
 function topHome(){const u=S.user,my=D.projects.filter(mine),hr=new Date().getHours(),g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- return`<div class="top"><div class="ptitle"><h1>${g}, ${esc(u.name)}</h1></div><div class="how">${ic('info','s16')}Verst OS home for all staff. Choose a department. You only see the pages your role allows.</div>
- <div class="cols c4">${Object.entries(SPACES).map(([k,sp])=>`<button class="spc${u.dept===k?' mine':''}" data-space="${k}">${u.dept===k?'<span class="yours">Your department</span>':''}<span class="sic">${ic(sp.ic,'s32')}</span><b>${esc(sp.n)}</b><span class="small">${esc(sp.d)}</span><span class="small">Owner: ${esc(sp.own)}</span><span class="pill ${sp.c}">${esc(sp.st)}</span><span class="go">Open ${ic('arrow_right','s16')}</span></button>`).join('')}</div>
- <div class="cols c21" style="margin-top:16px"><div><div class="wp"><h3>${ic('news')}Company news</h3><div class="small" style="margin-bottom:8px"><b style="color:var(--n12)">Verst OS: CPD goes first</b> · CPD's site is built by 18 Dec. I&T, Operations and Marketing set up their own sites from February 2027 and link their existing tools.</div><div class="small" style="margin-bottom:8px"><b style="color:var(--n12)">New Monday meeting format from 7 Dec</b> · CPD, 60 minutes, exceptions only.</div><div class="small"><b style="color:var(--n12)">Holiday cover</b> · every project lead names a deputy by 16 Dec.</div></div>
- ${my.length?`<div class="wp"><h3>${ic('list')}Your work this week</h3><p class="small" style="margin:0 0 8px">You lead or deputise on ${my.length} CPD project${my.length>1?'s':''}. Weekly update due Friday 16:00.</p><button class="dbtn" data-space="cpd">Go to my CPD projects</button></div>`:''}</div>
- <div class="wp"><h3>${ic('apps_list')}For everyone</h3><div class="ql">${[['home','Verst Hub','Your ID, onboarding, SOPs and policies'],['people_team','Chat and meetings','Teams chats and channels'],['receipt','Expense claims','Receipts and claims']].map(x=>`<button class="qlt" data-link="${x[1]}">${ic(x[0],'s24')}<b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}<div class="qlt off">${ic('money','s24')}<b>verstpay</b><span>Payroll moves after the Feb 2027 parallel run</span></div></div></div></div></div>`;}
+ const myMs=msAll().filter(m=>my.includes(m.p)&&m.due>=TODAY&&m.due<=addD(TODAY,14));
+ const fin=finRole()?msAll().filter(m=>m.money&&m.due>=TODAY&&m.start<=addD(TODAY,45)):[];
+ const steps=['Before you join','Your first day','Your first week','Settling in'];const at=S.uid==='VC901'?2:3;
+ const link=(i,t,d)=>`<button class="qlt" data-link="${t}">${ic(i,'s24')}<b>${t}</b><span>${d}</span></button>`;
+ const depts=[['cpd',null,'leaf_two','Carbon Project Development','CPD Projects opens from here: Pipeline (business development), Delivery (carbon asset management) and Consulting (advisory services).','Built by 18 Dec','pG'],
+  ['it',null,'laptop','Innovation and Technology','dMRV platforms, data and systems. Its own section links in here.','From Feb 2027','pB'],
+  ['ops',null,'people_team','HR and Operations','Your journey, policies, HR records and administration.','Journey on the Hub now','pA'],
+  ['ops','fin','money','Finance Department','Budgets, approvals, invoices and payments. Warned ahead of costed milestones.','Placeholder','pA'],
+  ['mkt',null,'megaphone','Marketing and Communications','Brand, content and the client report look.','From Feb 2027','pB']];
+ const myD=(k,go)=>u.dept===k&&(k!=='ops'||(go==='fin')===finRole());
+ return`<div class="hubbar"><span class="hublogo">VERST</span><b>Verst Hub</b><nav>${['Home','About Verst','Meet the Team','Employee Bios','Your Journey','Departments','Learning Hub','Help & Support'].map((t,i)=>i?`<a href="#" data-link="${t}">${t}</a>`:`<a href="#" class="on" data-act="home">${t}</a>`).join('')}</nav></div>
+ <div class="hubbg"><div class="top">
+ <div class="hero"><div><div class="kick">WELCOME TO VERST CARBON 👋</div><h1>${g}, ${esc(u.name)}</h1><p>Your space to get oriented, meet the people you work with, understand how Verst works and reach your own work. Run by People and Operations.</p></div><div class="quote">❝You’re now part of something bigger.❞</div></div>
+ <div class="cols c21"><div>
+  <div class="wp"><h3>${ic('list')}My work this week <span class="small" style="font-weight:400">from CPD Projects</span></h3>${my.length?`<table class="lt">${my.slice(0,5).map(p=>`<tr class="r" data-prj="${p.id}"><td><b>${p.id}</b></td><td>${esc(p.name)}</td><td>${hp(p.health)}</td><td class="small">${esc(p.next)} · ${fmt(p.due)}</td></tr>`).join('')}</table>`:`<p class="small" style="margin:0">No projects assigned to you yet.</p>`}
+  ${myMs.length?`<div class="small" style="margin:8px 0 4px"><b>Due in the next 14 days:</b> ${myMs.map(m=>esc(m.t)+' ('+m.prj+', '+fmt(m.due)+')').join('; ')}</div>`:''}
+  <div class="row" style="margin-top:10px">${my.length?`<button class="pbtn" data-act="goupdate">Weekly update (due Friday 16:00)</button>`:''}<button class="dbtn" data-space="cpd">Open CPD Projects</button></div></div>
+  ${fin.length?`<div class="wp" style="border-left:4px solid #ca5010"><h3>${ic('money')}Coming up for Finance</h3>${fin.map(m=>`<div class="chk" data-prj="${m.prj}"><span style="flex:1"><b>${esc(m.t)}</b><div class="small">${m.prj} · ${esc(m.p.name)} · starts ${fmt(m.start)}</div></span><span class="pill pA">Prepare funds</span></div>`).join('')}<div class="small">Warned 14 days ahead of costed milestones, and again if a date moves.</div></div>`:''}
+ </div><div>
+  <div class="wp"><h3>${ic('checkmark_circle')}Your Journey</h3>${steps.map((t,i)=>`<div class="chk"><span class="jdot ${i<at?'done':i===at?'now':''}">${i<at?'✓':i+1}</span><span style="flex:1">${t}${i===3?'<div class="small">Opens later</div>':''}</span></div>`).join('')}<button class="dbtn" data-link="Your Journey">Open Your Journey</button></div>
+  <div class="wp"><h3>${ic('calendar_ltr')}Time off and handover</h3><p class="small" style="margin:0 0 8px">Time off opens here in January. Before leave, your manager sees which of your deliverables fall in that period.</p><button class="dbtn" data-link="Handover before leave template">Handover template</button></div>
+ </div></div>
+ <h2 class="hsec">DEPARTMENTS</h2><p class="small" style="margin:-4px 0 12px">One system working together. Pick a department to see its purpose, its work and its people.</p>
+ <div class="cols c5">${depts.map(([k,go,i,n,d,st,c])=>`<button class="spc${myD(k,go)?' mine':''}" data-space="${k}"${go?` data-hgo="${go}"`:''}>${myD(k,go)?'<span class="yours">Your department</span>':''}<span class="sic">${ic(i,'s32')}</span><b>${n}</b><span class="small">${d}</span><span class="pill ${c}">${st}</span><span class="go">Open ${ic('arrow_right','s16')}</span></button>`).join('')}</div>
+ <div class="cols c3" style="margin-top:16px">
+  <div class="wp"><h3>${ic('document_text')}Learning Hub</h3><div class="ql">${link('document_text','SOP I Knowledge management','Filing and folders')}${link('document_text','SOP II Project delivery','Discovery call to kickoff')}${link('document_text','SOP III RFP application','Bids and EOIs')}${link('document_text','Brand guidelines','House style')}</div></div>
+  <div class="wp"><h3>${ic('people_community')}People</h3><div class="ql">${link('people','Meet the Team','Who is who')}${link('people_team','Who to Contact','Coming soon')}${link('person','Your Manager and Buddy','Your first contacts')}${link('people','Employee Bios','Life at Verst')}</div></div>
+  <div class="wp"><h3>${ic('apps_list')}Help and everyday tools</h3><div class="ql">${link('info','Help & Support','IT, access and questions')}${link('people_team','Chat and meetings','Teams chats and channels')}${link('receipt','Expense claims','Receipts and claims')}<div class="qlt off">${ic('money','s24')}<b>verstpay</b><span>Payroll: decision pending</span></div></div></div></div>
+ <div class="cols c2" style="margin-top:16px">
+  <div class="wp"><h2 class="hsec" style="margin-top:0">WHO WE ARE</h2><p class="small" style="margin:0 0 8px">Carbon project developer and carbon markets technology provider, unlocking Africa's carbon potential.</p><div class="row">${['Project Financing','dMRV','Community Benefit Sharing','Transparency'].map(t=>`<span class="pill pG">${t}</span>`).join('')}</div></div>
+  <div class="wp"><h2 class="hsec" style="margin-top:0">OUR FOOTPRINT</h2><p class="small" style="margin:0 0 8px">Across Africa, where impact happens.</p><div class="row">${['Kenya','Uganda','Tanzania','Malawi','Burundi','Ghana','Liberia','DRC'].map(t=>`<button class="chip" data-link="Verst in ${t}">${t}</button>`).join('')}</div></div></div>
+ <div class="wp" style="margin-top:16px"><h3>${ic('news')}Company news</h3><div class="small" style="margin-bottom:6px"><b style="color:var(--n12)">CPD Projects goes first</b> · built by 18 Dec and opened from this Hub. I&T, Operations and Marketing follow from February 2027.</div><div class="small" style="margin-bottom:6px"><b style="color:var(--n12)">New Monday meeting format from 7 Dec</b> · CPD, 60 minutes, exceptions only.</div><div class="small"><b style="color:var(--n12)">Holiday cover</b> · every project lead names a deputy by 16 Dec.</div></div>
+ <div style="text-align:center;margin:22px 0 6px"><button class="pbtn" data-link="About Verst">Discover Verst →</button></div></div></div>`;}
 const ph=(t,items)=>`<div class="wp"><h3>${t}</h3>${items.map(x=>`<div class="chk"><span style="flex:1"><b>${x[0]}</b><div class="small">${x[1]}</div></span>${x[2]?`<span class="pill ${x[3]||'pN'}">${x[2]}</span>`:''}</div>`).join('')}</div>`;
 const phNote=t=>`<div class="wp phn">${ic('info','s16')}<span class="small">${t}</span></div>`;
 function ops(){return title('ops','Operations','HR, Finance and Administration')+phNote('Placeholder. Operations sets this site up from February 2027. Until then it links to the tools that already exist; nothing is rebuilt.')+
- `<div class="cols c3"><div class="wp"><h3>${ic('people_community')}HR</h3><p class="small">Run by People and Operations.</p><div class="chk"><span style="flex:1"><b>Verst Hub</b><div class="small">Onboarding, SOPs and policies. Time off moves here when its section opens.</div></span><button class="dbtn" data-link="Verst Hub">Open</button></div><div class="chk"><span style="flex:1"><b>HR records</b><div class="small">Restricted: HR and Finance only</div></span><button class="dbtn" data-go="hr">Open</button></div><div class="chk"><span style="flex:1"><b>Payroll (verstpay)</b><div class="small">Moves after a readiness check and a parallel payroll run, Feb 2027</div></span><span class="pill pN">Later</span></div></div>
+ `<div class="cols c3"><div class="wp"><h3>${ic('people_community')}HR</h3><p class="small">Run by People and Operations.</p><div class="chk"><span style="flex:1"><b>Employee journey</b><div class="small">Onboarding, SOPs, policies and, when it opens, time off: all on the Verst Hub home.</div></span><button class="dbtn" data-act="home">Open</button></div><div class="chk"><span style="flex:1"><b>HR records</b><div class="small">Restricted: HR and Finance only</div></span><button class="dbtn" data-go="hr">Open</button></div><div class="chk"><span style="flex:1"><b>Payroll (verstpay)</b><div class="small">Moves after a readiness check and a parallel payroll run, Feb 2027</div></span><span class="pill pN">Later</span></div></div>
  <div class="wp"><h3>${ic('money')}Finance</h3><p class="small">Owner: Finance Lead, Finance.</p><div class="chk"><span style="flex:1"><b>Finance page</b><div class="small">Budgets, receipts, approvals, invoices</div></span><button class="dbtn" data-go="fin">Open</button></div>${finRole()?`<div class="chk"><span style="flex:1"><b>Management view</b><div class="small">Income and spend for every project</div></span><button class="dbtn" data-go="mgmt">Open</button></div>`:''}</div>
  <div class="wp"><h3>${ic('toolbox')}Administration</h3><p class="small">Owner to confirm.</p>${['Procurement and suppliers','Assets and equipment','Office, travel and logistics'].map(x=>`<div class="chk"><span style="flex:1">${x}</span><span class="pill pN">Placeholder</span></div>`).join('')}</div></div>`;}
 function fin(){const t=k=>D.projects.reduce((s,p)=>s+p[k],0),inv=D.projects.reduce((s,p)=>s+overdueInv(p).length,0),pa=pending().length;
@@ -548,7 +597,7 @@ const feedbackDlg=()=>`<div class="dialog"><div><h2 style="margin:0 0 6px;font-s
 
 /* ========== EVENTS ========== */
 function signin(){const v=($('#uid').value||'').trim().toUpperCase(),u=USERS[v];if(!u){$('#err').textContent="We couldn't find that employee number. Try one of the demo numbers below.";return;}
- S.user=u;S.uid=v;S.app='top';S.space=u.dept||'cpd';S.page='home';S.view='all';render();toast('Signed in as '+esc(u.name)+' · '+ROLE_LABEL[u.role]+'. Choose a department; what you see depends on who you are.');}
+ S.user=u;S.uid=v;S.app='top';S.space=u.dept||'cpd';S.page='home';S.view='all';render();toast('Signed in as '+esc(u.name)+' · '+ROLE_LABEL[u.role]+'. This is the Verst Hub; what you see depends on who you are.');}
 function clientin(){const v=($('#cid').value||'').trim().toUpperCase();if(INVESTORS[v]){S.investor=v;render();return;}if(!CLIENTS[v]){$('#err').textContent="We couldn't find that guest ID. Try one of the demo IDs below.";return;}S.client=v;render();}
 function goPage(id){const P_=PAGES.find(x=>x.id===id);S.menu=null;if(P_&&P_.app){S.app=P_.app;if(P_.app==='forms')S.submitted=false;if(P_.app==='meet'){S.rail='teams';S.tab='agenda';}}else{S.app='site';S.page=id;if(P_&&P_.sp&&!P_.sp.includes(S.space))S.space=P_.sp[0];}S.sel=null;render();window.scrollTo(0,0);}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if($('#uid')&&document.activeElement===$('#uid'))signin();if($('#cid')&&document.activeElement===$('#cid'))clientin();}});
@@ -560,7 +609,7 @@ document.addEventListener('click',e=>{
  if(d.door){S.door=d.door;render();setTimeout(()=>{const f=$('#uid')||$('#cid');if(f)f.focus();},50);return;}
  if(d.fill){$('#uid').value=d.fill;$('#err').textContent='';return;}
  if(d.cfill){$('#cid').value=d.cfill;$('#err').textContent='';return;}
- if(d.space){S.space=d.space;S.app='site';S.page=d.space==='cpd'?'home':d.space;S.menu=null;S.sel=null;render();window.scrollTo(0,0);return;}
+ if(d.space){S.space=d.space;S.app='site';S.page=d.hgo||(d.space==='cpd'?'home':d.space);S.menu=null;S.sel=null;render();window.scrollTo(0,0);return;}
  if(d.go){goPage(d.go);return;}
  if(d.prj||d.prjsite){if(!['staff','mgmt','finance','admin'].includes(role())){toast('Project pages are for project staff.');return;}S.app='site';S.space='cpd';S.page='project';S.prj=d.prj||d.prjsite;S.cost='';S.price='';S.panel=null;render();window.scrollTo(0,0);return;}
  if(d.view){S.view=d.view;render();return;}
@@ -585,6 +634,7 @@ document.addEventListener('click',e=>{
   case'clientin':clientin();break;
   case'signout':S.user=null;S.client=null;S.investor=null;S.uid=null;S.door='choose';S.menu=null;S.panel=null;render();break;
   case'restart':D=seed();Object.assign(S,{door:'choose',user:null,uid:null,client:null,investor:null,app:'top',space:'cpd',page:'home',prj:null,view:'all',q:'',sel:null,tab:'agenda',rail:'teams',panel:null,submitted:false,menu:null});render();toast('Demo restarted with the starting data.');break;
+  case'goupdate':goPage('update');break;
   case'home':S.app='top';S.menu=null;S.panel=null;S.sel=null;render();window.scrollTo(0,0);break;
   case'shome':S.app='site';S.page=S.space==='cpd'?'home':S.space;S.menu=null;S.panel=null;S.sel=null;render();window.scrollTo(0,0);break;
   case'waffle':S.menu=S.menu==='waffle'?null:'waffle';render();break;
