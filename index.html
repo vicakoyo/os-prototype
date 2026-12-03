@@ -101,7 +101,7 @@ table.ls tr.sel td{background:var(--themeLight)}
 .wp h3{margin:0 0 12px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
 .cols{display:grid;gap:16px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:1100px){.c3,.c4,.c21{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hubbar{background:var(--theme2);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 24px;flex-wrap:wrap}.hubbar>b{font-size:20px;font-weight:600}.hublogo{background:#fff;color:var(--theme2);font-weight:800;letter-spacing:.5px;padding:6px 10px;border-radius:4px;font-size:13px}.hubbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.hubbar nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 8px;border-radius:4px;opacity:.9}.hubbar nav a:hover,.hubbar nav a.on{background:rgba(255,255,255,.18);opacity:1}
+.suite .app{display:flex;align-items:center;gap:10px}.hublogo{background:#fff;color:var(--theme2);font-weight:800;letter-spacing:.5px;padding:4px 8px;border-radius:4px;font-size:12px}.hubnav{flex:1;display:flex;gap:2px;justify-content:center;flex-wrap:nowrap;overflow-x:auto}.hubnav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 8px;border-radius:4px;opacity:.9;white-space:nowrap}.hubnav a:hover,.hubnav a.on{background:rgba(255,255,255,.18);opacity:1}
 .hubbg{background:radial-gradient(circle at 8% 10%,#d9ecd9 0,transparent 30%),radial-gradient(circle at 92% 30%,#fbf3d0 0,transparent 25%),radial-gradient(circle at 85% 85%,#dcefe0 0,transparent 30%),#f2f8f1;min-height:100%}
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 18px}.hero .kick{color:var(--theme2);font-weight:700;letter-spacing:.3px}.hero h1{font-size:30px;margin:4px 0 8px}.hero p{margin:0;color:var(--n12);max-width:620px}.quote{background:var(--theme2);color:#fff;font-weight:600;font-size:18px;padding:22px;border-radius:8px}
 .hsec{color:var(--theme2);font-size:17px;font-weight:700;letter-spacing:.3px;margin:22px 0 8px}.c5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1100px){.c5,.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.c5,.hero{grid-template-columns:1fr}}
@@ -344,8 +344,8 @@ function door(){
 
 /* ---- suite bar ---- */
 function suite(){const u=S.user;
- return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><button class="app" data-act="home" title="Back to the Verst Hub">Verst Hub</button>
- <div class="srch"><div>${ic('search','s16')}Search this site</div></div>
+ return`<div class="suite" style="position:relative"><button class="wf" data-act="waffle" title="App launcher">${ic('grid_dots')}</button><button class="app" data-act="home" title="Back to the Verst Hub"><span class="hublogo">VERST</span>Verst Hub</button>
+ ${S.app==='top'?`<nav class="hubnav">${['Home','About Verst','Meet the Team','Employee Bios','Your Journey','Departments','Learning Hub','Help & Support'].map((t,i)=>i?`<a href="#" data-link="${t}">${t}</a>`:`<a href="#" class="on" data-act="home">${t}</a>`).join('')}</nav>`:`<div class="srch"><div>${ic('search','s16')}Search this site</div></div>`}
  <button class="sb" title="Settings">${ic('settings')}</button><button class="sb" title="Help">${ic('question_circle')}</button>
  <button class="sb" data-act="acct" title="Account" style="width:48px"><span class="av">${initials(u.name)}</span></button>
  ${S.menu==='waffle'?`<div class="menu waffle"><h4>Apps</h4>${[['top','home','Verst Hub','Your journey, your work and every department'],['site','globe','Department site','The site you were last in'],['meet','people_team','Chat and meetings','Monday meeting, approvals'],['forms','clipboard_task_list_ltr','Forms','Weekly update']].map(a=>`<button class="wapp" data-appgo="${a[0]}">${ic(a[1],'s24')}<div><b>${a[2]}</b><div class="small">${a[3]}</div></div></button>`).join('')}</div>`:''}
@@ -471,8 +471,7 @@ function topHome(){const u=S.user,my=D.projects.filter(mine),hr=new Date().getHo
   ['ops','fin','money','Finance Department','Budgets, approvals, invoices and payments. Warned ahead of costed milestones.','Placeholder','pA'],
   ['mkt',null,'megaphone','Marketing and Communications','Brand, content and the client report look.','From Feb 2027','pB']];
  const myD=(k,go)=>u.dept===k&&(k!=='ops'||(go==='fin')===finRole());
- return`<div class="hubbar"><span class="hublogo">VERST</span><b>Verst Hub</b><nav>${['Home','About Verst','Meet the Team','Employee Bios','Your Journey','Departments','Learning Hub','Help & Support'].map((t,i)=>i?`<a href="#" data-link="${t}">${t}</a>`:`<a href="#" class="on" data-act="home">${t}</a>`).join('')}</nav></div>
- <div class="hubbg"><div class="top">
+ return` <div class="hubbg"><div class="top">
  <div class="hero"><div><div class="kick">WELCOME TO VERST CARBON 👋</div><h1>${g}, ${esc(u.name)}</h1><p>Your space to get oriented, meet the people you work with, understand how Verst works and reach your own work. Run by People and Operations.</p></div><div class="quote">❝You’re now part of something bigger.❞</div></div>
  <div class="cols c21"><div>
   <div class="wp"><h3>${ic('list')}My work this week <span class="small" style="font-weight:400">from CPD Projects</span></h3>${my.length?`<table class="lt">${my.slice(0,5).map(p=>`<tr class="r" data-prj="${p.id}"><td><b>${p.id}</b></td><td>${esc(p.name)}</td><td>${hp(p.health)}</td><td class="small">${esc(p.next)} · ${fmt(p.due)}</td></tr>`).join('')}</table>`:`<p class="small" style="margin:0">No projects assigned to you yet.</p>`}
